@@ -21,11 +21,68 @@ export interface PriceVerdict {
   diffPct: number;
 }
 
-/** Vypočíta štatistiky z cien (ignoruje null, nulové a záporné hodnoty pre medián ô). */
+/**
+ * Fiktívne „rezervujem si" ceny, ktoré predajcovia zadávajú, keď nechcú uvádzať
+ * cenu: 99999, 11111, 8888… (4+ opakovaných cifier) alebo 1 € / 2 €.
+ */
+function isLikelyFakePrice(p: number): boolean {
+  if (p <= 2) return true;
+  const digits = String(Math.round(p));
+  return digits.length >= 4 && /^(\d)\1+$/.test(digits);
+}
+
+/** Medián zo vzostupne zoradeného poľa. */
+function medianOfSorted(sorted: number[]): number {
+  if (sorted.length === 0) return 0;
+  const mid = Math.floor(sorted.length / 2);
+  return sorted.length % 2 === 1 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
+}
+
+function percentileOfSorted(sorted: number[], pos: number): number {
+  if (sorted.length === 0) return 0;
+  const idx = Math.min(sorted.length - 1, Math.max(0, Math.round(pos * (sorted.length - 1))));
+  return sorted[idx];
+}
+
+/**
+ * Odfiltruje nezmyselné ceny, aby nezneisťovali priemer ani medián:
+ *  1. fiktívne ceny (99999 €, 1 €, 8888 €…),
+ *  2. extrémy voči mediánu (menej ako 1/20 alebo viac ako 50× medián),
+ *  3. štatistické odchýlky cez IQR pravidlo (1,5 × medzikvartilové rozpätie).
+ * Na malých vzorkách (<5) sa nefiltruje, aby analýza nezlyhala kvôli pár inzerátom.
+ */
+function filterOutlierPrices(prices: number[]): number[] {
+  if (prices.length < 5) return prices;
+
+  let filtered = prices.filter((p) => !isLikelyFakePrice(p));
+  if (filtered.length < 5) return filtered;
+
+  let sorted = [...filtered].sort((a, b) => a - b);
+  const med = medianOfSorted(sorted);
+  if (med > 0) {
+    filtered = filtered.filter((p) => p >= med / 20 && p <= med * 50);
+    if (filtered.length < 5) return prices.filter((p) => !isLikelyFakePrice(p));
+  }
+
+  sorted = [...filtered].sort((a, b) => a - b);
+  const q1 = percentileOfSorted(sorted, 0.25);
+  const q3 = percentileOfSorted(sorted, 0.75);
+  const iqr = q3 - q1;
+  if (iqr > 0) {
+    const lo = q1 - 1.5 * iqr;
+    const hi = q3 + 1.5 * iqr;
+    const iqrFiltered = filtered.filter((p) => p >= lo && p <= hi);
+    if (iqrFiltered.length >= 5) filtered = iqrFiltered;
+  }
+
+  return filtered;
+}
+
+/** Vypočíta štatistiky z cien (ignoruje null, nulové, fiktívne a extrémne hodnoty). */
 export function computePriceStats(prices: (number | null | undefined)[]): PriceStats {
-  const valid = prices
-    .filter((p): p is number => typeof p === "number" && Number.isFinite(p) && p > 0)
-    .sort((a, b) => a - b);
+  const raw = prices
+    .filter((p): p is number => typeof p === "number" && Number.isFinite(p) && p > 0);
+  const valid = filterOutlierPrices(raw).sort((a, b) => a - b);
 
   if (valid.length === 0) {
     return {

@@ -17,6 +17,7 @@ async function resolveCategoryIds(
 }
 import { DEMO_LISTINGS } from "@/lib/demo/data";
 import type { SortOption } from "@/lib/sort";
+import { refineCategoryByTitle } from "@/lib/category-refine";
 
 export type { SortOption };
 export { SORT_OPTIONS } from "@/lib/sort";
@@ -524,11 +525,17 @@ export async function collectPricedSample(
     const { data, error } = await query.limit(cap);
     if (error) return [];
     const rows = (data ?? []) as { id: string; title: string; price: number | null }[];
-    return rows.map((r) => ({
-      id: r.id,
-      title: r.title,
-      price: Number(r.price ?? 0),
-    })).filter((r) => r.price > 0);
+    return rows
+      .map((r) => ({
+        id: r.id,
+        title: r.title,
+        price: Number(r.price ?? 0),
+      }))
+      .filter((r) => r.price > 0)
+      // Do analýzy cien kategórie nepatria položky, ktoré podľa pravidiel
+      // do nej reálne nesedia – napr. ochranné sklo či obaly v „Mobilných telefónoch"
+      // by stiahli priemer ceny telefónu na pár eur.
+      .filter((r) => !f.category || refineCategoryByTitle(r.title, f.category) === f.category);
   } catch {
     return [];
   }
