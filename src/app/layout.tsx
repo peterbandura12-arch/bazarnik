@@ -54,6 +54,18 @@ export default async function RootLayout({
         />
       </head>
       <body className="flex min-h-screen flex-col">
+        {/* Globálna ambientná fialová žiara — rovnaká atmosféra na každej stránke.
+            Statický radial-gradient (žiadny blur filter, žiadna animácia) = nulová výkonnostná záťaž. */}
+        <div
+          aria-hidden
+          className="pointer-events-none fixed inset-0 -z-10"
+          style={{
+            background:
+              "radial-gradient(56rem 30rem at 50% -6rem, rgb(124 108 255 / 0.16), transparent 62%)," +
+              "radial-gradient(44rem 28rem at 88% 30%, rgb(168 85 247 / 0.10), transparent 62%)," +
+              "radial-gradient(48rem 30rem at 8% 78%, rgb(217 70 239 / 0.08), transparent 62%)",
+          }}
+        />
         <ChatProvider>
           <SyncRefresher />
           <DemoBanner visible={!isSupabaseConfigured()} />
