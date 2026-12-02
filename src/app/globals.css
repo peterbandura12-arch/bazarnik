@@ -455,6 +455,29 @@ a:hover .brand-line {
   box-shadow: 0 14px 40px -20px rgb(0 0 0 / 0.8);
 }
 
+/* Globalna ambientna ziara — velkosti vo viewport jednotkach, aby mala na telefone
+   rovnake proporcie ako na PC (fixne rem velkosti by na mobil zaplavili celu obrazovku) */
+.ambient-glow {
+  background:
+    radial-gradient(90vw 55vh at 50% -12vh, rgb(124 108 255 / 0.36), transparent 62%),
+    radial-gradient(55vw 40vh at 96% 24%, rgb(168 85 247 / 0.20), transparent 62%),
+    radial-gradient(55vw 40vh at 0% 60%, rgb(217 70 239 / 0.17), transparent 62%),
+    radial-gradient(100vw 55vh at 50% 112%, rgb(147 51 234 / 0.30), transparent 66%),
+    radial-gradient(70vw 40vh at 50% 106%, rgb(217 70 239 / 0.16), transparent 62%);
+}
+
+/* Mobil: nizka intenzita a nizke vysky, nech stred obrazovky ostava tmavy ako na PC */
+@media (max-width: 640px) {
+  .ambient-glow {
+    background:
+      radial-gradient(140vw 38vh at 50% -10vh, rgb(124 108 255 / 0.28), transparent 62%),
+      radial-gradient(80vw 26vh at 100% 22%, rgb(168 85 247 / 0.13), transparent 62%),
+      radial-gradient(80vw 26vh at 0% 58%, rgb(217 70 239 / 0.11), transparent 62%),
+      radial-gradient(160vw 40vh at 50% 112%, rgb(147 51 234 / 0.22), transparent 66%),
+      radial-gradient(110vw 26vh at 50% 107%, rgb(217 70 239 / 0.11), transparent 62%);
+  }
+}
+
 /* Obsah je predvolene viditelny. Skrytie spusti iba JS. */
 .js .reveal {
   opacity: 0;

@@ -55,20 +55,10 @@ export default async function RootLayout({
       </head>
       <body className="flex min-h-screen flex-col">
         {/* Globálna ambientná fialová žiara — výrazná, rovnaká atmosféra ako hero na úvode.
-            Statický radial-gradient (žiadny blur filter, žiadna animácia) = nulová výkonnostná záťaž.
-            Obsah je nad ňou cez relative z-10, takže žiara nikdy neprekrýva karty ani text. */}
-        <div
-          aria-hidden
-          className="pointer-events-none fixed inset-0 z-0"
-          style={{
-            background:
-              "radial-gradient(70rem 40rem at 50% -12rem, rgb(124 108 255 / 0.36), transparent 62%)," +
-              "radial-gradient(54rem 32rem at 94% 24%, rgb(168 85 247 / 0.20), transparent 62%)," +
-              "radial-gradient(54rem 32rem at 2% 60%, rgb(217 70 239 / 0.17), transparent 62%)," +
-              "radial-gradient(80rem 44rem at 50% 116%, rgb(147 51 234 / 0.30), transparent 66%)," +
-              "radial-gradient(56rem 30rem at 50% 108%, rgb(217 70 239 / 0.16), transparent 62%)",
-          }}
-        />
+            Veľkosti sú vo viewport jednotkách (.ambient-glow v globals.css) + menej intenzívny
+            variant pre mobil, nech je pozadie na telefóne rovnaké ako na PC.
+            Statický radial-gradient (žiadny blur filter, žiadna animácia) = nulová výkonnostná záťaž. */}
+        <div aria-hidden className="ambient-glow pointer-events-none fixed inset-0 z-0" />
         <ChatProvider>
           <SyncRefresher />
           <DemoBanner visible={!isSupabaseConfigured()} />
