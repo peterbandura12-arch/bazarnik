@@ -28,6 +28,26 @@ function first(value: string | string[] | undefined): string | undefined {
   return Array.isArray(value) ? value[0] : value;
 }
 
+/** Externé výsledky sa streamujú cez Suspense – nespomalujú hlavný obsah. */
+async function ExternalResultsAsync({ q }: { q: string }) {
+  const items = await safeSearchExternal(q, 6);
+  if (items.length === 0) return null;
+  return <ExternalResultsSection items={items} />;
+}
+
+function ExternalResultsSkeleton() {
+  return (
+    <section className="mt-8 animate-pulse rounded-2xl bg-ink-100/60 p-5 ring-1 ring-white/10">
+      <div className="mb-4 h-4 w-40 rounded bg-ink-200" />
+      <div className="space-y-3">
+        {[0, 1, 2].map((i) => (
+          <div key={i} className="h-10 rounded-lg bg-ink-200/60" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export default async function ListingsPage({ searchParams }: PageProps) {
   const sp = await searchParams;
 
@@ -48,10 +68,11 @@ export default async function ListingsPage({ searchParams }: PageProps) {
   // Analýza cien má zmysel pri hľadaní aj v listovej (konkrétnej) kategórii –
   // v hlavných kategóriách by priemery zmiešaných produktov boli nezmyselné.
   const showPriceAnalysis = Boolean(filters.q) || (filters.category ? supportsPriceAnalysis(filters.category) : false);
-  const [result, pricedSample, externalResults] = await Promise.all([
+  // Externé výsledky (Google/Brave) sa načítajú MIMO kritickú cestu – stránka
+  // s vlastnými inzerátmi sa renderuje hneď, externá sekcia doteká cez Suspense.
+  const [result, pricedSample] = await Promise.all([
     searchListings(filters),
     showPriceAnalysis ? collectPricedSample(filters) : Promise.resolve([]),
-    filters.q ? safeSearchExternal(filters.q, 6) : Promise.resolve([]),
   ]);
   const priceStats = computePriceStats(pricedSample.map((p) => p.price));
   const priceVerdictById = new Map(
@@ -168,7 +189,11 @@ export default async function ListingsPage({ searchParams }: PageProps) {
             />
           )}
 
-          <ExternalResultsSection items={externalResults} />
+          {filters.q && (
+            <Suspense fallback={<ExternalResultsSkeleton />}>
+              <ExternalResultsAsync q={filters.q} />
+            </Suspense>
+          )}
         </div>
       </div>
     </div>

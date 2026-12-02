@@ -50,36 +50,47 @@ export default async function ListingDetailPage({ params }: PageProps) {
   let images: ListingImage[] = [];
   let seller: Profile | null = null;
 
-  if (isSupabaseConfigured()) {
-    const supabase = await createClient();
-    const imagesResult = await supabase
-      .from("listing_images")
-      .select("*")
-      .eq("listing_id", listing.id)
-      .order("is_primary", { ascending: false })
-      .order("sort_order");
-    images = (imagesResult.data ?? []) as ListingImage[];
-
-    if (!listing.demo) {
-      const { data: row } = await supabase
-        .from("listings")
-        .select("user_id")
-        .eq("id", listing.id)
-        .maybeSingle();
-
-      if (row?.user_id) {
-        const { data } = await supabase
-          .from("profiles")
-          .select("*")
-          .eq("id", row.user_id)
-          .maybeSingle();
-        seller = (data as Profile) ?? null;
-      }
-    }
-  }
-
-  const similar = await getSimilarListings(listing);
+  // Vsetky nezavisle dotazy bezia PARALELNE (predtym 5 sekvencnych round-tripov
+  // za sebou – to bolo hlavnou pricinou pomaleho nacitania detailu).
   const categoryPath = listing.category_id ? getCategoryPath(listing.category_id) : [];
+  const leafCategory = categoryPath.at(-1);
+  const priceCompareCandidate =
+    Boolean(leafCategory && supportsPriceAnalysis(leafCategory.slug) && (listing.price ?? 0) > 0);
+
+  const sellerPromise = (async (): Promise<Profile | null> => {
+    if (!isSupabaseConfigured() || listing.demo) return null;
+    const supabase = await createClient();
+    const { data: row } = await supabase
+      .from("listings")
+      .select("user_id")
+      .eq("id", listing.id)
+      .maybeSingle();
+    if (!row?.user_id) return null;
+    const { data } = await supabase.from("profiles").select("*").eq("id", row.user_id).maybeSingle();
+    return (data as Profile) ?? null;
+  })();
+
+  const [imagesResult, similar, priceSampleRaw] = await Promise.all([
+    (async (): Promise<ListingImage[]> => {
+      if (!isSupabaseConfigured()) return [];
+      const supabase = await createClient();
+      const res = await supabase
+        .from("listing_images")
+        .select("*")
+        .eq("listing_id", listing.id)
+        .order("is_primary", { ascending: false })
+        .order("sort_order");
+      return (res.data ?? []) as ListingImage[];
+    })(),
+    getSimilarListings(listing),
+    priceCompareCandidate
+      ? collectPricedSample({ category: leafCategory!.slug })
+      : Promise.resolve([]),
+  ]);
+
+  images = imagesResult;
+  seller = await sellerPromise;
+  const priceSample = priceSampleRaw.filter((p) => p.id !== listing.id);
   const primaryImage = images.find((i) => i.is_primary) ?? images[0];
 
   // Neprihlaseny navstevnik neuvidi cely inzerat – zobrazime prihlasovaciu branu.
@@ -127,16 +138,8 @@ export default async function ListingDetailPage({ params }: PageProps) {
     },
   };
 
-  // Porovnanie ceny: štatistiky nad inzerátmi z tej istej listovej kategórie
-  // (bez tohto inzerátu). Má zmysel len v konkrétnej podkategórii.
-  const leafCategory = categoryPath.at(-1);
-  const priceCompareCandidate =
-    Boolean(leafCategory && supportsPriceAnalysis(leafCategory.slug) && (listing.price ?? 0) > 0);
-  const priceSample = priceCompareCandidate
-    ? (await collectPricedSample({ category: leafCategory!.slug })).filter(
-        (p) => p.id !== listing.id
-      )
-    : [];
+  // Porovnanie ceny: štatistiky nad predbežne načítaným vzorkou z tej istej
+  // listovej kategórie (bez tohto inzerátu).
   const priceStats = computePriceStats(priceSample.map((p) => p.price));
   const priceVerdict = getPriceVerdict(listing.price, priceStats.median);
   const showPriceCompare = priceStats.count >= 3;

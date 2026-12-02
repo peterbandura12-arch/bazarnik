@@ -15,6 +15,14 @@ const nextConfig: NextConfig = {
     formats: ["image/webp"],
   },
   compress: true,
+  experimental: {
+    // Klient-router cache: navigácia SPÄŤ na dynamickej stránke (inzeráty, detail)
+    // používa poslednú vykreslenú verziu až 30 s – preklikávanie je okamžité.
+    staleTimes: {
+      dynamic: 30,
+      static: 180,
+    },
+  },
 };
 
 export default nextConfig;
