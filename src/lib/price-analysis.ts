@@ -13,6 +13,8 @@ export interface PriceStats {
   median: number | null;
   percentiles: { p25: number | null; p75: number | null };
   buckets: { from: number; to: number; count: number }[];
+  /** Vyhladená Gaussova krivka hustoty cien (0–1, dĺžka DENSITY_POINTS) od min po max. */
+  curve: number[];
 }
 
 export interface PriceVerdict {
@@ -93,6 +95,7 @@ export function computePriceStats(prices: (number | null | undefined)[]): PriceS
       median: null,
       percentiles: { p25: null, p75: null },
       buckets: [],
+      curve: [],
     };
   }
 
@@ -141,7 +144,42 @@ export function computePriceStats(prices: (number | null | undefined)[]): PriceS
       p75: pick(valid, 0.75),
     },
     buckets,
+    curve: computeDensityCurve(valid),
   };
+}
+
+/** Počet vzoriek Gaussovej krivky hustoty. */
+const DENSITY_POINTS = 48;
+
+/**
+ * Vyhladená krivka hustoty cien (Gaussovo jadrové vyhladenie – KDE so Silvermanovou
+ * šírkou pásma). Vracia normalizované hodnoty 0–1 od min po max – graf tak vyzerá
+ * ako Gaussova (zvonová) krivka namiesto hranatého histogramu.
+ */
+function computeDensityCurve(sorted: number[]): number[] {
+  const n = sorted.length;
+  if (n === 0) return [];
+  const min = sorted[0];
+  const max = sorted[n - 1];
+  if (max <= min || n < 2) return new Array(DENSITY_POINTS).fill(1);
+
+  const mean = sorted.reduce((acc, p) => acc + p, 0) / n;
+  const variance = sorted.reduce((acc, p) => acc + (p - mean) ** 2, 0) / n;
+  const std = Math.sqrt(variance) || (max - min) / 4;
+  const bandwidth = Math.max(1.06 * std * Math.pow(n, -0.2), (max - min) / 200);
+
+  const curve: number[] = [];
+  for (let i = 0; i < DENSITY_POINTS; i++) {
+    const x = min + ((max - min) * i) / (DENSITY_POINTS - 1);
+    let density = 0;
+    for (const p of sorted) {
+      const u = (x - p) / bandwidth;
+      density += Math.exp(-0.5 * u * u);
+    }
+    curve.push(density);
+  }
+  const peak = Math.max(...curve);
+  return curve.map((d) => (peak > 0 ? d / peak : 0));
 }
 
 /** Ohodnotí cenu oproti mediánu podobných inzerátov. */

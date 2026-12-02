@@ -7,7 +7,24 @@ const fmt = (v: number | null) => (v == null ? "–" : formatPrice(Math.round(v)
 export function PriceAnalysis({ stats }: { stats: PriceStats }) {
   if (stats.count < 3) return null;
 
-  const maxCount = Math.max(...stats.buckets.map((b) => b.count), 1);
+  // Gaussova (zvonová) krivka hustoty cien – 48 vzoriek od min po max.
+  const curve = stats.curve ?? [];
+  const W = 400;
+  const H = 120;
+  const TOP = 12; // rezerva nad krivkou
+  const curvePoints =
+    curve.length >= 2
+      ? curve
+          .map(
+            (v, i) =>
+              `${((i / (curve.length - 1)) * W).toFixed(1)},${(H - TOP - v * (H - TOP - 4)).toFixed(1)}`
+          )
+          .join(" ")
+      : "";
+  const medianX =
+    stats.median != null && stats.min != null && stats.max != null && stats.max > stats.min
+      ? ((stats.median - stats.min) / (stats.max - stats.min)) * W
+      : null;
 
   return (
     <section className="mb-5 overflow-hidden rounded-2xl bg-ink-100/70 ring-1 ring-white/10 backdrop-blur">
@@ -32,26 +49,60 @@ export function PriceAnalysis({ stats }: { stats: PriceStats }) {
       </div>
 
       <div className="px-4 pb-4 pt-3">
-        <div className="flex h-28 items-end gap-1.5" role="img" aria-label="Histogram cien">
-          {stats.buckets.map((b, i) => (
-            <div key={i} className="group relative flex h-full flex-1 flex-col justify-end">
-              <span className="mb-1 text-center text-[10px] font-semibold text-ink-500">
-                {b.count > 0 ? b.count : ""}
-              </span>
-              <div
-                className="rounded-t-md bg-gradient-to-t from-brand-500 to-brand-400 transition-all hover:from-brand-600 hover:to-brand-500"
-                style={{
-                  height: `${b.count === 0 ? 2 : Math.max(6, (b.count / maxCount) * 100)}%`,
-                  display: b.count === 0 ? "opacity-40" : undefined,
-                  opacity: b.count === 0 ? 0.25 : 1,
-                }}
+        {curve.length >= 2 ? (
+          <div>
+            <svg
+              viewBox="0 0 400 120"
+              className="h-32 w-full"
+              role="img"
+              aria-label="Gaussova krivka rozloženia cien"
+              preserveAspectRatio="none"
+            >
+              <defs>
+                <linearGradient id="pa-curve-fill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="rgb(124 108 255)" stopOpacity="0.45" />
+                  <stop offset="100%" stopColor="rgb(124 108 255)" stopOpacity="0.03" />
+                </linearGradient>
+              </defs>
+              {/* Vyplnená plocha pod krivkou */}
+              <polygon points={`0,120 ${curvePoints} 400,120`} fill="url(#pa-curve-fill)" />
+              {/* Čiara krivky */}
+              <polyline
+                points={curvePoints}
+                fill="none"
+                stroke="rgb(124 108 255)"
+                strokeWidth="2"
+                strokeLinejoin="round"
+                strokeLinecap="round"
               />
-              <span className="mt-1 truncate text-center text-[9px] leading-tight text-ink-400">
-                {Math.round(b.from)}
-              </span>
+              {/* Medián */}
+              {medianX !== null && (
+                <line
+                  x1={medianX}
+                  y1="14"
+                  x2={medianX}
+                  y2="120"
+                  stroke="rgb(217 70 239)"
+                  strokeWidth="1.5"
+                  strokeDasharray="5 4"
+                />
+              )}
+            </svg>
+            <div className="mt-1 flex items-center justify-between gap-2 text-[10px] leading-tight text-ink-400">
+              <span>{fmt(stats.min)}</span>
+              {medianX !== null && (
+                <span className="font-medium text-fuchsia-400">
+                  ← medián {fmt(stats.median)}
+                </span>
+              )}
+              <span>{fmt(stats.max)}</span>
             </div>
-          ))}
-        </div>
+          </div>
+        ) : (
+          <p className="py-6 text-center text-sm text-ink-400">
+            Krivka rozloženia cien sa zobrazí pri väčšom počte inzerátov.
+          </p>
+        )}
         {stats.min != null && stats.max != null && (
           <p className="mt-1.5 text-center text-[11px] text-ink-400">
             Rozpätie cien: {fmt(stats.min)} – {fmt(stats.max)}
