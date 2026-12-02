@@ -30,8 +30,41 @@ export interface SyncSourceSummary {
   errors: string[];
 }
 
+/**
+ * Zdroje definované v kóde – pri synchronizácii sa automaticky doplnia do
+ * external_sources, ak záznam ešte neexistuje (manuálne vypnutý zdroj sa
+ * prepísaním neaktivuje, is_active sa respektuje).
+ */
+const CODE_DEFINED_SOURCES: Array<{
+  slug: string;
+  name: string;
+  adapter: string;
+  feed_url: string;
+  notes: string;
+}> = [
+  {
+    slug: "autobazar",
+    name: "Autobazar.eu",
+    adapter: "autobazar",
+    feed_url: "https://www.autobazar.eu/sk/rss.xml",
+    notes:
+      "Oficiálny verejný RSS feed – najnovšie inzeráty áut (cca 40 položiek). Kategórie mapované na auto-moto.",
+  },
+];
+
 export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[] }> {
   const admin = createAdminClient();
+
+  // Doplnenie zdrojov definovaných v kóde (idempotentné – existujúce riadky sa nemenia).
+  const { data: existingSourceRows } = await admin
+    .from("external_sources")
+    .select("slug");
+  const existingSourceSlugs = new Set((existingSourceRows ?? []).map((r) => r.slug as string));
+  for (const seeded of CODE_DEFINED_SOURCES) {
+    if (existingSourceSlugs.has(seeded.slug)) continue;
+    await admin.from("external_sources").insert({ ...seeded, is_active: true });
+  }
+
   const { data: sources } = await admin
     .from("external_sources")
     .select("*")

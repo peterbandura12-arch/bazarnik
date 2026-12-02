@@ -101,7 +101,7 @@ export const autobazarAdapter: ExternalSourceAdapter = {
       headers: {
         Accept: "application/rss+xml, application/xml, text/xml, */*",
         "User-Agent":
-          "Mozilla/5.0 (compatible; BazarnikBot/1.0; +https://bazarnik.vercel.app)",
+          "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
       },
       cache: "no-store",
     });
