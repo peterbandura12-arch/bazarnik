@@ -3,50 +3,112 @@
 @theme {
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
 
-  --color-brand-50: #ecfafb;
-  --color-brand-100: #cff3f6;
-  --color-brand-200: #a5e7ec;
-  --color-brand-300: #6fd3dd;
+  /* === TMAVY REZIM - prepisane semanticke farby === */
+
+  --color-brand-50: #0d1d23;
+  --color-brand-100: #122a33;
+  --color-brand-200: #1c4450;
+  --color-brand-300: #2a6c7c;
   --color-brand-400: #35b7c7;
   --color-brand-500: #1a9cae;
-  --color-brand-600: #127e8f;
-  --color-brand-700: #146573;
-  --color-brand-800: #15515d;
-  --color-brand-900: #15444e;
+  --color-brand-600: #1791a3;
+  --color-brand-700: #6fd3e0;
+  --color-brand-800: #9ee4ec;
+  --color-brand-900: #c6f0f4;
 
-  --color-accent-50: #fff6ed;
-  --color-accent-100: #ffead4;
-  --color-accent-200: #fed0a8;
-  --color-accent-300: #fdb071;
+  --color-accent-50: #241505;
+  --color-accent-100: #33200a;
+  --color-accent-200: #4e3410;
+  --color-accent-300: #7d5420;
   --color-accent-400: #fb8338;
   --color-accent-500: #f96416;
-  --color-accent-600: #ea4a0c;
-  --color-accent-700: #c2340c;
-  --color-accent-800: #9a2b12;
-  --color-accent-900: #7c2612;
+  --color-accent-600: #ff7a2e;
+  --color-accent-700: #ffa76b;
+  --color-accent-800: #ffc39c;
+  --color-accent-900: #ffdcc2;
 
-  --color-ink-50: #f6f7f8;
-  --color-ink-100: #eceef1;
-  --color-ink-200: #d5dade;
-  --color-ink-300: #b1bac2;
-  --color-ink-400: #8794a1;
-  --color-ink-500: #687785;
-  --color-ink-600: #535f6c;
-  --color-ink-700: #454e58;
-  --color-ink-800: #3c434b;
-  --color-ink-900: #21262c;
+  --color-ink-50: #0d1117;
+  --color-ink-100: #161c24;
+  --color-ink-200: #232b35;
+  --color-ink-300: #313b47;
+  --color-ink-400: #5b6673;
+  --color-ink-500: #78838f;
+  --color-ink-600: #99a4b0;
+  --color-ink-700: #b8c2cc;
+  --color-ink-800: #d3dbe3;
+  --color-ink-900: #eef2f7;
+
+  /* Pastelove palety pouzivane na chipoch a dlazdiciach - tmave verzie */
+  --color-violet-50: #171329;
+  --color-violet-100: #201a38;
+  --color-violet-200: #3b2f63;
+  --color-violet-700: #b7a3f5;
+  --color-sky-50: #0d1a26;
+  --color-sky-100: #122438;
+  --color-sky-200: #1d3a57;
+  --color-sky-700: #7cc4f0;
+  --color-emerald-50: #0a1f16;
+  --color-emerald-100: #0f2d20;
+  --color-emerald-200: #1a4a34;
+  --color-emerald-700: #6fd9a3;
+  --color-rose-50: #241014;
+  --color-rose-100: #331720;
+  --color-rose-200: #532433;
+  --color-rose-700: #f095ab;
+  --color-amber-50: #241a06;
+  --color-amber-100: #33260b;
+  --color-amber-200: #554012;
+  --color-amber-700: #f5c86e;
+  --color-indigo-50: #131630;
+  --color-indigo-100: #1b2044;
+  --color-indigo-200: #2e3670;
+  --color-indigo-700: #a5b0f5;
+  --color-teal-50: #08201f;
+  --color-teal-100: #0e2d2b;
+  --color-teal-200: #174a46;
+  --color-teal-700: #66d3c8;
+  --color-orange-50: #241505;
+  --color-orange-100: #33200a;
+  --color-orange-200: #553610;
+  --color-orange-700: #f7a35c;
+  --color-cyan-50: #081e26;
+  --color-cyan-100: #0e2c38;
+  --color-cyan-200: #164956;
+  --color-cyan-700: #63cfe3;
+  --color-fuchsia-50: #231023;
+  --color-fuchsia-100: #321732;
+  --color-fuchsia-200: #512451;
+  --color-fuchsia-700: #eb93eb;
+  --color-pink-50: #251017;
+  --color-pink-100: #351824;
+  --color-pink-200: #552438;
+  --color-pink-700: #f295b4;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
   @apply bg-ink-50 text-ink-900 antialiased;
 }
 
+/* Karty a povrchy, ktore boli napisane cez bg-white - prevedene na tmave povrchy */
+.bg-white { background-color: #141a21; }
+.bg-white\/95 { background-color: rgb(17 23 30 / 0.95); }
+.bg-white\/90 { background-color: rgb(19 25 33 / 0.9); }
+.bg-white\/80 { background-color: rgb(21 27 36 / 0.8); }
+.bg-white\/75 { background-color: rgb(21 27 36 / 0.75); }
+.bg-white\/70 { background-color: rgb(23 30 39 / 0.7); }
+.bg-white\/60 { background-color: rgb(25 32 42 / 0.6); }
+.bg-white\/50 { background-color: rgb(26 34 44 / 0.5); }
+.bg-white\/40 { background-color: rgb(27 35 46 / 0.4); }
+.hover\:bg-white:hover { background-color: #1b232d; }
+.from-white { --tw-gradient-from: #1a222c; }
+
 :focus-visible {
-  @apply outline-2 outline-offset-2 outline-brand-600;
+  @apply outline-2 outline-offset-2 outline-brand-400;
 }
 
 @utility container-page {
@@ -127,21 +189,21 @@ body {
   animation: pop 0.35s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
 
-/* Farebna hlavicka pri scrollovani - jemny trojfarebny prechod, farebny okraj a tienenie. */
+/* Farebna hlavicka pri scrollovani - tmava varianta s jemnym prechodom. */
 .hdr-scrolled header {
   background-color: transparent;
   background-image: linear-gradient(
     to right,
-    rgb(236 250 251 / 0.97),
-    rgb(255 255 255 / 0.97) 45%,
-    rgb(255 246 237 / 0.95)
+    rgb(13 29 35 / 0.97),
+    rgb(17 23 30 / 0.97) 45%,
+    rgb(26 18 8 / 0.95)
   );
-  border-color: rgb(111 211 221 / 0.75);
-  box-shadow: 0 12px 30px -16px rgb(19 101 115 / 0.35);
+  border-color: rgb(42 108 124 / 0.75);
+  box-shadow: 0 12px 30px -16px rgb(0 0 0 / 0.6);
 }
 
-/* Obsah je predvolene viditelný. Skrytie spustí iba JS (class `js` na <html>),
-   takže pri chybe či blokovanom JavaScripte nikdy nezostane prázdna stránka. */
+/* Obsah je predvolene viditelny. Skrytie spusti iba JS (class `js` na <html>),
+   takze pri chybe ci blokovanom JavaScripte nikdy nezostane prazdna stranka. */
 .js .reveal {
   opacity: 0;
   transform: translateY(24px);
@@ -188,7 +250,7 @@ body {
   background-image: linear-gradient(
     90deg,
     rgba(255, 255, 255, 0) 0,
-    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0.08) 50%,
     rgba(255, 255, 255, 0) 100%
   );
   animation: shimmer 1.4s infinite;

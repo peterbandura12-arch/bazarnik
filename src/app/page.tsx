@@ -238,7 +238,7 @@ export default async function HomePage() {
       {/* AI asistent */}
       <section className="container-page pb-14 pt-12">
         <div className="relative overflow-hidden rounded-[1.4rem] bg-gradient-to-r from-brand-500 via-violet-500 to-accent-500 p-[2px] shadow-xl shadow-brand-300/30">
-        <div className="relative overflow-hidden rounded-[1.3rem] bg-gradient-to-br from-brand-700 via-brand-800 to-violet-900 px-6 py-12 text-center sm:px-12">
+        <div className="relative overflow-hidden rounded-[1.3rem] bg-gradient-to-br from-[#0c2a31] via-[#0e1f2e] to-[#241b47] px-6 py-12 text-center sm:px-12">
           <div
             aria-hidden
             className="animate-float-slow pointer-events-none absolute -left-10 top-6 h-40 w-40 rounded-full bg-violet-400/20 blur-3xl"
