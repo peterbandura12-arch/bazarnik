@@ -447,11 +447,11 @@ a:hover .brand-line {
   transform: scaleX(1);
 }
 
-/* Hlavicka pri scrolovani - tmave sklo */
+/* Hlavicka pri scrolovani - fialovo tonovane sklo */
 .hdr-scrolled header {
-  background-color: rgb(8 9 12 / 0.88);
+  background-color: rgb(19 14 40 / 0.88);
   backdrop-filter: blur(14px);
-  border-color: rgb(255 255 255 / 0.08);
+  border-color: rgb(168 85 247 / 0.16);
   box-shadow: 0 14px 40px -20px rgb(0 0 0 / 0.8);
 }
 

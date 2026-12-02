@@ -28,7 +28,7 @@ export async function Header() {
     "hidden h-10 w-10 items-center justify-center rounded-xl border border-transparent text-ink-500 transition-all duration-200 hover:border-white/10 hover:bg-white/5 hover:text-ink-900 sm:flex";
 
   return (
-    <header className="relative z-40 border-b border-white/5 bg-ink-50/80 backdrop-blur-xl transition-all duration-300">
+    <header className="relative z-40 border-b border-purple-400/15 bg-[#130e28]/80 backdrop-blur-xl transition-all duration-300">
       <div className="container-page">
         <div className="flex h-16 items-center gap-3">
           <MobileNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
@@ -79,14 +79,14 @@ export async function Header() {
           </div>
         </div>
 
-        <div className="border-t border-white/5">
+        <div className="border-t border-purple-400/10">
           <div className="flex gap-1.5 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORY_TREE.map((cat) => (
               <Link
                 key={cat.slug}
                 href={"/inzeraty?category=" + cat.slug}
                 prefetch
-                className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-ink-200/50 px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-ink-500 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/[0.08] hover:text-brand-700"
+                className="flex shrink-0 items-center gap-1.5 rounded-full border border-purple-400/15 bg-purple-500/[0.08] px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-ink-400 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/[0.12] hover:text-brand-700"
               >
                 <CategoryIcon slug={cat.slug} className="h-3.5 w-3.5 text-brand-500/80" />
                 {cat.name}

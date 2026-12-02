@@ -31,8 +31,8 @@ export function MegaMenu() {
       </button>
 
       {open && activeCategory && (
-        <div className="absolute left-0 top-full z-50 mt-1 flex w-[720px] overflow-hidden rounded-2xl border border-white/10 bg-ink-100/95 shadow-2xl shadow-black/60 ring-1 ring-white/5 backdrop-blur-xl">
-          <ul className="w-60 shrink-0 border-r border-white/5 bg-ink-50/80 py-2">
+        <div className="absolute left-0 top-full z-50 mt-1 flex w-[720px] overflow-hidden rounded-2xl border border-purple-400/15 bg-[#151030]/95 shadow-2xl shadow-black/60 ring-1 ring-purple-400/10 backdrop-blur-xl">
+          <ul className="w-60 shrink-0 border-r border-purple-400/10 bg-[#130e28]/95 py-2">
             {CATEGORY_TREE.map((cat) => (
               <li key={cat.slug}>
                 <button
