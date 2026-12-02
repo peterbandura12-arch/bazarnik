@@ -1,11 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles, ShieldCheck, Zap, SearchCheck, Plus } from "lucide-react";
+import { ArrowRight, ShieldCheck, Zap, SearchCheck, Plus } from "lucide-react";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { OpenChatButton } from "@/components/ui/OpenChatButton";
+import { TiltCard } from "@/components/motion/TiltCard";
+import { AiOrb } from "@/components/motion/AiOrb";
 import { CATEGORY_EMOJI, CATEGORY_TREE } from "@/lib/categories";
 import { getCategoryCounts, getPopularListings, getLatestListings } from "@/lib/listings";
 import { getCurrentProfile, isSupabaseConfigured } from "@/lib/supabase/server";
@@ -186,7 +188,9 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {popular.items.map((listing, index) => (
               <Reveal key={listing.id} delay={(index % 4) * 60}>
-                <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
+                <TiltCard>
+                  <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -204,7 +208,9 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {latest.items.map((listing, index) => (
               <Reveal key={listing.id} delay={(index % 4) * 60}>
-                <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
+                <TiltCard>
+                  <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
+                </TiltCard>
               </Reveal>
             ))}
           </div>
@@ -262,14 +268,8 @@ export default async function HomePage() {
               />
             </div>
             <div className="relative">
-              <span className="relative mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/15 ring-1 ring-brand-400/30">
-                <span
-                  aria-hidden
-                  className="animate-orb absolute inset-1 rounded-xl bg-brand-500/40 blur-md"
-                />
-                <Sparkles className="relative h-6 w-6 text-brand-700" aria-hidden />
-              </span>
-              <h2 className="mt-5 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
+              <AiOrb className="mx-auto" />
+              <h2 className="mt-6 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
                 Nechaj AI, nech ti vyhľadá
               </h2>
               <p className="mx-auto mt-2 max-w-xl text-sm text-ink-500 sm:text-base">
