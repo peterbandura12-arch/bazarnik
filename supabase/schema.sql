@@ -212,6 +212,8 @@ create table public.external_listings (
   image_url text,
   published_at timestamptz,
   fetched_at timestamptz not null default now(),
+  -- Kedy sme naposledy overili detail na pôvodnom portáli (NULL = ešte nikdy).
+  last_checked_at timestamptz,
   is_available boolean not null default true,
   content_hash text,
   focal_x double precision,
@@ -220,6 +222,7 @@ create table public.external_listings (
 );
 
 create index idx_external_listings_source on public.external_listings(source_id, is_available);
+create index idx_external_listings_recheck on public.external_listings(source_id, last_checked_at) where is_available;
 create index idx_external_listings_category on public.external_listings(category_id, published_at desc);
 create index idx_external_listings_price on public.external_listings(price);
 

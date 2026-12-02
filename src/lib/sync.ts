@@ -6,6 +6,7 @@ import { computeFocalPoint } from "@/lib/image-focus";
 import { refineCategoryByTitle } from "@/lib/category-refine";
 import { aiClassifyCategoriesVision } from "@/lib/category-ai";
 import { isAiEnabled } from "@/lib/ai";
+import { recheckSourceListings } from "@/lib/recheck";
 import { slugify } from "@/lib/utils";
 
 /**
@@ -17,7 +18,10 @@ export interface SyncSourceSummary {
   source: string;
   imported: number;
   updated: number;
-  archived: number;
+  /** Overené na portáli, že ešte žijú. */
+  rechecked: number;
+  /** Potvrdené ako predané/odstránené na portáli – skryté. */
+  removed: number;
   refined?: number;
   scanned?: number;
   aiRefined?: number;
@@ -43,7 +47,7 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
   for (const source of sources ?? []) {
     const adapter = getAdapter(source.slug);
     if (!adapter) {
-      summary.push({ source: source.slug, imported: 0, updated: 0, archived: 0, errors: ["Adaptér neexistuje"] });
+      summary.push({ source: source.slug, imported: 0, updated: 0, rechecked: 0, removed: 0, errors: ["Adaptér neexistuje"] });
       continue;
     }
 
@@ -139,22 +143,10 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
         }
       }
 
-      // Vyradenie inzerátov, ktoré sa dlhšie neobjavujú v feedoch (sú z portálu predané/vymazané).
-      const availabilityCutoff = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
-      const { count: stale } = await admin
-        .from("external_listings")
-        .select("id", { count: "exact", head: true })
-        .eq("source_id", source.id)
-        .eq("is_available", true)
-        .lt("fetched_at", availabilityCutoff);
-      if (stale && stale > 0) {
-        await admin
-          .from("external_listings")
-          .update({ is_available: false })
-          .eq("source_id", source.id)
-          .eq("is_available", true)
-          .lt("fetched_at", availabilityCutoff);
-      }
+      // Overenie na pôvodnom portáli: skryje sa IBA to, čo je tam už predané/
+      // odstránené (404, presmerovanie, jednoznačný text). Inzeráty, ktoré
+      // vypadli len z najnovšieho feedu, zostávajú – sú stále na predaj.
+      const recheck = await recheckSourceListings(admin, source.id, source.slug);
 
       // Prehodnotenie kategórií podľa názvu (napr. smart hodinky z Bazoš sekcie mobil).
       const slugById = new Map((categories ?? []).map((c) => [c.id, c.slug]));
@@ -383,7 +375,7 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
         .update({ last_synced_at: new Date().toISOString() })
         .eq("id", source.id);
 
-      const summaryEntry: SyncSourceSummary = { source: source.slug, imported, updated, archived: stale ?? 0, refined, scanned, aiRefined, aiChecked, aiProposed, errors: [] };
+      const summaryEntry: SyncSourceSummary = { source: source.slug, imported, updated, rechecked: recheck.rechecked, removed: recheck.removed, refined, scanned, aiRefined, aiChecked, aiProposed, errors: [...recheck.errors] };
       if (aiError) summaryEntry.errors.push(`AI: ${aiError}`);
       if (aiSample) summaryEntry.errors.push(`AI sample: ${aiSample}`);
       summary.push(summaryEntry);
@@ -392,7 +384,8 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
         source: source.slug,
         imported: 0,
         updated: 0,
-        archived: 0,
+        rechecked: 0,
+        removed: 0,
         errors: [error instanceof Error ? error.message : "Neznáma chyba"],
       });
     }

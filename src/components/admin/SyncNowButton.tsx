@@ -8,7 +8,8 @@ type SyncSourceSummary = {
   source: string;
   imported: number;
   updated: number;
-  archived: number;
+  rechecked: number;
+  removed: number;
   errors: string[];
 };
 
@@ -29,7 +30,7 @@ export function SyncNowButton() {
         const summary = (data.summary ?? []) as SyncSourceSummary[];
         const lines = summary.map(
           (s) =>
-            `${s.source}: +${s.imported} nových, ${s.updated} aktualizovaných, ${s.archived} vyradených${
+            `${s.source}: +${s.imported} nových, ${s.updated} aktualizovaných, ${s.removed} skrytých (predané/odstránené), ${s.rechecked} skontrolovaných na portáli${
               s.errors.length > 0 ? ` (${s.errors.length} chýb)` : ""
             }`,
         );

@@ -30,6 +30,10 @@ const itemSchema = z.object({
 const bodySchema = z.object({
   source: z.string().min(1).max(60),
   items: z.array(itemSchema).max(1000),
+  // Výsledky rechecku detailov (overenie na pôvodnom portáli):
+  // overene zijuce dostanu last_checked_at, potvrdeno predane/odstranene sa skryju.
+  checkedExternalIds: z.array(z.string().min(1).max(120)).max(500).optional(),
+  removedExternalIds: z.array(z.string().min(1).max(120)).max(500).optional(),
 });
 
 async function handle(request: Request) {
@@ -56,7 +60,7 @@ async function handle(request: Request) {
       { status: 400 }
     );
   }
-  const { source: sourceSlug, items } = parsedBody.data;
+  const { source: sourceSlug, items, checkedExternalIds = [], removedExternalIds = [] } = parsedBody.data;
 
   const admin = createAdminClient();
   const { data: source } = await admin
@@ -166,6 +170,28 @@ async function handle(request: Request) {
       });
       if (error) errors++;
       else imported++;
+    }
+  }
+
+  // Výsledky rechecku: overené živé inzeráty dostanú last_checked_at (ďalší
+  // recheck ich preskočí), potvrdené predané/odstránené sa skryjú.
+  if (checkedExternalIds.length > 0) {
+    for (let i = 0; i < checkedExternalIds.length; i += 200) {
+      await admin
+        .from("external_listings")
+        .update({ last_checked_at: nowIso })
+        .eq("source_id", source.id)
+        .in("external_id", checkedExternalIds.slice(i, i + 200));
+    }
+  }
+  if (removedExternalIds.length > 0) {
+    for (let i = 0; i < removedExternalIds.length; i += 200) {
+      await admin
+        .from("external_listings")
+        .update({ is_available: false })
+        .eq("source_id", source.id)
+        .eq("is_available", true)
+        .in("external_id", removedExternalIds.slice(i, i + 200));
     }
   }
 

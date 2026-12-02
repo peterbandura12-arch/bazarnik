@@ -189,6 +189,8 @@ const DEFAULT_SUBDOMAINS = [
 const SECOND_PAGE_SUBDOMAINS = new Set(["mobily", "elektro", "pocitace", "auto", "dom"]);
 
 const PAUSE_MS = 700;
+const RECHECK_LIMIT = 30;
+const RECHECK_PAUSE_MS = 500;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 const HEADERS = {
@@ -290,6 +292,83 @@ function subdomainOf(url) {
   return m ? m[1].toLowerCase() : null;
 }
 
+/**
+ * Overenie starych inzeratov priamo na Bazar.sk – skry sa len to, co je tam
+ * uz predane/odstranene (HTTP 404/410, presmerovanie mimo detailu alebo
+ * jednoznacny text). Nejednoznacne stavy (blokacia, 5xx, timeout) nic nemenia.
+ * Logika je zrkadlena v src/lib/recheck.ts.
+ */
+const GONE_MARKERS = [
+  "inzerat neexistuje",
+  "inzerat uz neexistuje",
+  "inzerat bol odstran",
+  "inzerat bol vymazan",
+  "inzerat expiroval",
+  "inzerat nebol najden",
+  "ponuka bola odstranena",
+  "inzerat byl odstranen",
+  "inzerat byl vymazan",
+  "inzerat jiz neexistuje",
+  "tento inzerat jiz nebyl nalezen",
+];
+const SOLD_PATTERNS = [/(?<!ne )bol predan/, /(?<!ne )boli predane/];
+
+function normalizeText(input) {
+  return input.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ");
+}
+
+function looksGone(html) {
+  const hay = normalizeText(html);
+  if (SOLD_PATTERNS.some((p) => p.test(hay))) return true;
+  return GONE_MARKERS.some((m) => hay.includes(m));
+}
+
+async function recheckBatch() {
+  const checked = [];
+  const removed = [];
+  let queueRes;
+  try {
+    queueRes = await fetch(`${BASE}/api/external-recheck-queue?source=bazarsk&limit=${RECHECK_LIMIT}`, {
+      headers: { Authorization: `Bearer ${SECRET}` },
+      signal: AbortSignal.timeout(30000),
+    });
+    if (!queueRes.ok) {
+      console.warn(`Recheck fronta: HTTP ${queueRes.status} – preskakujem.`);
+      return { checked, removed };
+    }
+  } catch (err) {
+    console.warn(`Recheck fronta: chyba ${String(err && err.message ? err.message : err).slice(0, 80)} – preskakujem.`);
+    return { checked, removed };
+  }
+
+  const queue = await queueRes.json();
+  for (const item of queue.items ?? []) {
+    let verdict = "unknown";
+    try {
+      const res = await fetch(item.url, { headers: HEADERS, redirect: "follow", signal: AbortSignal.timeout(15000) });
+      if (res.status === 404 || res.status === 410) {
+        verdict = "gone";
+      } else if (res.ok) {
+        const finalPath = new URL(res.url).pathname;
+        const originalPath = new URL(item.url).pathname;
+        if (finalPath !== originalPath && !finalPath.includes(String(item.externalId))) {
+          verdict = "gone";
+        } else {
+          const html = await res.text();
+          verdict = looksGone(html) ? "gone" : "alive";
+        }
+      }
+    } catch {
+      verdict = "unknown";
+    }
+    if (verdict === "gone") removed.push(item.externalId);
+    if (verdict === "alive") checked.push(item.externalId);
+    await sleep(RECHECK_PAUSE_MS);
+  }
+  console.log(`Recheck: overenych=${checked.length}, predanych/odstranenych=${removed.length}`);
+  return { checked, removed };
+}
+
 async function fetchPage(url) {
   try {
     const res = await fetch(url, { headers: HEADERS, signal: AbortSignal.timeout(20000) });
@@ -380,10 +459,16 @@ async function main() {
   }
 
   const items = [...byId.values()];
+  const recheck = await recheckBatch();
   const res = await fetch(`${BASE}/api/external-import`, {
     method: "POST",
     headers: { Authorization: `Bearer ${SECRET}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ source: "bazarsk", items }),
+    body: JSON.stringify({
+      source: "bazarsk",
+      items,
+      checkedExternalIds: recheck.checked,
+      removedExternalIds: recheck.removed,
+    }),
     signal: AbortSignal.timeout(120000),
   });
   const text = await res.text();
