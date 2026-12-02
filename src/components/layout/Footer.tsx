@@ -8,7 +8,7 @@ export function Footer() {
   const topCategories = CATEGORY_TREE.slice(0, 6);
 
   return (
-    <footer className="relative mt-20">
+    <footer className="relative z-10 mt-20">
       {/* Svetelna ciara navrchu */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-500/50 to-transparent" />
       <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-brand-500/5 to-transparent" />
