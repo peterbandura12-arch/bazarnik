@@ -9,7 +9,7 @@ import { Badge } from "@/components/ui/Badge";
 import { getListingBySlug, getSimilarListings, collectPricedSample } from "@/lib/listings";
 import { ExpandableText } from "@/components/listings/ExpandableText";
 import { LoginGate } from "@/components/auth/LoginGate";
-import { getCategoryPath, isLeafCategory } from "@/lib/categories";
+import { getCategoryPath, supportsPriceAnalysis } from "@/lib/categories";
 import { computePriceStats, getPriceVerdict } from "@/lib/price-analysis";
 import { PriceAnalysis } from "@/components/listings/PriceAnalysis";
 import { CONDITION_LABELS, formatDate, formatPrice } from "@/lib/utils";
@@ -131,7 +131,7 @@ export default async function ListingDetailPage({ params }: PageProps) {
   // (bez tohto inzerátu). Má zmysel len v konkrétnej podkategórii.
   const leafCategory = categoryPath.at(-1);
   const priceCompareCandidate =
-    Boolean(leafCategory && isLeafCategory(leafCategory.slug) && (listing.price ?? 0) > 0);
+    Boolean(leafCategory && supportsPriceAnalysis(leafCategory.slug) && (listing.price ?? 0) > 0);
   const priceSample = priceCompareCandidate
     ? (await collectPricedSample({ category: leafCategory!.slug })).filter(
         (p) => p.id !== listing.id

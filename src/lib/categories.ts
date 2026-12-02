@@ -214,6 +214,18 @@ export function isLeafCategory(slug: string): boolean {
   return Boolean(category && category.children.length === 0);
 }
 
+/**
+ * Kategórie, kde je aj listová podkategória príliš nehomogénna na analýzu cien.
+ * Osobné autá: od starej Fabie (500 €) po nové BMW (100 000 €) – medián všetkých
+ * áut by hodnotenie jednotlivých inzerátov zavádzal.
+ */
+const PRICE_ANALYSIS_EXCLUDED = new Set(["osobne-automobily"]);
+
+/** Má analýza cien (porovnávanie) v tejto kategórii zmysel? */
+export function supportsPriceAnalysis(slug: string): boolean {
+  return isLeafCategory(slug) && !PRICE_ANALYSIS_EXCLUDED.has(slug);
+}
+
 export function getCategoryLabel(slug: string): string | undefined {
   return findCategory(slug)?.name;
 }

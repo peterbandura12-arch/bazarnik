@@ -7,7 +7,7 @@ import { Pagination } from "@/components/listings/Pagination";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ButtonLink } from "@/components/ui/Button";
 import { searchListings, collectPricedSample, type SortOption } from "@/lib/listings";
-import { getCategoryPath, getCategoryNavChips, isLeafCategory } from "@/lib/categories";
+import { getCategoryPath, getCategoryNavChips, supportsPriceAnalysis } from "@/lib/categories";
 import { computePriceStats, getPriceVerdict } from "@/lib/price-analysis";
 import { PriceAnalysis } from "@/components/listings/PriceAnalysis";
 import { safeSearchExternal } from "@/lib/meta-search";
@@ -47,7 +47,7 @@ export default async function ListingsPage({ searchParams }: PageProps) {
   const profile = isSupabaseConfigured() ? await getCurrentProfile() : null;
   // Analýza cien má zmysel pri hľadaní aj v listovej (konkrétnej) kategórii –
   // v hlavných kategóriách by priemery zmiešaných produktov boli nezmyselné.
-  const showPriceAnalysis = Boolean(filters.q) || (filters.category ? isLeafCategory(filters.category) : false);
+  const showPriceAnalysis = Boolean(filters.q) || (filters.category ? supportsPriceAnalysis(filters.category) : false);
   const [result, pricedSample, externalResults] = await Promise.all([
     searchListings(filters),
     showPriceAnalysis ? collectPricedSample(filters) : Promise.resolve([]),
