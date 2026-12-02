@@ -91,14 +91,10 @@ export default async function HomePage() {
   return (
     <div className="pb-16">
       {/* Hero */}
-      <section className="relative overflow-hidden border-b border-white/5">
+      <section className="relative overflow-hidden">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          {/* Obria fialovo-magenta žiara stúpajúca zospodu — ako Framer hero (statická) */}
-          <div className="absolute -bottom-64 left-1/2 h-[36rem] w-[72rem] -translate-x-1/2 rounded-full bg-purple-600/25 blur-[160px]" />
-          <div className="absolute -bottom-40 left-1/2 h-[22rem] w-[40rem] -translate-x-1/2 rounded-full bg-fuchsia-600/20 blur-[120px]" />
-          {/* Jemná žiara hore */}
-          <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand-500/15 blur-[120px]" />
-          {/* Jemna mriezka */}
+          {/* Jemna mriezka — osvetlenie zabezpecuje globalna ambientna ziara v layoute,
+                  takze prechod medzi hero a obsahom je bezsvy */}
           <div
             className="absolute inset-0 opacity-[0.15]"
             style={{

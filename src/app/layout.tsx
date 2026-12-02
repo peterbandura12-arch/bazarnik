@@ -62,10 +62,11 @@ export default async function RootLayout({
           className="pointer-events-none fixed inset-0 z-0"
           style={{
             background:
-              "radial-gradient(64rem 36rem at 50% -10rem, rgb(124 108 255 / 0.30), transparent 62%)," +
-              "radial-gradient(50rem 30rem at 92% 22%, rgb(168 85 247 / 0.17), transparent 62%)," +
-              "radial-gradient(52rem 32rem at 4% 62%, rgb(217 70 239 / 0.14), transparent 62%)," +
-              "radial-gradient(72rem 40rem at 50% 114%, rgb(147 51 234 / 0.24), transparent 66%)",
+              "radial-gradient(70rem 40rem at 50% -12rem, rgb(124 108 255 / 0.36), transparent 62%)," +
+              "radial-gradient(54rem 32rem at 94% 24%, rgb(168 85 247 / 0.20), transparent 62%)," +
+              "radial-gradient(54rem 32rem at 2% 60%, rgb(217 70 239 / 0.17), transparent 62%)," +
+              "radial-gradient(80rem 44rem at 50% 116%, rgb(147 51 234 / 0.30), transparent 66%)," +
+              "radial-gradient(56rem 30rem at 50% 108%, rgb(217 70 239 / 0.16), transparent 62%)",
           }}
         />
         <ChatProvider>
