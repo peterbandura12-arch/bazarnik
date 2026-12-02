@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Zap, SearchCheck, Plus } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Zap, SearchCheck, Plus } from "lucide-react";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { ButtonLink } from "@/components/ui/Button";
