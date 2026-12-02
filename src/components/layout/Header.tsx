@@ -23,8 +23,11 @@ export async function Header() {
   const isLoggedIn = Boolean(profile);
   const isAdmin = profile?.role === "admin";
 
+  const iconLink =
+    "hidden h-10 w-10 items-center justify-center rounded-xl border border-transparent text-ink-500 transition-all duration-200 hover:border-white/10 hover:bg-white/5 hover:text-ink-900 sm:flex";
+
   return (
-    <header className="relative border-b border-ink-200 bg-white/95 backdrop-blur transition-all duration-300">
+    <header className="relative z-40 border-b border-white/5 bg-ink-50/80 backdrop-blur-xl transition-all duration-300">
       <div className="container-page">
         <div className="flex h-16 items-center gap-3">
           <MobileNav isLoggedIn={isLoggedIn} isAdmin={isAdmin} />
@@ -38,28 +41,28 @@ export async function Header() {
                 <Link
                   href="/profil/oblubene"
                   aria-label="Obľúbené inzeráty"
-                  className="hidden h-10 w-10 items-center justify-center rounded-lg text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 sm:flex"
+                  className={iconLink}
                 >
                   <Heart className="h-5 w-5" />
                 </Link>
                 <Link
                   href="/profil/spravy"
                   aria-label="Správy"
-                  className="hidden h-10 w-10 items-center justify-center rounded-lg text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 sm:flex"
+                  className={iconLink}
                 >
                   <MessageCircle className="h-5 w-5" />
                 </Link>
                 <Link
                   href="/profil/notifikacie"
                   aria-label="Notifikácie"
-                  className="hidden h-10 w-10 items-center justify-center rounded-lg text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900 sm:flex"
+                  className={iconLink}
                 >
                   <Bell className="h-5 w-5" />
                 </Link>
                 <UserMenu name={profile?.full_name ?? profile?.email ?? "Používateľ"} isAdmin={isAdmin} />
               </>
             ) : (
-              <div className="hidden items-center gap-2 lg:flex">
+              <div className="hidden items-center gap-1 lg:flex">
                 <ButtonLink href="/prihlasenie" variant="ghost" size="sm">
                   Prihlásenie
                 </ButtonLink>
@@ -68,21 +71,21 @@ export async function Header() {
                 </ButtonLink>
               </div>
             )}
-            <ButtonLink href="/pridat-inzerat" variant="accent" size="sm" className="ml-1">
+            <ButtonLink href="/pridat-inzerat" variant="primary" size="sm" className="sheen ml-1">
               <Plus className="h-4 w-4" />
               <span className="hidden sm:inline">Pridať inzerát</span>
             </ButtonLink>
           </div>
         </div>
 
-        <div className="border-t border-ink-100">
+        <div className="border-t border-white/5">
           <div className="flex gap-1.5 overflow-x-auto py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {CATEGORY_TREE.map((cat) => (
               <Link
                 key={cat.slug}
                 href={"/inzeraty?category=" + cat.slug}
                 prefetch
-                className="flex shrink-0 items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3 py-1.5 text-xs font-medium text-ink-600 transition-colors duration-150 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700"
+                className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-500 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-brand-700"
               >
                 <span aria-hidden>{CATEGORY_EMOJI[cat.slug] ?? "📦"}</span>
                 {cat.name}
@@ -95,18 +98,18 @@ export async function Header() {
           <SearchBar />
         </div>
 
-        <nav className="hidden items-center gap-1 pb-1 lg:flex" aria-label="Hlavná navigácia">
+        <nav className="hidden items-center gap-1 pb-1.5 lg:flex" aria-label="Hlavná navigácia">
           <MegaMenu />
-          <Link href="/inzeraty" className="rounded-lg px-3 py-2 text-sm text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900">
+          <Link href="/inzeraty" className="rounded-lg px-3 py-2 text-sm text-ink-500 transition-colors hover:bg-white/5 hover:text-ink-900">
             Všetky inzeráty
           </Link>
-          <Link href="/externe-vyhladavanie" className="rounded-lg px-3 py-2 text-sm text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900">
+          <Link href="/externe-vyhladavanie" className="rounded-lg px-3 py-2 text-sm text-ink-500 transition-colors hover:bg-white/5 hover:text-ink-900">
             Hľadať na portáloch
           </Link>
           {!isLoggedIn && (
             <Link
               href="/profil/oblubene"
-              className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-ink-600 transition-colors hover:bg-ink-100 hover:text-ink-900"
+              className="ml-auto flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-ink-500 transition-colors hover:bg-white/5 hover:text-ink-900"
             >
               <Heart className="h-4 w-4" /> Obľúbené
             </Link>

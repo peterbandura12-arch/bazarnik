@@ -120,7 +120,7 @@ function ChatResults({ items, onClose }: { items: UnifiedListing[]; onClose: () 
               <Link
                 href={buildListingUrl(item)}
                 onClick={onClose}
-                className="flex items-center gap-2 rounded-lg border border-ink-200 bg-white p-2 text-sm transition hover:border-brand-300 hover:bg-brand-50"
+                className="flex items-center gap-2 rounded-lg border border-white/10 bg-ink-100 p-2 text-sm transition hover:border-brand-300 hover:bg-brand-50"
               >
                 {item.image_url ? (
                   <span className="relative h-10 w-10 shrink-0">
@@ -284,7 +284,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
   return (
     <div className="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
       {open && !isLoggedIn && (
-        <div className="flex w-[min(92vw,340px)] flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-2xl animate-fade-up">
+        <div className="flex w-[min(92vw,340px)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-100 shadow-2xl animate-fade-up">
           <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-brand-600 to-brand-800 px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5" />
@@ -302,7 +302,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
           <div className="flex flex-col items-center p-6 text-center">
             <span
               aria-hidden
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-violet-600 text-white shadow-lg"
+              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-400 text-white shadow-lg"
             >
               <LockKeyhole className="h-7 w-7" />
             </span>
@@ -320,7 +320,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
               </Link>
               <Link
                 href="/registracia"
-                className="flex h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-brand-600 to-violet-600 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-violet-500"
+                className="flex h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-brand-500 to-brand-400 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-brand-600"
               >
                 Zaregistrovať sa
               </Link>
@@ -331,7 +331,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
       )}
 
       {open && isLoggedIn && (
-        <div className="flex h-[480px] max-h-[72vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-ink-200 bg-white shadow-2xl animate-fade-up">
+        <div className="flex h-[480px] max-h-[72vh] w-[min(92vw,380px)] flex-col overflow-hidden rounded-2xl border border-white/10 bg-ink-100 shadow-2xl animate-fade-up">
           <div className="flex items-center justify-between gap-2 bg-gradient-to-r from-brand-600 to-brand-800 px-4 py-3 text-white">
             <div className="flex items-center gap-2">
               <Bot className="h-5 w-5" />
@@ -381,7 +381,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
             )}
           </div>
 
-          <div className="flex items-center gap-2 border-t border-ink-200 p-2.5">
+          <div className="flex items-center gap-2 border-t border-white/10 p-2.5">
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -392,7 +392,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
                 }
               }}
               placeholder="Čo hľadáte alebo sa chcete spýtať?"
-              className="min-w-0 flex-1 rounded-full border border-ink-200 bg-ink-50 px-4 py-2 text-sm outline-none focus:border-brand-500"
+              className="min-w-0 flex-1 rounded-full border border-white/10 bg-ink-50 px-4 py-2 text-sm outline-none focus:border-brand-500"
             />
             <button
               type="button"
@@ -420,7 +420,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
           href="/profil/oblubene"
           title="Obľúbené položky"
           aria-label="Obľúbené položky"
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-ink-200 bg-white text-rose-500 shadow-lg transition-transform duration-300 hover:scale-110 hover:text-rose-600 active:scale-95"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-white/10 bg-ink-100 text-rose-500 shadow-lg transition-transform duration-300 hover:scale-110 hover:text-rose-600 active:scale-95"
         >
           <Heart className="h-5 w-5" />
         </Link>

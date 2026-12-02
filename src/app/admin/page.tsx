@@ -22,7 +22,7 @@ export default async function AdminStatsPage() {
   return (
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {stats.map((s) => (
-        <div key={s.label} className="rounded-xl border border-ink-200 bg-white p-5">
+        <div key={s.label} className="rounded-xl border border-white/10 bg-ink-100 p-5">
           <p className="text-2xl font-bold text-ink-900">{s.value}</p>
           <p className="mt-1 text-sm text-ink-500">{s.label}</p>
         </div>

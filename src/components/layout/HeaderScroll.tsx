@@ -37,7 +37,7 @@ export function HeaderScroll({ children }: { children: ReactNode }) {
     <div className={cn("sticky top-0 z-40", scrolled && "hdr-scrolled")}>
       <div aria-hidden className="absolute inset-x-0 top-0 z-10 h-[3px] overflow-hidden">
         <div
-          className="h-full origin-left bg-gradient-to-r from-brand-500 via-violet-500 to-accent-500"
+          className="h-full origin-left bg-gradient-to-r from-brand-500 via-brand-600 to-accent-500"
           style={{ transform: `scaleX(${progress})` }}
         />
       </div>

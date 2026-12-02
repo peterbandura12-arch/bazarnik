@@ -10,21 +10,21 @@ export function PriceAnalysis({ stats }: { stats: PriceStats }) {
   const maxCount = Math.max(...stats.buckets.map((b) => b.count), 1);
 
   return (
-    <section className="mb-5 overflow-hidden rounded-xl border border-ink-200 bg-white">
-      <header className="flex items-center gap-2 border-b border-ink-100 bg-ink-50/60 px-4 py-2.5">
+    <section className="mb-5 overflow-hidden rounded-2xl bg-ink-100/70 ring-1 ring-white/10 backdrop-blur">
+      <header className="flex items-center gap-2 border-b border-white/5 bg-ink-50/40 px-4 py-2.5">
         <BarChart3 className="h-4 w-4 text-brand-600" aria-hidden />
         <h2 className="text-sm font-bold text-ink-900">Analýza cien</h2>
         <span className="ml-auto text-xs text-ink-400">{stats.count} inzerátov s cenou</span>
       </header>
 
-      <div className="grid grid-cols-2 gap-px bg-ink-100 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-px bg-white/5 sm:grid-cols-4">
         {[
           { label: "Priemer", value: fmt(stats.average) },
           { label: "Medián", value: fmt(stats.median) },
           { label: "Najnižšia", value: fmt(stats.min) },
           { label: "Najvyššia", value: fmt(stats.max) },
         ].map((tile) => (
-          <div key={tile.label} className="bg-white px-4 py-3">
+          <div key={tile.label} className="bg-ink-100 px-4 py-3">
             <p className="text-[11px] font-medium uppercase tracking-wide text-ink-400">{tile.label}</p>
             <p className="mt-0.5 text-lg font-bold text-ink-900">{tile.value}</p>
           </div>

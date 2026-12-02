@@ -45,7 +45,7 @@ function LoginForm() {
 
   return (
     <div className="container-page flex justify-center py-12">
-      <div className="w-full max-w-md rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-ink-100 p-6 sm:p-8">
         <h1 className="text-xl font-bold text-ink-900">Prihlásenie</h1>
         <p className="mt-1 text-sm text-ink-500">Prihláste sa do svojho účtu Bazárnik.</p>
 
@@ -72,7 +72,7 @@ function LoginForm() {
           </Field>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+            <p className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-700" role="alert">
               {error}
             </p>
           )}

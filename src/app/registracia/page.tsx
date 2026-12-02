@@ -73,7 +73,7 @@ function RegisterForm() {
   if (success) {
     return (
       <div className="container-page flex justify-center py-12">
-        <div className="w-full max-w-md rounded-2xl border border-green-200 bg-green-50 p-6 text-center sm:p-8">
+        <div className="w-full max-w-md rounded-2xl ring-1 ring-green-400/30 bg-green-100 p-6 text-center sm:p-8">
           <h1 className="text-lg font-bold text-green-900">Registrácia takmer dokončená</h1>
           <p className="mt-2 text-sm text-green-800">
             Na adresu <strong>{email}</strong> sme odoslali overovací e-mail. Potvrďte adresu
@@ -92,7 +92,7 @@ function RegisterForm() {
 
   return (
     <div className="container-page flex justify-center py-12">
-      <div className="w-full max-w-md rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-ink-100 p-6 sm:p-8">
         <h1 className="text-xl font-bold text-ink-900">Registrácia</h1>
         <p className="mt-1 text-sm text-ink-500">Vytvorte si účet a pridávajte inzeráty zdarma.</p>
 
@@ -139,7 +139,7 @@ function RegisterForm() {
           </Field>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+            <p className="rounded-lg bg-red-100 px-3 py-2 text-sm text-red-700" role="alert">
               {error}
             </p>
           )}

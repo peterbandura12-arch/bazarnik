@@ -3,8 +3,8 @@ import { FlaskConical } from "lucide-react";
 export function DemoBanner({ visible }: { visible: boolean }) {
   if (!visible) return null;
   return (
-    <div className="border-b border-amber-200 bg-amber-50">
-      <div className="container-page flex items-center gap-2 py-2 text-xs text-amber-900">
+    <div className="border-b border-amber-400/30 bg-amber-100">
+      <div className="container-page flex items-center gap-2 py-2 text-xs text-amber-700">
         <FlaskConical className="h-4 w-4 shrink-0" />
         <span>
           <strong>Ukážkový režim (demo).</strong> Databáza nie je pripojená – zobrazujú sa

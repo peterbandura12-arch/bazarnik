@@ -10,9 +10,9 @@ export function ExternalResultsSection({ items }: { items: ExternalResult[] }) {
 
   return (
     <section className="mt-10">
-      <div aria-hidden className="mb-4 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 via-violet-400 to-accent-400" />
+      <div aria-hidden className="mb-4 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 via-brand-600 to-accent-400" />
       <div className="mb-1 flex items-baseline justify-between gap-4">
-        <h2 className="animate-gradient-x bg-gradient-to-r from-brand-700 via-violet-600 to-accent-600 bg-clip-text text-lg font-extrabold text-transparent sm:text-xl">
+        <h2 className="animate-gradient-x bg-gradient-to-r from-brand-700 via-brand-500 to-accent-600 bg-clip-text text-lg font-extrabold text-transparent sm:text-xl">
           Nájdené aj na iných portáloch
         </h2>
         <p className="hidden text-xs text-ink-400 sm:block">
@@ -31,7 +31,7 @@ export function ExternalResultsSection({ items }: { items: ExternalResult[] }) {
             href={item.link}
             target="_blank"
             rel="noopener noreferrer nofollow"
-            className="group flex gap-3 overflow-hidden rounded-2xl border-2 border-brand-300/50 bg-white p-3 shadow-sm shadow-brand-200/30 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-lg hover:shadow-brand-200/40"
+            className="group flex gap-3 overflow-hidden rounded-2xl border-2 border-brand-300/50 bg-ink-100/70 p-3 ring-1 ring-white/10 shadow-sm shadow-brand-200/30 transition-all duration-300 hover:-translate-y-1 hover:border-brand-500 hover:shadow-lg hover:shadow-brand-200/40"
           >
             {item.thumbnail ? (
               // eslint-disable-next-line @next/next/no-img-element

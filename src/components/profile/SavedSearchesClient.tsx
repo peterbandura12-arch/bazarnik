@@ -63,7 +63,7 @@ export function SavedSearchesClient({
   return (
     <div className="space-y-6">
       {canSaveCurrent && (
-        <div className="rounded-xl border border-ink-200 bg-white p-4">
+        <div className="rounded-xl border border-white/10 bg-ink-100 p-4">
           <h2 className="text-sm font-bold text-ink-900">Uložiť aktuálne vyhľadávanie</h2>
           <p className="mt-1 text-xs text-ink-500">
             Uložené filtre: {Object.entries(currentQuery).map(([k, v]) => `${k}=${v}`).join(", ")}
@@ -83,13 +83,13 @@ export function SavedSearchesClient({
       )}
 
       {searches.length === 0 ? (
-        <p className="rounded-xl border border-dashed border-ink-200 bg-white p-8 text-center text-sm text-ink-500">
+        <p className="rounded-xl border border-dashed border-white/10 bg-ink-100 p-8 text-center text-sm text-ink-500">
           Nemáte žiadne uložené vyhľadávania. Nastavte filtre v katalógu a uložte si ich tu.
         </p>
       ) : (
         <ul className="space-y-3">
           {searches.map((s) => (
-            <li key={s.id} className="flex flex-col gap-3 rounded-xl border border-ink-200 bg-white p-4 sm:flex-row sm:items-center">
+            <li key={s.id} className="flex flex-col gap-3 rounded-xl border border-white/10 bg-ink-100 p-4 sm:flex-row sm:items-center">
               <div className="min-w-0 flex-1">
                 <p className="truncate font-semibold text-ink-900">{s.name}</p>
                 <p className="text-xs text-ink-500">Uložené {formatDate(s.created_at)}</p>
@@ -101,11 +101,11 @@ export function SavedSearchesClient({
                 </Button>
                 <a
                   href={queryToUrl(s.query)}
-                  className="inline-flex h-8 items-center rounded-lg border border-ink-200 px-3 text-xs font-medium text-ink-800 hover:border-brand-400"
+                  className="inline-flex h-8 items-center rounded-lg border border-white/10 px-3 text-xs font-medium text-ink-800 hover:border-brand-400"
                 >
                   Spustiť
                 </a>
-                <Button size="sm" variant="ghost" onClick={() => remove(s.id)} className="text-red-600 hover:bg-red-50">
+                <Button size="sm" variant="ghost" onClick={() => remove(s.id)} className="text-red-600 hover:bg-red-100/40">
                   <Trash2 className="h-3.5 w-3.5" />
                   <span className="sr-only">Odstrániť</span>
                 </Button>

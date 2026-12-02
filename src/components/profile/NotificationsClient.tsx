@@ -34,7 +34,7 @@ export function NotificationsClient({ notifications }: { notifications: Notifica
       </div>
 
       {notifications.length === 0 ? (
-        <p className="mt-6 rounded-xl border border-dashed border-ink-200 bg-white p-8 text-center text-sm text-ink-500">
+        <p className="mt-6 rounded-xl border border-dashed border-white/10 bg-ink-100 p-8 text-center text-sm text-ink-500">
           Nemáte žiadne notifikácie.
         </p>
       ) : (
@@ -43,7 +43,7 @@ export function NotificationsClient({ notifications }: { notifications: Notifica
             <li
               key={n.id}
               className={`rounded-xl border p-4 ${
-                n.read_at ? "border-ink-200 bg-white" : "border-brand-200 bg-brand-50"
+                n.read_at ? "border-white/10 bg-ink-100" : "border-brand-200 bg-brand-50"
               }`}
             >
               <div className="flex items-start justify-between gap-3">

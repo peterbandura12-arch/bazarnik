@@ -48,26 +48,26 @@ export function UserMenu({ name, isAdmin }: { name: string; isAdmin: boolean }) 
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-xl border border-ink-200 bg-white py-1 shadow-lg">
-          <Link href="/profil" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-ink-50">
+        <div className="absolute right-0 top-full z-50 mt-2 w-52 overflow-hidden rounded-xl border border-white/10 bg-ink-100 py-1 shadow-lg">
+          <Link href="/profil" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-white/5">
             <UserRound className="h-4 w-4 text-ink-400" /> Môj profil
           </Link>
-          <Link href="/profil/inzeraty" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-ink-50">
+          <Link href="/profil/inzeraty" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-white/5">
             <Store className="h-4 w-4 text-ink-400" /> Moje inzeráty
           </Link>
-          <Link href="/profil/nastavenia" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-ink-50">
+          <Link href="/profil/nastavenia" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm hover:bg-white/5">
             <Settings className="h-4 w-4 text-ink-400" /> Nastavenia
           </Link>
           {isAdmin && (
-            <Link href="/admin" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-brand-700 hover:bg-ink-50">
+            <Link href="/admin" onClick={() => setOpen(false)} className="flex items-center gap-2 px-4 py-2.5 text-sm font-medium text-brand-700 hover:bg-white/5">
               Administrácia
             </Link>
           )}
-          <div className="my-1 border-t border-ink-100" />
+          <div className="my-1 border-t border-white/5" />
           <button
             type="button"
             onClick={logout}
-            className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-50"
+            className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm text-red-600 hover:bg-red-100/40"
           >
             <LogOut className="h-4 w-4" /> Odhlásiť sa
           </button>

@@ -15,7 +15,7 @@ export default function KontaktPage() {
         description="Máte otázku, návrh alebo ste našli problém? Ozvite sa nám."
       />
       <div className="mt-8 grid gap-6 md:grid-cols-2">
-        <div className="rounded-xl border border-ink-100 bg-white p-6">
+        <div className="rounded-xl border border-white/5 bg-ink-100 p-6">
           <h2 className="text-lg font-semibold text-ink-900">Všeobecné otázky</h2>
           <p className="mt-2 text-ink-600">
             Pre otázky k platforme, inzerátom alebo účtu nás kontaktujte e-mailom.
@@ -25,7 +25,7 @@ export default function KontaktPage() {
             Adresa e-mailovej schránky sa doplní po spustení produkčnej domény.
           </p>
         </div>
-        <div className="rounded-xl border border-ink-100 bg-white p-6">
+        <div className="rounded-xl border border-white/5 bg-ink-100 p-6">
           <h2 className="text-lg font-semibold text-ink-900">Nahlásenie problému</h2>
           <p className="mt-2 text-ink-600">
             Podozrivý alebo nevhodný inzerát môžete nahlásiť priamo z jeho detailu

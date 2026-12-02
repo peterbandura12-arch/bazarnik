@@ -19,10 +19,10 @@ export default async function AdminListingsPage() {
   };
 
   return (
-    <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
+    <div className="overflow-x-auto rounded-xl border border-white/10 bg-ink-100">
       <table className="w-full min-w-[720px] text-sm">
         <thead>
-          <tr className="border-b border-ink-100 text-left text-xs uppercase tracking-wide text-ink-500">
+          <tr className="border-b border-white/5 text-left text-xs uppercase tracking-wide text-ink-500">
             <th className="px-4 py-3">Inzerát</th>
             <th className="px-4 py-3">Cena</th>
             <th className="px-4 py-3">Stav</th>
@@ -30,7 +30,7 @@ export default async function AdminListingsPage() {
             <th className="px-4 py-3">Akcie</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-ink-100">
+        <tbody className="divide-y divide-white/5">
           {((listings ?? []) as unknown as Row[]).map((l) => (
             <tr key={l.id}>
               <td className="px-4 py-3">

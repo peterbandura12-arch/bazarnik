@@ -13,8 +13,8 @@ export function EmptyState({
   icon?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col items-center justify-center rounded-xl border border-dashed border-ink-200 bg-white px-6 py-14 text-center">
-      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-ink-100 text-ink-400">
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-white/10 bg-ink-100/50 px-6 py-14 text-center backdrop-blur">
+      <div className="mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-500/10 text-brand-600 ring-1 ring-brand-400/20">
         {icon ?? <SearchX className="h-7 w-7" />}
       </div>
       <h3 className="text-base font-semibold text-ink-900">{title}</h3>

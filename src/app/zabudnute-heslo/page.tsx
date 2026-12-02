@@ -26,7 +26,7 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <div className="container-page flex justify-center py-12">
-        <div className="w-full max-w-md rounded-2xl border border-green-200 bg-green-50 p-6 text-center sm:p-8">
+        <div className="w-full max-w-md rounded-2xl ring-1 ring-green-400/30 bg-green-100 p-6 text-center sm:p-8">
           <MailCheck className="mx-auto mb-3 h-10 w-10 text-green-600" />
           <h1 className="text-lg font-bold text-green-900">E-mail odoslaný</h1>
           <p className="mt-2 text-sm text-green-800">
@@ -43,7 +43,7 @@ export default function ForgotPasswordPage() {
 
   return (
     <div className="container-page flex justify-center py-12">
-      <div className="w-full max-w-md rounded-2xl border border-ink-200 bg-white p-6 sm:p-8">
+      <div className="w-full max-w-md rounded-2xl border border-white/10 bg-ink-100 p-6 sm:p-8">
         <h1 className="text-xl font-bold text-ink-900">Zabudnuté heslo</h1>
         <p className="mt-1 text-sm text-ink-500">
           Zadajte svoj e-mail a pošleme vám odkaz na obnovenie hesla.

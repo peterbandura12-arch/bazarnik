@@ -1,14 +1,13 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles, ShieldCheck, Zap, SearchCheck, Plus } from "lucide-react";
+import { ArrowRight, Sparkles, ShieldCheck, Zap, SearchCheck, Plus, Layers, Globe } from "lucide-react";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { ButtonLink } from "@/components/ui/Button";
-import { Badge } from "@/components/ui/Badge";
 import { Reveal } from "@/components/ui/Reveal";
 import { OpenChatButton } from "@/components/ui/OpenChatButton";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { AiOrb } from "@/components/motion/AiOrb";
-import { CATEGORY_EMOJI, CATEGORY_TREE } from "@/lib/categories";
+import { CATEGORY_EMOJI, CATEGORY_TREE, EXTERNAL_SOURCES } from "@/lib/categories";
 import { getCategoryCounts, getPopularListings, getLatestListings } from "@/lib/listings";
 import { getCurrentProfile, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -38,13 +37,13 @@ function SectionHeader({
   return (
     <div className="mb-6 flex items-end justify-between gap-4">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl">{title}</h2>
+        <h2 className="text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">{title}</h2>
         {subtitle && <p className="mt-1 text-sm text-ink-500">{subtitle}</p>}
       </div>
       {href && (
         <Link
           href={href}
-          className="group hidden shrink-0 items-center gap-1.5 text-sm font-semibold text-brand-600 transition-colors hover:text-brand-700 sm:flex"
+          className="group hidden shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm font-semibold text-ink-600 backdrop-blur transition-all duration-200 hover:border-brand-400/40 hover:text-brand-700 sm:flex"
         >
           {linkLabel ?? "Zobraziť všetko"}
           <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
@@ -82,43 +81,67 @@ export default async function HomePage() {
     getCategoryCounts(),
   ]);
 
+  const totalListings = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
+  const stats = [
+    { icon: Layers, value: totalListings > 0 ? formatCount(totalListings) : "12+", label: "inzerátov na jednom mieste" },
+    { icon: Globe, value: String(EXTERNAL_SOURCES.length), label: "prehľadávaných zdrojov" },
+    { icon: SearchCheck, value: String(CATEGORY_TREE.length), label: "kategórií na výber" },
+  ];
+
   return (
     <div className="pb-16">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/5">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="animate-float-slow absolute -left-24 top-0 h-96 w-96 rounded-full bg-brand-500/15 blur-[110px]" />
+          <div className="animate-float-slow absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-brand-500/20 blur-[130px]" />
           <div
-            className="animate-float-slow absolute -right-16 top-32 h-80 w-80 rounded-full bg-accent-500/10 blur-[110px]"
+            className="animate-float-slow absolute -right-16 top-32 h-96 w-96 rounded-full bg-accent-500/15 blur-[130px]"
             style={{ animationDelay: "-4.5s" }}
           />
           <div
-            className="animate-float-slow absolute left-1/3 -top-24 h-72 w-72 rounded-full bg-brand-400/10 blur-[120px]"
+            className="animate-float-slow absolute left-1/3 -top-24 h-80 w-80 rounded-full bg-brand-400/15 blur-[140px]"
             style={{ animationDelay: "-2.5s" }}
+          />
+          {/* Jemna mriezka */}
+          <div
+            className="absolute inset-0 opacity-[0.15]"
+            style={{
+              backgroundImage:
+                "linear-gradient(rgb(255 255 255 / 0.04) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 0.04) 1px, transparent 1px)",
+              backgroundSize: "56px 56px",
+              maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
+              WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%)",
+            }}
           />
         </div>
         <div className="container-page relative py-20 text-center sm:py-28">
-          <Badge tone="brand" className="animate-fade-up mb-6">
-            <Sparkles className="h-3 w-3" /> Bazoš · Bazar.sk · Vinted · jedno hľadanie
-          </Badge>
+          <div className="animate-fade-up mx-auto mb-7 inline-flex">
+            <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-500/10 px-4 py-1.5 text-xs font-medium text-brand-700 shadow-glow-brand backdrop-blur">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
+              </span>
+              Bazoš · Bazar.sk · Vinted · jedno hľadanie
+            </span>
+          </div>
           <h1
-            className="animate-fade-up mx-auto max-w-4xl text-4xl font-semibold leading-[1.1] tracking-tight text-ink-900 sm:text-6xl"
+            className="animate-fade-up mx-auto max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-7xl"
             style={{ animationDelay: "0.05s" }}
           >
             Objav svet{" "}
-            <span className="animate-gradient-x bg-gradient-to-r from-brand-500 via-accent-500 to-brand-500 bg-clip-text text-transparent">
+            <span className="text-gradient animate-gradient-x">
               nekonečných možností.
             </span>
           </h1>
           <p
-            className="animate-fade-up mx-auto mt-5 max-w-xl text-base text-ink-500 sm:text-lg"
+            className="animate-fade-up mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg"
             style={{ animationDelay: "0.15s" }}
           >
             Miesto, kde nájdeš presne to, čo hľadáš. Prehľadáme Bazoš, Bazar.sk, Vinted
             aj autobazáre naraz a porovnáme ceny za teba.
           </p>
           <div
-            className="animate-fade-up mx-auto mt-9 max-w-2xl rounded-xl bg-ink-100/70 p-1.5 ring-1 ring-white/10 shadow-2xl shadow-black/50 backdrop-blur"
+            className="animate-fade-up mx-auto mt-10 max-w-2xl rounded-2xl bg-ink-100/70 p-2 ring-1 ring-white/10 shadow-2xl shadow-black/50 backdrop-blur"
             style={{ animationDelay: "0.25s" }}
           >
             <SearchBar />
@@ -136,6 +159,27 @@ export default async function HomePage() {
               >
                 {term}
               </Link>
+            ))}
+          </div>
+
+          {/* Statistiky */}
+          <div
+            className="animate-fade-up mx-auto mt-14 grid max-w-3xl grid-cols-1 gap-3 sm:grid-cols-3"
+            style={{ animationDelay: "0.45s" }}
+          >
+            {stats.map((stat) => (
+              <div
+                key={stat.label}
+                className="flex items-center justify-center gap-3 rounded-2xl bg-ink-100/50 px-5 py-4 ring-1 ring-white/5 backdrop-blur"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-brand-500/10 text-brand-600 ring-1 ring-brand-400/20">
+                  <stat.icon className="h-5 w-5" aria-hidden />
+                </span>
+                <span className="text-left">
+                  <span className="block font-display text-lg font-bold leading-tight text-ink-900">{stat.value}</span>
+                  <span className="block text-xs text-ink-500">{stat.label}</span>
+                </span>
+              </div>
             ))}
           </div>
         </div>
@@ -157,11 +201,11 @@ export default async function HomePage() {
               <Link
                 href={"/inzeraty?category=" + cat.slug}
                 prefetch
-                className="group flex h-full flex-col items-center rounded-xl bg-ink-100 p-5 text-center ring-1 ring-white/5 transition-all duration-300 hover:-translate-y-1 hover:bg-ink-100/80 hover:shadow-lg hover:shadow-brand-500/10 hover:ring-brand-400/30"
+                className="group flex h-full flex-col items-center rounded-2xl bg-ink-100/60 p-5 text-center ring-1 ring-white/5 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:bg-brand-500/5 hover:shadow-glow-brand hover:ring-brand-400/30"
               >
                 <span
                   aria-hidden
-                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-2xl ring-1 ring-white/5 transition-colors duration-300 group-hover:bg-brand-500/20"
+                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-2xl ring-1 ring-white/5 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500/20 group-hover:shadow-glow-brand"
                 >
                   {CATEGORY_EMOJI[cat.slug] ?? "📦"}
                 </span>
@@ -220,14 +264,15 @@ export default async function HomePage() {
       {/* Dôvera a bezpečnosť */}
       <section className="container-page pt-16">
         <Reveal>
-          <div className="rounded-2xl bg-ink-100 px-6 py-10 ring-1 ring-white/5 sm:px-10">
-            <h2 className="max-w-lg text-xl font-semibold tracking-tight text-ink-900 sm:text-2xl">
+          <div className="relative overflow-hidden rounded-2xl bg-ink-100/60 px-6 py-10 ring-1 ring-white/10 backdrop-blur sm:px-10">
+            <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-brand-500/10 blur-[100px]" />
+            <h2 className="relative max-w-lg text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
               Seriózny bazár, na ktorý sa môžeš spoľahnúť
             </h2>
-            <div className="mt-8 grid gap-8 sm:grid-cols-3">
+            <div className="relative mt-8 grid gap-8 sm:grid-cols-3">
               {TRUST_ITEMS.map((item) => (
                 <div key={item.title}>
-                  <span className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-500/10 text-brand-600 ring-1 ring-white/5">
+                  <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/25 to-accent-500/15 text-brand-600 ring-1 ring-brand-400/25">
                     <item.icon className="h-5 w-5" aria-hidden />
                   </span>
                   <h3 className="mt-3 text-sm font-semibold text-ink-900">{item.title}</h3>
@@ -242,14 +287,14 @@ export default async function HomePage() {
       {/* Pridať inzerát */}
       <section className="container-page pt-10">
         <Reveal>
-          <div className="flex flex-col items-start justify-between gap-5 rounded-2xl bg-gradient-to-r from-brand-500/15 to-accent-500/10 px-6 py-8 ring-1 ring-brand-400/20 sm:flex-row sm:items-center sm:px-10">
+          <div className="sheen relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-500/15 via-brand-500/5 to-accent-500/10 px-6 py-8 ring-1 ring-brand-400/25 sm:flex-row sm:items-center sm:px-10">
             <div>
-              <h2 className="text-lg font-semibold text-ink-900 sm:text-xl">Máš niečo, čo už nepotrebuješ?</h2>
+              <h2 className="text-xl font-semibold text-ink-900 sm:text-2xl">Máš niečo, čo už nepotrebuješ?</h2>
               <p className="mt-1 text-sm text-ink-500">
                 Pridaj inzerát zdarma a predaj rýchlejšie. Trvá to len pár sekúnd.
               </p>
             </div>
-            <ButtonLink href="/pridat-inzerat" variant="glass" className="shrink-0">
+            <ButtonLink href="/pridat-inzerat" variant="primary" className="sheen shrink-0">
               <Plus className="h-4 w-4" /> Pridať inzerát
             </ButtonLink>
           </div>
@@ -259,33 +304,45 @@ export default async function HomePage() {
       {/* AI asistent */}
       <section className="container-page pt-10">
         <Reveal>
-          <div className="relative overflow-hidden rounded-2xl bg-ink-100 px-6 py-12 text-center ring-1 ring-white/5 sm:px-12">
-            <div aria-hidden className="pointer-events-none absolute inset-0">
-              <div className="animate-float-slow absolute -left-16 top-6 h-56 w-56 rounded-full bg-brand-500/15 blur-[90px]" />
-              <div
-                className="animate-float-slow absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-accent-500/10 blur-[90px]"
-                style={{ animationDelay: "-4s" }}
-              />
-            </div>
-            <div className="relative">
-              <AiOrb className="mx-auto" />
-              <h2 className="mt-6 text-2xl font-semibold tracking-tight text-ink-900 sm:text-3xl">
-                Nechaj AI, nech ti vyhľadá
-              </h2>
-              <p className="mx-auto mt-2 max-w-xl text-sm text-ink-500 sm:text-base">
-                Napíš, čo hľadáš, a AI asistent ti hneď ukáže aktuálne ponuky s cenami
-                zo všetkých zdrojov.
-              </p>
-              <div className="mt-7 flex flex-col items-center justify-center gap-3 sm:flex-row">
-                <OpenChatButton />
-                <ButtonLink href="/inzeraty" variant="glass">
-                  Alebo si prezeraj ručne
-                </ButtonLink>
+          <div className="relative overflow-hidden rounded-2xl bg-ink-100/60 p-px text-center ring-1 ring-white/10 backdrop-blur">
+            {/* Animovany gradientovy okraj */}
+            <div
+              aria-hidden
+              className="pointer-events-none absolute inset-0 rounded-2xl opacity-60"
+              style={{
+                background:
+                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(124 108 255 / 0.35) 90deg, transparent 180deg, rgb(125 211 252 / 0.25) 270deg, transparent 360deg)",
+                animation: "spin-slow 14s linear infinite",
+              }}
+            />
+            <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-ink-100 px-6 py-12 sm:px-12">
+              <div aria-hidden className="pointer-events-none absolute inset-0">
+                <div className="animate-float-slow absolute -left-16 top-6 h-56 w-56 rounded-full bg-brand-500/20 blur-[100px]" />
+                <div
+                  className="animate-float-slow absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-accent-500/15 blur-[100px]"
+                  style={{ animationDelay: "-4s" }}
+                />
               </div>
-              <p className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-ink-400">
-                <span className="inline-flex items-center gap-1"><Zap className="h-3.5 w-3.5" /> Odpovie do sekúnd</span>
-                <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Zadarmo</span>
-              </p>
+              <div className="relative">
+                <AiOrb className="mx-auto" />
+                <h2 className="mt-6 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+                  Nechaj AI, nech ti vyhľadá
+                </h2>
+                <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-500 sm:text-base">
+                  Napíš, čo hľadáš, a AI asistent ti hneď ukáže aktuálne ponuky s cenami
+                  zo všetkých zdrojov.
+                </p>
+                <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  <OpenChatButton />
+                  <ButtonLink href="/inzeraty" variant="glass">
+                    Alebo si prezeraj ručne
+                  </ButtonLink>
+                </div>
+                <p className="mt-6 flex flex-wrap items-center justify-center gap-4 text-xs text-ink-400">
+                  <span className="inline-flex items-center gap-1"><Zap className="h-3.5 w-3.5" /> Odpovie do sekúnd</span>
+                  <span className="inline-flex items-center gap-1"><ShieldCheck className="h-3.5 w-3.5" /> Zadarmo</span>
+                </p>
+              </div>
             </div>
           </div>
         </Reveal>

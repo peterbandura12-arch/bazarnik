@@ -49,7 +49,7 @@ export default function PomocPage() {
         {FAQ.map((item) => (
           <details
             key={item.q}
-            className="group rounded-xl border border-ink-100 bg-white p-5"
+            className="group rounded-xl border border-white/5 bg-ink-100 p-5"
           >
             <summary className="cursor-pointer list-none font-semibold text-ink-900 marker:hidden">
               {item.q}

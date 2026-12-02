@@ -50,7 +50,7 @@ export function MyListingActions({
         <Archive className="h-3.5 w-3.5" />
         {status === "archived" ? STATUS_LABELS.archived : "Archivovať"}
       </Button>
-      <Button size="sm" variant="ghost" disabled={busy} onClick={remove} className="text-red-600 hover:bg-red-50">
+      <Button size="sm" variant="ghost" disabled={busy} onClick={remove} className="text-red-600 hover:bg-red-100/40">
         <Trash2 className="h-3.5 w-3.5" /> Odstrániť
       </Button>
     </div>

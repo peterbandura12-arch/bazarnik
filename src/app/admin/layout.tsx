@@ -35,12 +35,12 @@ export default async function AdminLayout({ children }: { children: React.ReactN
         <ShieldCheck className="h-5 w-5 text-brand-600" />
         <h1 className="text-xl font-bold text-ink-900">Administrácia Bazárnika</h1>
       </div>
-      <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-ink-200 bg-white p-2" aria-label="Navigácia administrácie">
+      <nav className="mb-6 flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-ink-100 p-2" aria-label="Navigácia administrácie">
         {NAV.map((item) => (
           <Link
             key={item.href}
             href={item.href}
-            className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-ink-50 hover:text-brand-700"
+            className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-white/5 hover:text-brand-700"
           >
             <item.icon className="h-4 w-4 text-ink-400" />
             {item.label}

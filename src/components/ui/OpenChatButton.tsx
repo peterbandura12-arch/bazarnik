@@ -13,10 +13,10 @@ export function OpenChatButton({ className }: { className?: string }) {
       onClick={() => setChatOpen(true)}
       className={
         className ??
-        "inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-brand-800 shadow-lg transition-transform hover:scale-105"
+        "inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand-500 to-brand-400 px-6 py-3 text-sm font-bold text-ink-50 shadow-glow-brand transition-all duration-200 hover:scale-105 hover:from-brand-400 hover:to-brand-600 active:scale-100"
       }
     >
-      <Sparkles className="h-4 w-4 text-brand-600" />
+      <Sparkles className="h-4 w-4" />
       Spustiť AI asistenta
     </button>
   );

@@ -24,7 +24,7 @@ export function SortSelect() {
         value={current}
         onChange={(e) => onChange(e.target.value)}
         aria-label="Zoradiť výsledky"
-        className="h-9 rounded-lg border border-ink-200 bg-white px-2 text-sm focus:border-brand-500 focus:outline-none"
+        className="h-9 rounded-xl border border-white/10 bg-ink-100/80 px-2.5 text-sm text-ink-800 backdrop-blur transition-colors focus:border-brand-400/60 focus:outline-none focus:ring-4 focus:ring-brand-500/15 [&>option]:bg-ink-100"
       >
         {SORT_OPTIONS.map((o) => (
           <option key={o.value} value={o.value}>

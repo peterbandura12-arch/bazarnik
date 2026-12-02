@@ -66,9 +66,9 @@ export function FavoriteButton({
       disabled={pending}
       aria-label={active ? "Odobrať z obľúbených" : "Pridať do obľúbených"}
       aria-pressed={active}
-      className={`flex h-8 w-8 items-center justify-center rounded-full bg-white/90 shadow-sm transition-colors hover:bg-white ${className}`}
+      className={`flex h-8 w-8 items-center justify-center rounded-full bg-ink-100/85 ring-1 ring-white/10 shadow-sm backdrop-blur transition-all duration-200 hover:scale-110 hover:bg-ink-200 ${className}`}
     >
-      <Heart className={`h-4 w-4 ${active ? "fill-red-500 text-red-500" : "text-ink-500"}`} />
+      <Heart className={`h-4 w-4 transition-colors ${active ? "fill-rose-700 text-rose-700" : "text-ink-500"}`} />
     </button>
   );
 }

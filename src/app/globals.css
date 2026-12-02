@@ -1,9 +1,51 @@
 @import "tailwindcss";
 
-@theme {
-  --font-sans: "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+/* ============================================================
+   Self-hosted variable fonty (zadarmo, ziaden externy request):
+   Inter (text) + Space Grotesk (display), latin + latin-ext pre SK.
+   ============================================================ */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 900;
+  src: url("/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Space Grotesk Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("/fonts/space-grotesk-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
 
-  /* === BAZARNIK DARK LUXURY === */
+@theme {
+  --font-sans: "Inter Variable", "Inter", "Manrope", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Space Grotesk Variable", "Space Grotesk", "Inter Variable", "Inter", system-ui, sans-serif;
+
+  /* ============================================================
+     BAZARNIK — DARK LUXURY 2.0
+     ink = dark-first stupnica: nízke cisla = tmave povrchy,
+     vysoke cisla = svetly text. Nikdy nepouzivaj bg-white.
+     ============================================================ */
 
   /* ink = neutral dark scale */
   --color-ink-50: #08090c;
@@ -41,31 +83,60 @@
   --color-accent-800: #c6eeff;
   --color-accent-900: #e0f6ff;
 
+  /* glow shadows — prémiové svetelné akcenty */
+  --shadow-glow-brand: 0 0 0 1px rgb(124 108 255 / 0.25), 0 8px 40px -12px rgb(124 108 255 / 0.45);
+  --shadow-glow-accent: 0 0 0 1px rgb(125 211 252 / 0.2), 0 8px 40px -12px rgb(125 211 252 / 0.35);
+  --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -30px rgb(0 0 0 / 0.8);
+  --shadow-card-hover: 0 0 0 1px rgb(124 108 255 / 0.35), 0 24px 60px -24px rgb(124 108 255 / 0.35), 0 20px 50px -30px rgb(0 0 0 / 0.9);
+
   /* Pastelove palety - tmave verzie pre chipy a badgy */
   --color-violet-50: #171329;
   --color-violet-100: #201a38;
   --color-violet-200: #3b2f63;
+  --color-violet-300: #524699;
+  --color-violet-400: #665ad0;
+  --color-violet-500: #7c6cff;
+  --color-violet-600: #8d7fff;
   --color-violet-700: #b7a3f5;
   --color-sky-50: #0d1a26;
   --color-sky-100: #122438;
   --color-sky-200: #1d3a57;
+  --color-sky-300: #2a4d6e;
+  --color-sky-400: #58b6e8;
   --color-sky-700: #7cc4f0;
   --color-emerald-50: #0a1f16;
   --color-emerald-100: #0f2d20;
   --color-emerald-200: #1a4a34;
+  --color-emerald-300: #2a6b4d;
+  --color-emerald-400: #4fc78a;
+  --color-emerald-500: #5fd69c;
+  --color-emerald-600: #67e0a8;
   --color-emerald-700: #6fd9a3;
   --color-rose-50: #241014;
   --color-rose-100: #331720;
   --color-rose-200: #532433;
-  --color-rose-700: #f095ab;
+  --color-rose-300: #7a3350;
+  --color-rose-400: #e87a9e;
+  --color-rose-500: #ee8aae;
+  --color-rose-600: #f295b4;
+  --color-rose-700: #f295b4;
   --color-amber-50: #241a06;
   --color-amber-100: #33260b;
   --color-amber-200: #554012;
+  --color-amber-300: #7a5c1a;
+  --color-amber-400: #d9a94f;
+  --color-amber-500: #e8b95c;
+  --color-amber-600: #f0c165;
   --color-amber-700: #f5c86e;
   --color-red-50: #241010;
   --color-red-100: #331818;
   --color-red-200: #552424;
+  --color-red-300: #7a3535;
+  --color-red-400: #f07575;
+  --color-red-500: #f58a8a;
+  --color-red-600: #f79c9c;
   --color-red-700: #f09595;
+  --color-red-800: #f5b5b5;
   --color-indigo-50: #131630;
   --color-indigo-100: #1b2044;
   --color-indigo-200: #2e3670;
@@ -90,15 +161,65 @@
   --color-pink-100: #351824;
   --color-pink-200: #552438;
   --color-pink-700: #f295b4;
+  --color-green-50: #0a1f16;
+  --color-green-100: #0f2d20;
+  --color-green-200: #1a4a34;
+  --color-green-300: #2a6b4d;
+  --color-green-400: #4fc78a;
+  --color-green-500: #5fd69c;
+  --color-green-600: #67e0a8;
+  --color-green-700: #6fd9a3;
+  --color-green-800: #8fe6b8;
+  --color-green-900: #c9f2dc;
+  --color-blue-50: #0d1a26;
+  --color-blue-100: #122438;
+  --color-blue-200: #1d3a57;
+  --color-blue-300: #2a4d6e;
+  --color-blue-400: #58b6e8;
+  --color-blue-700: #7cc4f0;
+  --color-blue-800: #a3d6f5;
 }
 
-html {
-  scroll-behavior: smooth;
-  color-scheme: dark;
-}
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
 
-body {
-  @apply bg-ink-50 text-ink-900 antialiased;
+  body {
+    @apply bg-ink-50 text-ink-900 font-sans antialiased;
+  }
+
+  /* Nadpisy dostavaju display font — prémiová typografia na celom webe */
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+
+  ::selection {
+    background: rgb(124 108 255 / 0.35);
+    color: #f5f5f7;
+  }
+
+  /* Tmavy scrollbar */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-ink-300) transparent;
+  }
+  *::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  *::-webkit-scrollbar-thumb {
+    background: var(--color-ink-300);
+    border-radius: 999px;
+  }
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-500;
+  }
 }
 
 /* Jemne ambientne osvetlenie celej stranky */
@@ -109,30 +230,28 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60rem 32rem at 85% -10%, rgb(124 108 255 / 0.07), transparent 60%),
+    radial-gradient(60rem 32rem at 85% -10%, rgb(124 108 255 / 0.08), transparent 60%),
     radial-gradient(48rem 30rem at -10% 30%, rgb(125 211 252 / 0.05), transparent 60%),
-    radial-gradient(70rem 40rem at 50% 120%, rgb(124 108 255 / 0.05), transparent 60%);
-}
-
-/* Karty a povrchy napisane cez bg-white -> tmave sklo */
-.bg-white { background-color: #101218; }
-.bg-white\\/95 { background-color: rgb(12 13 18 / 0.92); }
-.bg-white\\/90 { background-color: rgb(13 14 20 / 0.9); }
-.bg-white\\/80 { background-color: rgb(14 16 22 / 0.8); }
-.bg-white\\/75 { background-color: rgb(14 16 22 / 0.75); }
-.bg-white\\/70 { background-color: rgb(15 17 24 / 0.7); }
-.bg-white\\/60 { background-color: rgb(16 18 26 / 0.6); }
-.bg-white\\/50 { background-color: rgb(17 19 27 / 0.5); }
-.bg-white\\/40 { background-color: rgb(18 20 29 / 0.4); }
-.hover\\:bg-white:hover { background-color: #171a22; }
-.from-white { --tw-gradient-from: #101218; }
-
-:focus-visible {
-  @apply outline-2 outline-offset-2 outline-brand-500;
+    radial-gradient(70rem 40rem at 50% 120%, rgb(124 108 255 / 0.06), transparent 60%);
 }
 
 @utility container-page {
   @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+}
+
+/* Skleny panel — zakladna plocha kariet a sekcii */
+@utility panel {
+  @apply rounded-2xl bg-ink-100/70 ring-1 ring-white/10 backdrop-blur;
+}
+
+/* Gradient text podpisovej farby */
+@utility text-gradient {
+  @apply bg-gradient-to-r from-brand-500 via-accent-500 to-brand-500 bg-clip-text text-transparent;
+}
+
+/* Jemny hairline odelnik */
+@utility hairline {
+  @apply border-white/5;
 }
 
 @keyframes shimmer {
@@ -198,6 +317,21 @@ body::before {
   }
 }
 
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes sheen {
+  0% {
+    transform: translateX(-120%) skewX(-12deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-12deg);
+  }
+}
+
 .animate-fade-up {
   animation: fade-up 0.6s cubic-bezier(0.2, 0.7, 0.3, 1) both;
 }
@@ -224,7 +358,29 @@ body::before {
   animation: orb-pulse 3.2s ease-in-out infinite;
 }
 
-/* Hlavicka pri scrollovani - tmave sklo */
+.animate-spin-slow {
+  animation: spin-slow 14s linear infinite;
+}
+
+/* Svetelny prechod cez element (hover efekt na kartach a CTA) */
+.sheen {
+  position: relative;
+  overflow: hidden;
+}
+.sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.08), transparent);
+  transform: translateX(-120%) skewX(-12deg);
+  pointer-events: none;
+}
+.sheen:hover::after {
+  animation: sheen 0.9s ease;
+}
+
+/* Hlavicka pri scrolovani - tmave sklo */
 .hdr-scrolled header {
   background-color: rgb(8 9 12 / 0.88);
   backdrop-filter: blur(14px);
@@ -264,8 +420,13 @@ body::before {
   .animate-fade-up,
   .animate-pop,
   .animate-orb,
+  .animate-spin-slow,
   .bar-animated {
     animation: none;
+  }
+
+  .sheen::after {
+    display: none;
   }
 }
 

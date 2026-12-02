@@ -385,7 +385,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
             <span
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold ${
                 i < step
-                  ? "bg-green-100 text-green-700"
+                  ? "bg-emerald-100 text-emerald-700"
                   : i === step
                     ? "bg-brand-600 text-white"
                     : "bg-ink-100 text-ink-500"
@@ -402,12 +402,12 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
       </ol>
 
       {error && (
-        <p className="mb-4 rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700" role="alert">
+        <p className="mb-4 rounded-lg bg-red-100 px-4 py-3 text-sm text-red-700 ring-1 ring-red-400/30" role="alert">
           {error}
         </p>
       )}
 
-      <div className="rounded-2xl border border-ink-200 bg-white p-5 sm:p-8">
+      <div className="rounded-2xl border border-white/10 bg-ink-100/70 p-5 ring-1 ring-white/10 sm:p-8">
         {step === 0 && (
           <div className="space-y-5">
             <h2 className="text-lg font-bold">Kategória inzerátu</h2>
@@ -491,7 +491,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
         {step === 2 && (
           <div className="space-y-4">
             <h2 className="text-lg font-bold">Fotografie</h2>
-            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-ink-300 bg-ink-50 px-6 py-10 text-center transition-colors hover:border-brand-400">
+            <label className="flex cursor-pointer flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed border-white/15 bg-ink-100/50 px-6 py-10 text-center transition-colors hover:border-brand-400">
               <ImagePlus className="h-8 w-8 text-ink-400" />
               <span className="text-sm font-medium text-ink-700">
                 Kliknite a vyberte fotografie (max. 10, do 10 MB)
@@ -507,8 +507,8 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
 
             {photos.length > 0 && (
               <>
-                <div className="flex flex-wrap items-center gap-2 rounded-xl border border-violet-200 bg-gradient-to-r from-violet-50 to-brand-50 px-3 py-2.5">
-                  <Sparkles className="h-4 w-4 shrink-0 text-violet-600" />
+                <div className="flex flex-wrap items-center gap-2 rounded-xl bg-gradient-to-r from-violet-100 to-brand-50 px-3 py-2.5 ring-1 ring-violet-400/30">
+                  <Sparkles className="h-4 w-4 shrink-0 text-violet-700" />
                   <span className="flex-1 text-xs text-ink-600">
                     <strong className="text-ink-800">AI úprava fotiek:</strong> automaticky vylepší
                     jas, kontrast a farby, aby inzerát vyzeral výraznejšie.
@@ -517,7 +517,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                     type="button"
                     onClick={() => void enhanceAllPhotos()}
                     disabled={enhancing !== null || photos.every((ph) => ph.enhanced)}
-                    className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-violet-600 to-brand-600 px-3.5 py-1.5 text-xs font-semibold text-white transition hover:opacity-90 active:scale-95 disabled:opacity-40"
+                    className="flex items-center gap-1.5 rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-3.5 py-1.5 text-xs font-semibold text-ink-50 shadow-glow-brand transition hover:opacity-90 active:scale-95 disabled:opacity-40"
                   >
                     {enhancing === "all" ? (
                       <>
@@ -531,7 +531,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
 
                 <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {photos.map((photo, i) => (
-                  <li key={photo.preview} className="overflow-hidden rounded-lg border border-ink-200">
+                  <li key={photo.preview} className="overflow-hidden rounded-lg border border-white/10">
                     <div className="relative aspect-[4/3] bg-ink-100">
                       <Image
                         src={photo.preview}
@@ -551,7 +551,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                         </span>
                       )}
                       {photo.enhanced && (
-                        <span className="absolute right-1 top-1 flex items-center gap-1 rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                        <span className="absolute right-1 top-1 flex items-center gap-1 rounded-full bg-brand-500 px-2 py-0.5 text-[10px] font-bold text-white">
                           <Sparkles className="h-3 w-3" /> AI upravené
                         </span>
                       )}
@@ -563,7 +563,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                           onClick={() => movePhoto(i, -1)}
                           disabled={i === 0}
                           aria-label="Presunúť fotografii doľava"
-                          className="rounded p-1 text-ink-500 hover:bg-ink-100 disabled:opacity-30"
+                          className="rounded p-1 text-ink-500 hover:bg-white/5 disabled:opacity-30"
                         >
                           <ArrowLeft className="h-4 w-4" />
                         </button>
@@ -572,7 +572,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                           onClick={() => movePhoto(i, 1)}
                           disabled={i === photos.length - 1}
                           aria-label="Presunúť fotografii doprava"
-                          className="rounded p-1 text-ink-500 hover:bg-ink-100 disabled:opacity-30"
+                          className="rounded p-1 text-ink-500 hover:bg-white/5 disabled:opacity-30"
                         >
                           <ArrowRight className="h-4 w-4" />
                         </button>
@@ -584,7 +584,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                           disabled={photo.enhanced || enhancing !== null}
                           aria-label="AI vylepšiť fotografiu"
                           title="AI vylepšiť fotku (jas, kontrast, farby)"
-                          className="rounded p-1 text-violet-600 hover:bg-violet-50 disabled:opacity-30"
+                          className="rounded p-1 text-violet-700 hover:bg-violet-100 disabled:opacity-30"
                         >
                           {enhancing === i ? (
                             <Loader2 className="h-4 w-4 animate-spin" />
@@ -598,7 +598,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                             setPhotos((p) => p.map((ph, j) => ({ ...ph, isPrimary: j === i })))
                           }
                           aria-label="Nastaviť ako hlavnú fotografiu"
-                          className="rounded p-1 text-ink-500 hover:bg-ink-100"
+                          className="rounded p-1 text-ink-500 hover:bg-white/5"
                         >
                           <Star className="h-4 w-4" />
                         </button>
@@ -608,7 +608,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
                             setPhotos((p) => p.filter((_, j) => j !== i))
                           }
                           aria-label="Odstrániť fotografiu"
-                          className="rounded p-1 text-red-500 hover:bg-red-50"
+                          className="rounded p-1 text-red-500 hover:bg-red-100/40"
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
@@ -644,7 +644,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
               </Select>
             </Field>
             {contactPreference === "phone" && !phone && (
-              <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+              <p className="rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-700 ring-1 ring-amber-400/30">
                 Pre telefónny kontakt doplňte telefónne číslo.
               </p>
             )}
@@ -654,7 +654,7 @@ export function AddListingWizard({ userEmail }: { userEmail: string }) {
         {step === 4 && (
           <div className="space-y-4">
             <h2 className="text-lg font-bold">Kontrola a publikovanie</h2>
-            <dl className="divide-y divide-ink-100 rounded-xl border border-ink-200 text-sm">
+            <dl className="divide-y divide-white/5 rounded-xl border border-white/10 text-sm">
               {[
                 ["Kategória", `${parent?.name ?? "–"} → ${sub?.name ?? "–"}`],
                 ["Názov", title],

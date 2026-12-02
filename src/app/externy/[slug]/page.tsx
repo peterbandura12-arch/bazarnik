@@ -97,8 +97,8 @@ export default async function ExternalListingPage({ params }: PageProps) {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <div className="overflow-hidden rounded-xl border border-ink-200 bg-white">
-            <div className="aspect-[4/3] bg-ink-100">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-ink-100/70 ring-1 ring-white/10">
+            <div className="aspect-[4/3] bg-ink-100/70">
               {listing.image_url ? (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img
@@ -121,7 +121,7 @@ export default async function ExternalListingPage({ params }: PageProps) {
             </div>
           </div>
 
-          <div className="mt-4 rounded-xl border border-ink-200 bg-white p-5">
+          <div className="mt-4 rounded-2xl border border-white/10 bg-ink-100/70 p-5 ring-1 ring-white/10">
             <h2 className="mb-2 text-base font-bold text-ink-900">Popis</h2>
             <ExpandableText
               text={listing.description}
@@ -131,7 +131,7 @@ export default async function ExternalListingPage({ params }: PageProps) {
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-ink-200 bg-white p-5">
+          <div className="rounded-2xl border border-white/10 bg-ink-100/70 p-5 ring-1 ring-white/10">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <Badge tone="info">
                 <ExternalLink className="h-3 w-3" />
@@ -145,7 +145,7 @@ export default async function ExternalListingPage({ params }: PageProps) {
               {formatPrice(listing.price, listing.currency)}
             </p>
 
-            <dl className="mt-4 space-y-2 border-t border-ink-100 pt-4 text-sm">
+            <dl className="mt-4 space-y-2 border-t border-white/5 pt-4 text-sm">
               <div className="flex justify-between gap-4">
                 <dt className="text-ink-500">Lokalita</dt>
                 <dd className="flex items-center gap-1 font-medium text-ink-900">
@@ -164,12 +164,12 @@ export default async function ExternalListingPage({ params }: PageProps) {
             </dl>
           </div>
 
-          <div className="rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+          <div className="rounded-xl bg-sky-100 p-4 text-sm text-sky-700 ring-1 ring-sky-400/30">
             <p className="flex items-start gap-2 font-medium">
               <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0" />
               Toto je externá ponuka – komunikácia prebieha priamo na pôvodnom portáli.
             </p>
-            <p className="mt-2 text-blue-800">
+            <p className="mt-2 text-sky-700">
               Interný chat nie je pre externé inzeráty dostupný, pretože nemáme prístup
               ku komunikácii pôvodného predávajúceho.
             </p>
@@ -181,19 +181,19 @@ export default async function ExternalListingPage({ params }: PageProps) {
                 href={listing.source_url}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-brand-600 text-sm font-medium text-white hover:bg-brand-700"
+                className="flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-gradient-to-b from-brand-500 to-brand-400 text-sm font-medium text-ink-50 shadow-glow-brand hover:from-brand-400 hover:to-brand-600"
               >
                 <ExternalLink className="h-4 w-4" /> Zobraziť pôvodnú ponuku
               </a>
             ) : (
-              <span className="flex h-12 w-full items-center justify-center rounded-lg border border-ink-200 bg-ink-50 text-sm text-ink-500">
+              <span className="flex h-12 w-full items-center justify-center rounded-lg border border-white/10 bg-white/5 text-sm text-ink-500">
                 Odkaz na pôvodnú ponuku nie je dostupný
               </span>
             )}
             <FavoriteButton
               externalListingId={listing.id}
               isLoggedIn={Boolean(profile)}
-              className="!h-10 w-full !rounded-lg border border-ink-200 shadow-none"
+              className="!h-10 w-full !rounded-lg border border-white/10 shadow-none"
             />
             <ShareButton url={`/externy/${listing.slug}`} />
             <ReportButton externalListingId={listing.id} />

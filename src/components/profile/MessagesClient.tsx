@@ -107,8 +107,8 @@ export function MessagesClient({
 
   return (
     <div className="grid min-h-[32rem] grid-cols-1 gap-4 md:grid-cols-3">
-      <div className="overflow-hidden rounded-xl border border-ink-200 bg-white md:col-span-1">
-        <h2 className="border-b border-ink-100 px-4 py-3 text-sm font-bold">Konverzácie</h2>
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-ink-100 md:col-span-1">
+        <h2 className="border-b border-white/5 px-4 py-3 text-sm font-bold">Konverzácie</h2>
         {conversations.length === 0 ? (
           <p className="px-4 py-8 text-center text-sm text-ink-500">
             Zatiaľ nemáte žiadne konverzácie. Napíšte predávajúcemu z detailu inzerátu.
@@ -121,7 +121,7 @@ export function MessagesClient({
                   type="button"
                   onClick={() => setSelected(c.id)}
                   className={`w-full px-4 py-3 text-left ${
-                    selected === c.id ? "bg-brand-50" : "hover:bg-ink-50"
+                    selected === c.id ? "bg-brand-50" : "hover:bg-white/5"
                   }`}
                 >
                   <p className="truncate text-sm font-semibold text-ink-900">{c.listingTitle}</p>
@@ -135,10 +135,10 @@ export function MessagesClient({
         )}
       </div>
 
-      <div className="flex min-h-80 flex-col overflow-hidden rounded-xl border border-ink-200 bg-white md:col-span-2">
+      <div className="flex min-h-80 flex-col overflow-hidden rounded-xl border border-white/10 bg-ink-100 md:col-span-2">
         {activeConversation ? (
           <>
-            <div className="border-b border-ink-100 px-4 py-3">
+            <div className="border-b border-white/5 px-4 py-3">
               <p className="text-sm font-bold text-ink-900">{activeConversation.listingTitle}</p>
               <p className="text-xs text-ink-500">Konverzácia s: {activeConversation.otherName}</p>
             </div>
@@ -168,7 +168,7 @@ export function MessagesClient({
                 e.preventDefault();
                 send();
               }}
-              className="flex gap-2 border-t border-ink-100 p-3"
+              className="flex gap-2 border-t border-white/5 p-3"
             >
               <Input
                 value={newMessage}

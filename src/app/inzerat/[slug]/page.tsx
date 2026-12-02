@@ -83,10 +83,10 @@ export default async function ListingDetailPage({ params }: PageProps) {
   // Neprihlaseny navstevnik neuvidi cely inzerat – zobrazime prihlasovaciu branu.
   if (!profile) {
     return (
-      <div className="container-page py-6">
+      <div className="container-page py-8">
         <nav aria-label="Navigácia" className="mb-4 text-sm text-ink-500">
-          <Link href="/" className="hover:text-brand-700">Domov</Link>
-          <span className="mx-1.5">/</span>
+          <Link href="/" className="transition-colors hover:text-brand-700">Domov</Link>
+          <span className="mx-1.5 text-ink-300">/</span>
           <span className="font-medium text-ink-800">{listing.title}</span>
         </nav>
         <LoginGate
@@ -126,17 +126,17 @@ export default async function ListingDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="container-page py-6">
+    <div className="container-page py-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <nav aria-label="Navigácia kategórií" className="mb-4 text-sm text-ink-500">
-        <Link href="/" className="hover:text-brand-700">Domov</Link>
-        <span className="mx-1.5">/</span>
-        <Link href="/inzeraty" className="hover:text-brand-700">Inzeráty</Link>
+      <nav aria-label="Navigácia kategórií" className="mb-5 text-sm text-ink-500">
+        <Link href="/" className="transition-colors hover:text-brand-700">Domov</Link>
+        <span className="mx-1.5 text-ink-300">/</span>
+        <Link href="/inzeraty" className="transition-colors hover:text-brand-700">Inzeráty</Link>
         {categoryPath.map((c) => (
           <span key={c.slug}>
-            <span className="mx-1.5">/</span>
-            <Link href={`/inzeraty?category=${c.slug}`} className="hover:text-brand-700">
+            <span className="mx-1.5 text-ink-300">/</span>
+            <Link href={`/inzeraty?category=${c.slug}`} className="transition-colors hover:text-brand-700">
               {c.name}
             </Link>
           </span>
@@ -144,7 +144,7 @@ export default async function ListingDetailPage({ params }: PageProps) {
       </nav>
 
       {listing.demo && (
-        <div className="mb-4 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2 text-sm text-amber-900">
+        <div className="mb-4 rounded-xl bg-amber-100 px-4 py-2 text-sm text-amber-700 ring-1 ring-amber-400/30">
           Toto je <strong>ukážkový inzerát (demo)</strong> – nepredstavuje reálnu ponuku.
           Chat a obľúbené budú funkčné po pripojení databázy.
         </div>
@@ -152,7 +152,7 @@ export default async function ListingDetailPage({ params }: PageProps) {
 
       <div className="grid gap-6 lg:grid-cols-3">
         <div className="lg:col-span-2">
-          <div className="overflow-hidden rounded-xl border border-ink-200 bg-white">
+          <div className="overflow-hidden rounded-2xl bg-ink-100/70 shadow-card ring-1 ring-white/10 backdrop-blur">
             <div className="aspect-[4/3] bg-ink-100">
               {primaryImage ? (
                 // eslint-disable-next-line @next/next/no-img-element
@@ -176,8 +176,8 @@ export default async function ListingDetailPage({ params }: PageProps) {
                     src={img.url}
                     alt={`Fotografia inzerátu ${listing.title}`}
                     loading="lazy"
-                    className={`h-16 w-20 shrink-0 rounded-lg border-2 object-cover ${
-                      img.id === primaryImage?.id ? "border-brand-600" : "border-transparent"
+                    className={`h-16 w-20 shrink-0 rounded-lg border-2 object-cover transition-colors ${
+                      img.id === primaryImage?.id ? "border-brand-500" : "border-transparent hover:border-white/20"
                     }`}
                   />
                 ))}
@@ -185,59 +185,62 @@ export default async function ListingDetailPage({ params }: PageProps) {
             )}
           </div>
 
-          <div className="mt-4 rounded-xl border border-ink-200 bg-white p-5">
+          <div className="mt-4 rounded-2xl bg-ink-100/70 p-5 ring-1 ring-white/10 backdrop-blur">
             <h2 className="mb-2 text-base font-bold text-ink-900">Popis</h2>
             <ExpandableText text={listing.description} />
           </div>
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-xl border border-ink-200 bg-white p-5">
-            <div className="mb-2 flex flex-wrap items-center gap-2">
-              <Badge tone="brand">Bazárnik</Badge>
-              {listing.demo && <Badge tone="warning">Demo</Badge>}
-              {listing.condition && <Badge tone="neutral">{CONDITION_LABELS[listing.condition]}</Badge>}
-            </div>
-            <h1 className="text-xl font-bold text-ink-900">{listing.title}</h1>
-            <p className="mt-2 text-3xl font-bold text-brand-700">
-              {formatPrice(listing.price, listing.currency)}
-            </p>
+          <div className="relative overflow-hidden rounded-2xl bg-ink-100/70 p-5 ring-1 ring-white/10 backdrop-blur">
+            <div aria-hidden className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-brand-500/15 blur-[70px]" />
+            <div className="relative">
+              <div className="mb-2 flex flex-wrap items-center gap-2">
+                <Badge tone="brand">Bazárnik</Badge>
+                {listing.demo && <Badge tone="warning">Demo</Badge>}
+                {listing.condition && <Badge tone="neutral">{CONDITION_LABELS[listing.condition]}</Badge>}
+              </div>
+              <h1 className="text-xl font-bold text-ink-900">{listing.title}</h1>
+              <p className="mt-2 font-display text-3xl font-bold text-gradient animate-gradient-x w-fit">
+                {formatPrice(listing.price, listing.currency)}
+              </p>
 
-            <dl className="mt-4 space-y-2 border-t border-ink-100 pt-4 text-sm">
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-500">Lokalita</dt>
-                <dd className="flex items-center gap-1 font-medium text-ink-900">
-                  <MapPin className="h-4 w-4 text-ink-400" />
-                  {listing.location ?? "Neuvedená"}
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-500">Zverejnené</dt>
-                <dd className="font-medium text-ink-900">{formatDate(listing.published_at)}</dd>
-              </div>
-              <div className="flex justify-between gap-4">
-                <dt className="text-ink-500">Stav</dt>
-                <dd className="flex items-center gap-1 font-medium text-ink-900">
-                  <PackageCheck className="h-4 w-4 text-ink-400" />
-                  {listing.condition ? CONDITION_LABELS[listing.condition] : "Neuvedený"}
-                </dd>
-              </div>
-              {listing.brand && (
+              <dl className="mt-4 space-y-2 border-t border-white/5 pt-4 text-sm">
                 <div className="flex justify-between gap-4">
-                  <dt className="text-ink-500">Značka</dt>
-                  <dd className="font-medium text-ink-900">{listing.brand}</dd>
+                  <dt className="text-ink-500">Lokalita</dt>
+                  <dd className="flex items-center gap-1 font-medium text-ink-900">
+                    <MapPin className="h-4 w-4 text-ink-400" />
+                    {listing.location ?? "Neuvedená"}
+                  </dd>
                 </div>
-              )}
-              {listing.model && (
                 <div className="flex justify-between gap-4">
-                  <dt className="text-ink-500">Model</dt>
-                  <dd className="font-medium text-ink-900">{listing.model}</dd>
+                  <dt className="text-ink-500">Zverejnené</dt>
+                  <dd className="font-medium text-ink-900">{formatDate(listing.published_at)}</dd>
                 </div>
-              )}
-            </dl>
+                <div className="flex justify-between gap-4">
+                  <dt className="text-ink-500">Stav</dt>
+                  <dd className="flex items-center gap-1 font-medium text-ink-900">
+                    <PackageCheck className="h-4 w-4 text-ink-400" />
+                    {listing.condition ? CONDITION_LABELS[listing.condition] : "Neuvedený"}
+                  </dd>
+                </div>
+                {listing.brand && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-ink-500">Značka</dt>
+                    <dd className="font-medium text-ink-900">{listing.brand}</dd>
+                  </div>
+                )}
+                {listing.model && (
+                  <div className="flex justify-between gap-4">
+                    <dt className="text-ink-500">Model</dt>
+                    <dd className="font-medium text-ink-900">{listing.model}</dd>
+                  </div>
+                )}
+              </dl>
+            </div>
           </div>
 
-          <div className="rounded-xl border border-ink-200 bg-white p-5">
+          <div className="rounded-2xl bg-ink-100/70 p-5 ring-1 ring-white/10 backdrop-blur">
             <h2 className="mb-3 flex items-center gap-2 text-sm font-bold text-ink-900">
               <Store className="h-4 w-4 text-ink-400" /> Predávajúci
             </h2>
@@ -261,7 +264,7 @@ export default async function ListingDetailPage({ params }: PageProps) {
               <FavoriteButton
                 listingId={listing.id}
                 isLoggedIn={isLoggedIn}
-                className="!h-10 w-full !rounded-lg border border-ink-200 shadow-none"
+                className="!h-10 w-full !rounded-xl border border-white/10 shadow-none"
               />
               <ShareButton url={`/inzerat/${listing.slug}`} />
               <ReportButton listingId={listing.id} />
@@ -271,8 +274,8 @@ export default async function ListingDetailPage({ params }: PageProps) {
       </div>
 
       {similar.length > 0 && (
-        <section className="pt-10">
-          <h2 className="mb-4 text-lg font-bold text-ink-900">Podobné inzeráty</h2>
+        <section className="pt-12">
+          <h2 className="mb-4 text-2xl font-semibold text-ink-900">Podobné inzeráty</h2>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {similar.map((l) => (
               <ListingCard key={l.id} listing={l} isLoggedIn={isLoggedIn} />

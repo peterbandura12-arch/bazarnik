@@ -52,7 +52,7 @@ export default async function MyListingsPage() {
             return (
               <li
                 key={item.id}
-                className="flex flex-col gap-3 rounded-xl border border-ink-200 bg-white p-4 sm:flex-row sm:items-center"
+                className="flex flex-col gap-3 rounded-xl border border-white/10 bg-ink-100 p-4 sm:flex-row sm:items-center"
               >
                 <div className="h-20 w-28 shrink-0 overflow-hidden rounded-lg bg-ink-100">
                   {images[0]?.url ? (

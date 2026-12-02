@@ -49,7 +49,7 @@ export function SyncNowButton() {
         type="button"
         onClick={handleSync}
         disabled={running}
-        className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60"
+        className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-b from-brand-500 to-brand-400 px-4 py-2 text-sm font-medium text-ink-50 shadow-glow-brand transition-all hover:from-brand-400 hover:to-brand-600 active:scale-[0.98] disabled:opacity-60"
       >
         {running ? <Loader2 className="size-4 animate-spin" /> : <RefreshCw className="size-4" />}
         {running ? "Synchronizujem…" : "Synchronizovať teraz"}

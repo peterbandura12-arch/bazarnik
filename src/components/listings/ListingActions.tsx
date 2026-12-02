@@ -63,7 +63,7 @@ export function ContactSellerButton({
 
   if (status === "sent") {
     return (
-      <p className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
+      <p className="rounded-lg bg-emerald-100 px-4 py-3 text-sm text-emerald-700 ring-1 ring-emerald-400/30">
         Správa bola odoslaná. Prebieha presmerovanie do správ…
       </p>
     );
@@ -77,7 +77,7 @@ export function ContactSellerButton({
           onChange={(event) => setMessage(event.target.value)}
           rows={4}
           placeholder="Dobrý deň, je tovar stále dostupný?"
-          className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm focus:border-brand-500 focus:outline-none"
+          className="w-full rounded-xl border border-white/10 bg-ink-100/80 px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-400/60 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
         />
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         <div className="flex gap-2">
@@ -185,7 +185,7 @@ export function ReportButton({
 
   if (status === "sent") {
     return (
-      <p className="rounded-lg bg-green-50 px-4 py-3 text-sm text-green-700">
+      <p className="rounded-lg bg-emerald-100 px-4 py-3 text-sm text-emerald-700 ring-1 ring-emerald-400/30">
         Ďakujeme, inzerát bol nahlásený moderátorom.
       </p>
     );
@@ -201,12 +201,12 @@ export function ReportButton({
   }
 
   return (
-    <div className="space-y-2 rounded-lg border border-ink-200 p-3">
+    <div className="space-y-2 rounded-lg border border-white/10 p-3">
       <p className="text-sm font-semibold text-ink-900">Dôvod nahlásenia</p>
       <select
         value={reason}
         onChange={(event) => setReason(event.target.value)}
-        className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm"
+        className="w-full rounded-xl border border-white/10 bg-ink-100/80 px-3 py-2 text-sm text-ink-900 [&>option]:bg-ink-100 focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/15"
       >
         {REPORT_REASONS.map((option) => (
           <option key={option.value} value={option.value}>
@@ -219,7 +219,7 @@ export function ReportButton({
         onChange={(event) => setDetails(event.target.value)}
         rows={3}
         placeholder="Podrobnosti (nepovinné)"
-        className="w-full rounded-lg border border-ink-200 px-3 py-2 text-sm"
+        className="w-full rounded-xl border border-white/10 bg-ink-100/80 px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-400/60 focus:ring-4 focus:ring-brand-500/15"
       />
       {error ? <p className="text-sm text-red-600">{error}</p> : null}
       <div className="flex gap-2">

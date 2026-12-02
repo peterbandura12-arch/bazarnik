@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const fieldBase =
-  "w-full rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200 disabled:opacity-50";
+  "w-full rounded-xl border border-white/10 bg-ink-100/80 px-3.5 py-2 text-sm text-ink-900 placeholder:text-ink-400 shadow-sm shadow-black/30 backdrop-blur transition-all duration-200 focus:border-brand-400/60 focus:bg-ink-100 focus:outline-none focus:ring-4 focus:ring-brand-500/15 disabled:opacity-50";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(fieldBase, "h-10", className)} {...props} />;
@@ -14,7 +14,7 @@ export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
 
 export function Select({ className, children, ...props }: ComponentProps<"select">) {
   return (
-    <select className={cn(fieldBase, "h-10", className)} {...props}>
+    <select className={cn(fieldBase, "h-10 [&>option]:bg-ink-100", className)} {...props}>
       {children}
     </select>
   );
@@ -37,11 +37,11 @@ export function Field({
     <label className="block">
       <span className="mb-1.5 block text-sm font-medium text-ink-800">
         {label}
-        {required && <span className="text-red-600"> *</span>}
+        {required && <span className="text-rose-700"> *</span>}
       </span>
       {children}
       {hint && !error && <span className="mt-1 block text-xs text-ink-500">{hint}</span>}
-      {error && <span className="mt-1 block text-xs text-red-600">{error}</span>}
+      {error && <span className="mt-1 block text-xs text-rose-700">{error}</span>}
     </label>
   );
 }

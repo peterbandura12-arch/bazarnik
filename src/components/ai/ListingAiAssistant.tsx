@@ -83,9 +83,9 @@ export function ListingAiAssistant({
   const hasDraft = Boolean(draft);
 
   return (
-    <div className="rounded-xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-violet-50 p-4">
+    <div className="rounded-xl border border-brand-200 bg-gradient-to-br from-brand-50 via-ink-100 to-violet-50 p-4">
       <div className="mb-2 flex items-center gap-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-violet-600 text-white">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-400 text-white">
           <Wand2 className="h-4 w-4" />
         </span>
         <h3 className="text-sm font-bold text-ink-900">AI pomocník pri inzeráte</h3>
@@ -103,14 +103,14 @@ export function ListingAiAssistant({
         rows={3}
         maxLength={1000}
         placeholder="Predám…"
-        className="w-full rounded-lg border border-ink-200 bg-white p-3 text-sm outline-none focus:border-brand-500"
+        className="w-full rounded-lg border border-white/10 bg-ink-100 p-3 text-sm outline-none focus:border-brand-500"
       />
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => void generate()}
           disabled={loading || hasDraft}
-          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-violet-600 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 active:scale-95 disabled:opacity-40"
+          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 active:scale-95 disabled:opacity-40"
         >
           {loading ? (
             <>
@@ -151,7 +151,7 @@ export function ListingAiAssistant({
         </p>
       )}
       {draft && !loading && (
-        <div className="mt-3 rounded-lg border border-brand-200 bg-white p-3 text-sm">
+        <div className="mt-3 rounded-lg border border-brand-200 bg-ink-100 p-3 text-sm">
           <p className="font-semibold text-ink-900">{draft.title}</p>
           <p className="mt-1 whitespace-pre-line text-ink-600">{draft.description}</p>
           <p className="mt-1 text-ink-500">

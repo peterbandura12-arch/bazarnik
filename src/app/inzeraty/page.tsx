@@ -66,26 +66,26 @@ export default async function ListingsPage({ searchParams }: PageProps) {
   }
 
   return (
-    <div className="container-page py-6">
-      <nav aria-label="Navigácia kategórií" className="mb-4 text-sm text-ink-500">
-        <a href="/" className="hover:text-brand-700">Domov</a>
-        <span className="mx-1.5">/</span>
-        <a href="/inzeraty" className="hover:text-brand-700">Inzeráty</a>
+    <div className="container-page py-8">
+      <nav aria-label="Navigácia kategórií" className="mb-5 text-sm text-ink-500">
+        <a href="/" className="transition-colors hover:text-brand-700">Domov</a>
+        <span className="mx-1.5 text-ink-300">/</span>
+        <a href="/inzeraty" className="transition-colors hover:text-brand-700">Inzeráty</a>
         {categoryPath.map((c) => (
           <span key={c.slug}>
-            <span className="mx-1.5">/</span>
+            <span className="mx-1.5 text-ink-300">/</span>
             <span className="font-medium text-ink-800">{c.name}</span>
           </span>
         ))}
       </nav>
 
       {categoryChips.length > 0 && (
-        <nav aria-label="Podkategórie" className="mb-4 flex flex-wrap gap-2">
+        <nav aria-label="Podkategórie" className="mb-5 flex flex-wrap gap-2">
           {categoryChips.map((chip) => (
             <a
               key={chip.slug}
               href={`/inzeraty?category=${chip.slug}`}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-ink-200 bg-white px-3.5 py-1.5 text-sm font-medium text-ink-700 transition-all hover:-translate-y-0.5 hover:border-brand-300 hover:bg-brand-50 hover:text-brand-700 hover:shadow-sm"
+              className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-ink-600 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-brand-700"
             >
               <span aria-hidden className="text-sm">
                 {CATEGORY_EMOJI[chip.slug] ?? "📁"}
@@ -96,8 +96,8 @@ export default async function ListingsPage({ searchParams }: PageProps) {
         </nav>
       )}
 
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-xl font-bold text-ink-900 sm:text-2xl">
+      <div className="mb-5 flex flex-wrap items-baseline justify-between gap-2">
+        <h1 className="text-2xl font-semibold text-ink-900 sm:text-3xl">
           {filters.q
             ? `Výsledky pre „${filters.q}“`
             : categoryPath[categoryPath.length - 1]?.name ?? "Všetky inzeráty"}

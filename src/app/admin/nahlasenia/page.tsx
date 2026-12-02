@@ -29,7 +29,7 @@ export default async function AdminReportsPage() {
       ) : (
         <ul className="space-y-3">
           {items.map((r) => (
-            <li key={r.id} className="rounded-xl border border-ink-200 bg-white p-4">
+            <li key={r.id} className="rounded-xl border border-white/10 bg-ink-100 p-4">
               <div className="flex flex-wrap items-center gap-2">
                 <Badge tone={r.status === "new" ? "warning" : r.status === "reviewed" ? "info" : "success"}>
                   {r.status === "new" ? "Nové" : r.status === "reviewed" ? "V prehliadaní" : "Vyriešené"}

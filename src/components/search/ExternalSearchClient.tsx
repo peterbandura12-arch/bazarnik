@@ -75,13 +75,13 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Hľadajte na Bazoši, Aukre, Vinted…"
             aria-label="Vyhľadávanie na externých portáloch"
-            className="h-11 w-full rounded-l-lg border border-r-0 border-ink-200 bg-white pl-9 pr-4 text-sm placeholder:text-ink-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-200"
+            className="h-11 w-full rounded-l-xl border border-r-0 border-white/10 bg-ink-100/80 pl-9 pr-4 text-sm text-ink-900 placeholder:text-ink-400 focus:border-brand-400/60 focus:outline-none focus:ring-4 focus:ring-brand-500/15"
           />
         </div>
         <button
           type="submit"
           disabled={loading}
-          className="h-11 rounded-r-lg bg-brand-600 px-4 text-sm font-medium text-white hover:bg-brand-700 disabled:opacity-60 sm:px-6"
+          className="h-11 rounded-r-xl bg-gradient-to-b from-brand-500 to-brand-400 px-4 text-sm font-medium text-ink-50 shadow-glow-brand hover:from-brand-400 hover:to-brand-600 disabled:opacity-60 sm:px-6"
         >
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : "Hľadať"}
         </button>
@@ -96,7 +96,7 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
             <button
               type="button"
               onClick={openAll}
-              className="hidden rounded-lg border border-ink-200 px-3 py-1.5 text-xs font-medium text-ink-700 hover:border-brand-400 hover:text-brand-700 sm:block"
+              className="hidden rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-ink-700 hover:border-brand-400 hover:text-brand-700 sm:block"
             >
               Otvoriť všetky
             </button>
@@ -111,7 +111,7 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
                 href={portalSearchUrl(portal.domain, submitted)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="rounded-xl border border-ink-100 bg-white p-4 text-center transition-colors hover:border-brand-300 hover:bg-brand-50"
+                className="rounded-2xl border border-white/5 bg-ink-100/70 p-4 text-center ring-1 ring-white/10 transition-colors hover:border-brand-300 hover:bg-brand-50"
               >
                 <span className="block text-sm font-medium text-ink-900">{portal.name}</span>
                 <span className="mt-0.5 block text-xs text-ink-400">{portal.domain}</span>
@@ -122,7 +122,7 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
       )}
 
       {apiError && enabled && (
-        <p className="mt-6 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+        <p className="mt-6 rounded-lg bg-amber-100 p-3 text-sm text-amber-700 ring-1 ring-amber-400/30">
           Rozšírené výsledky sa nepodarilo načítať ({apiError}) – použite kartu portálu vyššie.
         </p>
       )}
@@ -137,7 +137,7 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="flex gap-3 rounded-xl border border-ink-100 bg-white p-3 transition-colors hover:border-brand-300 sm:p-4"
+                  className="flex gap-3 rounded-2xl border border-white/5 bg-ink-100/70 p-3 ring-1 ring-white/10 transition-colors hover:border-brand-300 sm:p-4"
                 >
                   {item.thumbnail ? (
                     // eslint-disable-next-line @next/next/no-img-element
@@ -148,7 +148,7 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
                       className="h-20 w-20 shrink-0 rounded-lg object-cover"
                     />
                   ) : (
-                    <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-ink-50">
+                    <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-lg bg-white/5">
                       <Search className="h-6 w-6 text-ink-200" />
                     </span>
                   )}

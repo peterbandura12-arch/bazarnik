@@ -6,22 +6,26 @@ type Variant = "primary" | "accent" | "outline" | "ghost" | "danger" | "glass";
 type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
-  primary: "bg-brand-600 text-white hover:bg-brand-700 active:bg-brand-800",
-  accent: "bg-accent-500 text-white hover:bg-accent-600 active:bg-accent-700 shadow-sm",
-  outline: "border border-ink-200 bg-white text-ink-800 hover:border-brand-400 hover:text-brand-700",
-  ghost: "text-ink-700 hover:bg-ink-100",
-  danger: "bg-red-600 text-white hover:bg-red-700",
-  glass: "border border-white/30 bg-transparent text-white hover:bg-white/10",
+  primary:
+    "bg-gradient-to-b from-brand-500 to-brand-400 text-ink-50 shadow-glow-brand hover:from-brand-400 hover:to-brand-600 active:from-brand-600 active:to-brand-700",
+  accent:
+    "bg-gradient-to-b from-accent-400 to-accent-500 text-ink-50 shadow-glow-accent hover:from-accent-500 hover:to-accent-600 active:from-accent-600 active:to-accent-700",
+  outline:
+    "border border-white/10 bg-ink-100/60 text-ink-800 ring-1 ring-white/5 backdrop-blur hover:border-brand-400/40 hover:text-brand-700 hover:shadow-glow-brand",
+  ghost: "text-ink-600 hover:bg-white/5/80 hover:text-ink-900",
+  danger: "bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-950/40 hover:from-red-500 hover:to-red-700",
+  glass:
+    "border border-white/15 bg-white/5 text-ink-900 backdrop-blur hover:bg-white/10 hover:border-white/25",
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5",
-  md: "h-10 px-4 text-sm gap-2",
-  lg: "h-12 px-6 text-base gap-2",
+  sm: "h-8 px-3 text-xs gap-1.5 rounded-lg",
+  md: "h-10 px-4 text-sm gap-2 rounded-xl",
+  lg: "h-12 px-6 text-base gap-2 rounded-xl",
 };
 
 const base =
-  "inline-flex items-center justify-center rounded-lg font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex items-center justify-center font-medium transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 active:scale-[0.98]";
 
 interface ButtonProps extends ComponentProps<"button"> {
   variant?: Variant;

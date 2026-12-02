@@ -63,7 +63,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
 
   return (
     <div className="space-y-6">
-      <form onSubmit={saveProfile} className="rounded-xl border border-ink-200 bg-white p-5">
+      <form onSubmit={saveProfile} className="rounded-xl border border-white/10 bg-ink-100 p-5">
         <h2 className="mb-4 flex items-center gap-2 text-sm font-bold text-ink-900">
           <UserRound className="h-4 w-4" /> Osobné údaje
         </h2>
@@ -87,7 +87,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
         </Button>
       </form>
 
-      <form onSubmit={changePassword} className="rounded-xl border border-ink-200 bg-white p-5">
+      <form onSubmit={changePassword} className="rounded-xl border border-white/10 bg-ink-100 p-5">
         <h2 className="mb-4 flex items-center gap-2 text-sm font-bold text-ink-900">
           <KeyRound className="h-4 w-4" /> Zmena hesla
         </h2>
@@ -105,7 +105,7 @@ export function SettingsForm({ profile }: { profile: Profile }) {
         </Button>
       </form>
 
-      <div className="rounded-xl border border-red-200 bg-red-50 p-5">
+      <div className="rounded-xl ring-1 ring-red-400/30 bg-red-100 p-5">
         <h2 className="mb-2 flex items-center gap-2 text-sm font-bold text-red-800">
           <Trash2 className="h-4 w-4" /> Odstránenie účtu
         </h2>

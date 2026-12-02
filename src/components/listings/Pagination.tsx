@@ -26,23 +26,26 @@ export function Pagination({
     (p) => p === 1 || p === totalPages || Math.abs(p - page) <= 1
   );
 
+  const baseLink =
+    "rounded-xl border px-3.5 py-2 text-sm transition-all duration-200";
+
   return (
-    <nav className="mt-8 flex items-center justify-center gap-1" aria-label="Stránkovanie">
+    <nav className="mt-8 flex items-center justify-center gap-1.5" aria-label="Stránkovanie">
       {page > 1 && (
-        <Link href={pageHref(page - 1)} className="rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm hover:border-brand-400">
+        <Link href={pageHref(page - 1)} className={`${baseLink} border-white/10 bg-ink-100/70 text-ink-700 backdrop-blur hover:border-brand-400/40 hover:text-brand-700`}>
           Predchádzajúca
         </Link>
       )}
       {pages.map((p, i) => (
-        <span key={p} className="flex items-center gap-1">
+        <span key={p} className="flex items-center gap-1.5">
           {i > 0 && pages[i - 1] !== p - 1 && <span className="px-1 text-ink-400">…</span>}
           <Link
             href={pageHref(p)}
             aria-current={p === page ? "page" : undefined}
-            className={`rounded-lg border px-3.5 py-2 text-sm ${
+            className={`rounded-xl border px-3.5 py-2 text-sm transition-all duration-200 ${
               p === page
-                ? "border-brand-600 bg-brand-600 text-white"
-                : "border-ink-200 bg-white hover:border-brand-400"
+                ? "border-brand-400/50 bg-gradient-to-b from-brand-500 to-brand-400 font-semibold text-ink-50 shadow-glow-brand"
+                : "border-white/10 bg-ink-100/70 text-ink-600 backdrop-blur hover:border-brand-400/40 hover:text-brand-700"
             }`}
           >
             {p}
@@ -50,7 +53,7 @@ export function Pagination({
         </span>
       ))}
       {page < totalPages && (
-        <Link href={pageHref(page + 1)} className="rounded-lg border border-ink-200 bg-white px-3 py-2 text-sm hover:border-brand-400">
+        <Link href={pageHref(page + 1)} className={`${baseLink} border-white/10 bg-ink-100/70 text-ink-700 backdrop-blur hover:border-brand-400/40 hover:text-brand-700`}>
           Ďalšia
         </Link>
       )}

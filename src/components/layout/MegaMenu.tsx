@@ -23,7 +23,7 @@ export function MegaMenu() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-haspopup="true"
-        className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-ink-800 hover:bg-ink-100"
+        className="flex h-10 items-center gap-2 rounded-lg px-3 text-sm font-medium text-ink-700 transition-colors hover:bg-white/5 hover:text-ink-900"
       >
         <LayoutGrid className="h-4 w-4" />
         Všetky kategórie
@@ -31,8 +31,8 @@ export function MegaMenu() {
       </button>
 
       {open && activeCategory && (
-        <div className="absolute left-0 top-full z-50 mt-1 flex w-[720px] overflow-hidden rounded-xl border border-ink-200 bg-white shadow-xl">
-          <ul className="w-60 shrink-0 border-r border-ink-100 bg-ink-50 py-2">
+        <div className="absolute left-0 top-full z-50 mt-1 flex w-[720px] overflow-hidden rounded-2xl border border-white/10 bg-ink-100/95 shadow-2xl shadow-black/60 ring-1 ring-white/5 backdrop-blur-xl">
+          <ul className="w-60 shrink-0 border-r border-white/5 bg-ink-50/80 py-2">
             {CATEGORY_TREE.map((cat) => (
               <li key={cat.slug}>
                 <button
@@ -41,8 +41,8 @@ export function MegaMenu() {
                   onFocus={() => setActive(cat.slug)}
                   className={`flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm ${
                     active === cat.slug
-                      ? "bg-white font-semibold text-brand-700"
-                      : "text-ink-800 hover:bg-white/70"
+                      ? "bg-brand-500/10 font-semibold text-brand-700"
+                      : "text-ink-700 hover:bg-white/5"
                   }`}
                 >
                   <CategoryIcon slug={cat.slug} className="h-5 w-5 text-brand-600" />
@@ -69,7 +69,7 @@ export function MegaMenu() {
                   <Link
                     href={`/inzeraty?category=${child.slug}`}
                     onClick={() => setOpen(false)}
-                    className="block rounded-lg px-2 py-2 text-sm text-ink-700 hover:bg-ink-50 hover:text-brand-700"
+                    className="block rounded-lg px-2 py-2 text-sm text-ink-600 transition-colors hover:bg-white/5 hover:text-brand-700"
                   >
                     {child.name}
                   </Link>

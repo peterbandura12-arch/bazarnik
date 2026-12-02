@@ -16,8 +16,8 @@ export function LoginGate({
   const withNext = (href: string) => (next ? `${href}?next=${encodeURIComponent(next)}` : href);
 
   return (
-    <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-brand-300/70 bg-white shadow-xl shadow-brand-200/40">
-      <div aria-hidden className="h-1 bg-gradient-to-r from-brand-500 via-violet-400 to-accent-400" />
+    <div className="relative mt-4 overflow-hidden rounded-2xl border-2 border-brand-300/70 bg-ink-100 shadow-xl shadow-brand-200/40">
+      <div aria-hidden className="h-1 bg-gradient-to-r from-brand-500 via-brand-600 to-accent-400" />
 
       <div className="grid items-stretch gap-0 sm:grid-cols-2">
         {teaser && (
@@ -36,7 +36,7 @@ export function LoginGate({
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-brand-900/20 backdrop-blur-[2px]">
               <span
                 aria-hidden
-                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-600 to-violet-600 text-white shadow-lg"
+                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-400 text-white shadow-lg"
               >
                 <LockKeyhole className="h-7 w-7" />
               </span>
@@ -62,7 +62,7 @@ export function LoginGate({
             </ButtonLink>
             <ButtonLink
               href={withNext("/registracia")}
-              className="flex-1 bg-gradient-to-r from-brand-600 to-violet-600 text-white shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-violet-500 active:scale-95"
+              className="flex-1 bg-gradient-to-r from-brand-500 to-brand-400 text-white shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-brand-600 active:scale-95"
               size="lg"
             >
               Zaregistrovať sa

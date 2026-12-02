@@ -15,7 +15,7 @@ export default async function AdminSourcesPage() {
 
   return (
     <div>
-      <div className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm text-blue-900">
+      <div className="mb-4 rounded-xl ring-1 ring-blue-400/30 bg-blue-100 p-4 text-sm text-blue-800">
         Externé zdroje sa pripájajú výhradne cez oficiálne API alebo partnerské feedy cez
         adaptéry v priečinku <code>src/adapters/</code>. Zdroje bez legálneho prístupu sa
         nepripájajú. Zobrazený stav je vždy skutočný stav synchronizácie.
@@ -31,17 +31,17 @@ export default async function AdminSourcesPage() {
           description="Zatiaľ nie je pripojený žiadny externý portál. Architektúra adaptérov je pripravená – nový zdroj doplníte samostatným adaptérom."
         />
       ) : (
-        <div className="overflow-x-auto rounded-xl border border-ink-200 bg-white">
+        <div className="overflow-x-auto rounded-xl border border-white/10 bg-ink-100">
           <table className="w-full min-w-[640px] text-sm">
             <thead>
-              <tr className="border-b border-ink-100 text-left text-xs uppercase tracking-wide text-ink-500">
+              <tr className="border-b border-white/5 text-left text-xs uppercase tracking-wide text-ink-500">
                 <th className="px-4 py-3">Zdroj</th>
                 <th className="px-4 py-3">Adaptér</th>
                 <th className="px-4 py-3">Stav</th>
                 <th className="px-4 py-3">Posledná synchronizácia</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-ink-100">
+            <tbody className="divide-y divide-white/5">
               {items.map((s) => (
                 <tr key={s.id}>
                   <td className="px-4 py-3">

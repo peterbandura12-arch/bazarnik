@@ -43,19 +43,19 @@ export default async function ProfileLayout({
   return (
     <div className="container-page flex flex-col gap-6 py-6 lg:flex-row">
       <aside className="lg:w-64 lg:shrink-0">
-        <div className="rounded-xl border border-ink-200 bg-white p-4">
+        <div className="rounded-xl border border-white/10 bg-ink-100 p-4">
           <p className="text-sm font-bold text-ink-900">{profile.full_name ?? profile.email}</p>
           <p className="truncate text-xs text-ink-500">{profile.email}</p>
         </div>
         <nav
-          className="mt-3 flex gap-1 overflow-x-auto rounded-xl border border-ink-200 bg-white p-2 lg:flex-col"
+          className="mt-3 flex gap-1 overflow-x-auto rounded-xl border border-white/10 bg-ink-100 p-2 lg:flex-col"
           aria-label="Navigácia profilu"
         >
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-ink-700 hover:bg-ink-50 hover:text-brand-700"
+              className="flex shrink-0 items-center gap-2 rounded-lg px-3 py-2.5 text-sm text-ink-700 hover:bg-white/5 hover:text-brand-700"
             >
               <item.icon className="h-4 w-4 shrink-0 text-ink-400" />
               {item.label}

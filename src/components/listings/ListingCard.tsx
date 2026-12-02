@@ -9,11 +9,11 @@ import { Badge } from "@/components/ui/Badge";
 import { FavoriteButton } from "@/components/listings/FavoriteButton";
 
 const VERDICT_STYLES: Record<string, string> = {
-  very_good: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
-  good: "bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200",
-  fair: "bg-ink-100 text-ink-600 ring-1 ring-ink-200",
-  high: "bg-amber-50 text-amber-700 ring-1 ring-amber-200",
-  very_high: "bg-red-50 text-red-700 ring-1 ring-red-200",
+  very_good: "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-400/30",
+  good: "bg-emerald-100 text-emerald-700 ring-1 ring-emerald-400/30",
+  fair: "bg-ink-100 text-ink-600 ring-1 ring-white/10",
+  high: "bg-amber-100 text-amber-700 ring-1 ring-amber-400/30",
+  very_high: "bg-red-100 text-red-700 ring-1 ring-red-400/30",
 };
 
 export function ListingCard({
@@ -39,7 +39,7 @@ export function ListingCard({
   const isFree = listing.price === 0;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-xl border border-ink-200 bg-white transition-all duration-200 hover:-translate-y-0.5 hover:border-ink-300 hover:shadow-lg hover:shadow-ink-900/5">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-ink-100/70 shadow-card ring-1 ring-white/10 backdrop-blur transition-all duration-300 hover:ring-brand-400/40 hover:shadow-card-hover">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-ink-100">
         {listing.image_url ? (
           <Image
@@ -49,13 +49,19 @@ export function ListingCard({
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             loading="lazy"
             style={{ objectPosition }}
-            className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
+            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]"
           />
         ) : (
-          <div className="flex h-full w-full items-center justify-center bg-ink-50 text-ink-300">
+          <div className="flex h-full w-full items-center justify-center bg-ink-100 text-ink-300">
             <ImageOff className="h-10 w-10" aria-hidden />
           </div>
         )}
+
+        {/* Gradient na spodku fotky pre citanie badgeov */}
+        <div
+          aria-hidden
+          className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-ink-50/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        />
 
         <div className="absolute left-2.5 top-2.5 flex flex-col items-start gap-1">
           {listing.demo && <Badge tone="warning">Demo</Badge>}
@@ -72,7 +78,7 @@ export function ListingCard({
         {priceVerdict && priceVerdict.level !== "fair" && (
           <span
             className={cn(
-              "absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide shadow-sm",
+              "absolute right-2.5 top-2.5 rounded-full px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide shadow-sm backdrop-blur",
               VERDICT_STYLES[priceVerdict.level]
             )}
             title={priceVerdict.diffPct > 0 ? "+" + priceVerdict.diffPct + " % oproti mediánu vyhľadávania" : priceVerdict.diffPct + " % oproti mediánu vyhľadávania"}
@@ -93,13 +99,13 @@ export function ListingCard({
 
       <div className="flex flex-1 flex-col gap-2 p-4">
         <div className="flex items-center justify-between gap-2">
-          <span className="text-lg font-bold tabular-nums tracking-tight text-ink-900">
-            <span className={cn(isFree && "text-emerald-600")}>
+          <span className="font-display text-lg font-bold tabular-nums tracking-tight text-ink-900">
+            <span className={cn(isFree && "text-emerald-700")}>
               {formatPrice(listing.price, listing.currency)}
             </span>
           </span>
           {listing.condition && (
-            <span className="rounded-full bg-ink-100 px-2 py-0.5 text-[10px] font-medium text-ink-600">
+            <span className="rounded-full bg-white/5 px-2 py-0.5 text-[10px] font-medium text-ink-500 ring-1 ring-white/10">
               {CONDITION_LABELS[listing.condition]}
             </span>
           )}
@@ -115,7 +121,7 @@ export function ListingCard({
           </span>
         )}
 
-        <div className="mt-auto flex items-center justify-between gap-2 border-t border-ink-100 pt-2.5 text-xs text-ink-500">
+        <div className="mt-auto flex items-center justify-between gap-2 border-t border-white/5 pt-2.5 text-xs text-ink-500">
           <span className="flex min-w-0 items-center gap-1">
             <MapPin className="h-3 w-3 shrink-0 text-ink-400" />
             <span className="truncate">{listing.location ?? "Neuvedené"}</span>
