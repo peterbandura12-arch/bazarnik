@@ -204,6 +204,16 @@ export function findCategory(slug: string): CategoryNode | undefined {
   return undefined;
 }
 
+/**
+ * Je slug listovou (najkonkrétnejšou) kategóriou? Analýza cien má zmysel
+ * len tam, kde sa predáva približne rovnaký typ produktu (napr. „Smart hodinky"),
+ * nie v zmiešaných hlavných kategóriách.
+ */
+export function isLeafCategory(slug: string): boolean {
+  const category = findCategory(slug);
+  return Boolean(category && category.children.length === 0);
+}
+
 export function getCategoryLabel(slug: string): string | undefined {
   return findCategory(slug)?.name;
 }

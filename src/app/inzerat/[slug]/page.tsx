@@ -6,10 +6,12 @@ import { ListingCard } from "@/components/listings/ListingCard";
 import { FavoriteButton } from "@/components/listings/FavoriteButton";
 import { ContactSellerButton, ShareButton, ReportButton } from "@/components/listings/ListingActions";
 import { Badge } from "@/components/ui/Badge";
-import { getListingBySlug, getSimilarListings } from "@/lib/listings";
+import { getListingBySlug, getSimilarListings, collectPricedSample } from "@/lib/listings";
 import { ExpandableText } from "@/components/listings/ExpandableText";
 import { LoginGate } from "@/components/auth/LoginGate";
-import { getCategoryPath } from "@/lib/categories";
+import { getCategoryPath, isLeafCategory } from "@/lib/categories";
+import { computePriceStats, getPriceVerdict } from "@/lib/price-analysis";
+import { PriceAnalysis } from "@/components/listings/PriceAnalysis";
 import { CONDITION_LABELS, formatDate, formatPrice } from "@/lib/utils";
 import { createClient, getCurrentProfile, isSupabaseConfigured } from "@/lib/supabase/server";
 import type { ListingImage, Profile } from "@/types/database";
@@ -124,6 +126,20 @@ export default async function ListingDetailPage({ params }: PageProps) {
       availability: "https://schema.org/InStock",
     },
   };
+
+  // Porovnanie ceny: štatistiky nad inzerátmi z tej istej listovej kategórie
+  // (bez tohto inzerátu). Má zmysel len v konkrétnej podkategórii.
+  const leafCategory = categoryPath.at(-1);
+  const priceCompareCandidate =
+    Boolean(leafCategory && isLeafCategory(leafCategory.slug) && (listing.price ?? 0) > 0);
+  const priceSample = priceCompareCandidate
+    ? (await collectPricedSample({ category: leafCategory!.slug })).filter(
+        (p) => p.id !== listing.id
+      )
+    : [];
+  const priceStats = computePriceStats(priceSample.map((p) => p.price));
+  const priceVerdict = getPriceVerdict(listing.price, priceStats.median);
+  const showPriceCompare = priceStats.count >= 3;
 
   return (
     <div className="container-page py-8">
@@ -272,6 +288,42 @@ export default async function ListingDetailPage({ params }: PageProps) {
           </div>
         </div>
       </div>
+
+      {showPriceCompare && priceVerdict && (
+        <section className="pt-12">
+          <div
+            className={`mb-4 flex flex-wrap items-center gap-2 rounded-2xl px-5 py-4 ring-1 ${
+              priceVerdict.level === "very_good" || priceVerdict.level === "good"
+                ? "bg-emerald-500/10 ring-emerald-400/25"
+                : priceVerdict.level === "fair"
+                  ? "bg-brand-500/10 ring-brand-400/25"
+                  : "bg-rose-500/10 ring-rose-400/25"
+            }`}
+          >
+            <span
+              className={`text-sm font-bold ${
+                priceVerdict.level === "very_good" || priceVerdict.level === "good"
+                  ? "text-emerald-400"
+                  : priceVerdict.level === "fair"
+                    ? "text-brand-700"
+                    : "text-rose-400"
+              }`}
+            >
+              {priceVerdict.label}
+            </span>
+            <span className="text-sm text-ink-600">
+              {priceVerdict.diffPct === 0
+                ? "cena je presne na úrovni mediánu"
+                : priceVerdict.diffPct > 0
+                  ? `cena je o ${priceVerdict.diffPct} % nad mediánom`
+                  : `cena je o ${Math.abs(priceVerdict.diffPct)} % pod mediánom`}{" "}
+              podobných inzerátov v kategórii {leafCategory?.name} ({priceStats.count} porovnaných,
+              medián {formatPrice(Math.round(priceStats.median ?? 0), listing.currency)}).
+            </span>
+          </div>
+          <PriceAnalysis stats={priceStats} />
+        </section>
+      )}
 
       {similar.length > 0 && (
         <section className="pt-12">

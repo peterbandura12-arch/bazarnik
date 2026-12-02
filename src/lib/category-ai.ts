@@ -162,7 +162,7 @@ export async function aiClassifyCategories(items: AIClassifyInput[]): Promise<AI
 type InlineImage = { mime_type: string; data: string };
 
 const VISION_BATCH = 10;
-const MAX_VISION_BATCHES = 5; // max ~50 inzerátov s fotkou na jedno prebehnutie
+const MAX_VISION_BATCHES = 8; // max ~80 inzerátov s fotkou na jedno prebehnutie
 const IMAGE_TIMEOUT_MS = 6_000;
 const IMAGE_MAX_BYTES = 4_000_000;
 

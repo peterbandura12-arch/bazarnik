@@ -55,6 +55,20 @@ function isPhoneAccessory(title: string): boolean {
 }
 
 // ---------------------------------------------------------------------------
+// Smart hodinky: široký regex cez značky a modely, ktoré na portáloch končia
+// v sekciách mobilov/elektroniky. Navigátory Garmin („navigácia Garmin Drivesmart")
+// nie sú hodinky – funkčný test ich chráni.
+
+const SMART_WATCH_RE =
+  /(apple\s*watch|\biwatch\b|galaxy\s*watch|galaxy\s*fit\b|smart\s*watch|smartwatch|smart\s*hodink|hodink\w*\s+smart|amazfit|fitbit|withings|suunto|\bcoros\b|zeblaze|haylou|iwown|smart\s*n[áa]ram|fitness\s*n[áa]ram|fitness\s*tracker|aktivitn\w*\s+n[áa]ram|\bgarmin\b|xiaomi\s*(mi\s*|redmi\s*)?(band|watch)|mi\s*band\s*\d|redmi\s*(band|watch)|huawei\s*(watch|band|talkband)|honor\s*(watch|band)|watch\s*(gt|se|fit|4|5|6|ultimate|ultra)|\bswatch\b|dizo\s*watch|noise\s*watch|fire\s*bolt|realme\s*watch|\boppo\s*watch|\bticwatch\b|\bfossil\s+gen|wear\s?os)/i;
+
+function isSmartWatch(title: string): boolean {
+  if (!SMART_WATCH_RE.test(title)) return false;
+  // Garmin/other GPS navigátory obsahujú „navig" – tie nie sú smart hodinky.
+  return !/navig[áa]/i.test(title);
+}
+
+// ---------------------------------------------------------------------------
 // WHITELIST celeho auta: v osobnych automobiloch nechavame IBA cele auta.
 // Titulok musi pripominat cele auto (znacka, model, rocnik, motor, kW...).
 // Vsetko ostatne patri do dielov, prislusenstva, pneu, dodavok atd. -
@@ -97,12 +111,12 @@ export const RULES: RefineRule[] = [
     test: /(playstation\s*[2-5]|\bps[2-5]\b|\bxbox\b|nintendo|game\s?boy|gameboy|\bpsp\b|ps\s?vita|steam\s?deck|konzol)/i,
     onlyIfIn: ["elektronika", "pocitace-a-gaming", "herna-elektronika", "herne-prislusenstvo", "videohry"],
   },
-  // Smart hodinky sa na Bazoši objavujú v sekcii mobil
+  // Smart hodinky sa na Bazoši objavujú v sekcii mobil. Regex pokrýva bežné
+  // značky/modely; Garmin GPS navigátory chráni funkčný test nižšie.
   {
     category: "smart-hodinky",
-    test:
-      /(apple\s*watch|galaxy\s*watch|smart\s*watch|smartwatch|smart\s*hodink|amazfit|garmin|fitbit|xiaomi\s*(mi\s*|redmi\s*)?band|mi\s*band|huawei\s*watch|honor\s*watch|watch\s*(gt|se|4|5|6)|swatch|fitness\s*náram)/i,
-    onlyIfIn: ["mobilne-telefony", "elektronika", "prislusenstvo-elektronika", "herna-elektronika", "hodinky-moda"],
+    test: isSmartWatch,
+    onlyIfIn: ["mobilne-telefony", "elektronika", "prislusenstvo-elektronika", "herna-elektronika", "hodinky-moda", "tablety"],
   },
   // Tablety
   {

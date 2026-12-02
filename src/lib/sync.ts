@@ -158,7 +158,7 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
           .from("external_listings")
           .select("id, title, description, category_id")
           .eq("source_id", source.id)
-          .order("fetched_at", { ascending: true })
+          .order("fetched_at", { ascending: false })
           .range(offset, offset + REFINE_BATCH - 1);
         if (!forRefine || forRefine.length === 0) break;
         scanned += forRefine.length;
@@ -222,11 +222,32 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
             imageUrl: row.image_url ?? null,
           }));
           const carIds = new Set(carItems.map((c) => c.id));
+
+          // 2. priorita: Mobilné telefóny – „gulašová" sekcia, v ktorej sa schovávajú
+          // smart hodinky, tablety, príslušenstvo aj hračky (najstarší najprv).
+          const mobileId = categoryIds.get("mobilne-telefony") ?? "__none__";
+          const { data: mobileData } = await admin
+            .from("external_listings")
+            .select("id, title, description, category_id, image_url")
+            .eq("source_id", source.id)
+            .eq("category_id", mobileId)
+            .order("fetched_at", { ascending: true })
+            .limit(30);
+          const mobileItems = (mobileData ?? []).map((row) => ({
+            id: row.id,
+            title: row.title,
+            description: row.description,
+            currentSlug: row.category_id ? slugById.get(row.category_id) ?? null : null,
+            imageUrl: row.image_url ?? null,
+          }));
+          const mobileIds = new Set(mobileItems.map((c) => c.id));
+
           const ordered = [
             ...pool.filter((p) => !p.currentSlug),
             ...carItems,
-            ...pool.filter((p) => p.currentSlug && !carIds.has(p.id)),
-          ].slice(0, 60);
+            ...mobileItems,
+            ...pool.filter((p) => p.currentSlug && !carIds.has(p.id) && !mobileIds.has(p.id)),
+          ].slice(0, 90);
           aiChecked = ordered.length;
 
           // VIZUALNA klasifikacia – AI dostane nazov AJ fotku inzerata a rozhodne podla oboch.

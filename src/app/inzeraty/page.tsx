@@ -7,7 +7,7 @@ import { Pagination } from "@/components/listings/Pagination";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ButtonLink } from "@/components/ui/Button";
 import { searchListings, collectPricedSample, type SortOption } from "@/lib/listings";
-import { getCategoryPath, getCategoryNavChips } from "@/lib/categories";
+import { getCategoryPath, getCategoryNavChips, isLeafCategory } from "@/lib/categories";
 import { computePriceStats, getPriceVerdict } from "@/lib/price-analysis";
 import { PriceAnalysis } from "@/components/listings/PriceAnalysis";
 import { safeSearchExternal } from "@/lib/meta-search";
@@ -45,9 +45,12 @@ export default async function ListingsPage({ searchParams }: PageProps) {
   };
 
   const profile = isSupabaseConfigured() ? await getCurrentProfile() : null;
+  // Analýza cien má zmysel pri hľadaní aj v listovej (konkrétnej) kategórii –
+  // v hlavných kategóriách by priemery zmiešaných produktov boli nezmyselné.
+  const showPriceAnalysis = Boolean(filters.q) || (filters.category ? isLeafCategory(filters.category) : false);
   const [result, pricedSample, externalResults] = await Promise.all([
     searchListings(filters),
-    filters.q ? collectPricedSample(filters) : Promise.resolve([]),
+    showPriceAnalysis ? collectPricedSample(filters) : Promise.resolve([]),
     filters.q ? safeSearchExternal(filters.q, 6) : Promise.resolve([]),
   ]);
   const priceStats = computePriceStats(pricedSample.map((p) => p.price));
@@ -122,7 +125,7 @@ export default async function ListingsPage({ searchParams }: PageProps) {
         </div>
 
         <div className="min-w-0 flex-1">
-          {filters.q && <PriceAnalysis stats={priceStats} />}
+          {showPriceAnalysis && <PriceAnalysis stats={priceStats} />}
           <div className="mb-4 flex items-center justify-between">
             <p className="text-sm text-ink-500">
               Strana {result.page}
@@ -142,7 +145,7 @@ export default async function ListingsPage({ searchParams }: PageProps) {
                     key={listing.id}
                     listing={listing}
                     isLoggedIn={Boolean(profile)}
-                    priceVerdict={filters.q ? priceVerdictById.get(listing.id) ?? undefined : undefined}
+                    priceVerdict={showPriceAnalysis ? priceVerdictById.get(listing.id) ?? undefined : undefined}
                   />
                 ))}
               </div>
