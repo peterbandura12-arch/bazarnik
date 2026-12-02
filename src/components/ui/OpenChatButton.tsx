@@ -13,7 +13,7 @@ export function OpenChatButton({ className }: { className?: string }) {
       onClick={() => setChatOpen(true)}
       className={
         className ??
-        "inline-flex items-center gap-2 rounded-full bg-gradient-to-b from-brand-500 to-brand-400 px-6 py-3 text-sm font-bold text-ink-50 shadow-glow-brand transition-all duration-200 hover:scale-105 hover:from-brand-400 hover:to-brand-600 active:scale-100"
+        "inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 via-purple-500 to-fuchsia-500 px-6 py-3 text-sm font-bold text-white shadow-glow-brand transition-all duration-200 hover:scale-105 hover:brightness-110 active:scale-100"
       }
     >
       <Sparkles className="h-4 w-4" />

@@ -156,7 +156,13 @@
   --color-fuchsia-50: #231023;
   --color-fuchsia-100: #321732;
   --color-fuchsia-200: #512451;
+  --color-fuchsia-400: #e879f9;
+  --color-fuchsia-500: #d946ef;
+  --color-fuchsia-600: #c026d3;
   --color-fuchsia-700: #eb93eb;
+  --color-purple-400: #c084fc;
+  --color-purple-500: #a855f7;
+  --color-purple-600: #9333ea;
   --color-pink-50: #251017;
   --color-pink-100: #351824;
   --color-pink-200: #552438;
@@ -246,7 +252,7 @@ body::before {
 
 /* Gradient text podpisovej farby */
 @utility text-gradient {
-  @apply bg-gradient-to-r from-brand-500 via-accent-500 to-brand-500 bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-brand-500 via-purple-500 to-fuchsia-500 bg-clip-text text-transparent;
 }
 
 /* Jemny hairline odelnik */

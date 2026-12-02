@@ -3,25 +3,28 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /**
- * Premium button system — DARK LUXURY 2.0.
+ * Premium button system — FRAMER-INSPIRED.
  *
- * primary  = fialový brand gradient s glow
+ * primary  = violet → fuchsia gradientová pilulka so žiarou (ako „Generate Website")
+ * light    = biela pilulka s tmavým textom (ako Framer „Start for free today")
  * accent   = ľadovo modrý gradient
- * outline  = kovový okraj, transparentný povrch
+ * outline  = sklenený povrch s tenkým okrajom
  * ghost    = čistý text
  * danger   = deštruktívne akcie
  * glass    = sklo pre CTA na tmavých gradientových plochách
  */
-type Variant = "primary" | "accent" | "outline" | "ghost" | "danger" | "glass";
+type Variant = "primary" | "light" | "accent" | "outline" | "ghost" | "danger" | "glass";
 type Size = "sm" | "md" | "lg";
 
 const variantClasses: Record<Variant, string> = {
   primary:
-    "bg-gradient-to-b from-brand-500 to-brand-400 text-ink-50 shadow-glow-brand hover:from-brand-400 hover:to-brand-600 active:from-brand-600 active:to-brand-700",
+    "bg-gradient-to-r from-brand-600 via-purple-500 to-fuchsia-500 text-white shadow-glow-brand hover:from-brand-500 hover:via-purple-500 hover:to-fuchsia-400 active:from-brand-700 active:to-fuchsia-600",
+  light:
+    "bg-white text-ink-50 shadow-[0_10px_40px_-10px_rgba(168,85,247,0.5)] hover:brightness-95 hover:shadow-[0_12px_48px_-10px_rgba(168,85,247,0.65)]",
   accent:
-    "bg-gradient-to-b from-accent-400 to-accent-500 text-ink-50 shadow-glow-accent hover:from-accent-500 hover:to-accent-600 active:from-accent-600 active:to-accent-700",
+    "bg-gradient-to-r from-accent-400 to-accent-600 text-ink-50 shadow-glow-accent hover:from-accent-500 hover:to-accent-700 active:from-accent-600 active:to-accent-700",
   outline:
-    "border border-white/10 bg-ink-100/60 text-ink-800 ring-1 ring-white/5 backdrop-blur hover:border-brand-400/40 hover:text-brand-700 hover:shadow-glow-brand",
+    "border border-white/10 bg-ink-100/60 text-ink-800 ring-1 ring-white/5 hover:border-brand-400/40 hover:text-brand-700 hover:shadow-glow-brand",
   ghost: "text-ink-600 hover:bg-white/5 hover:text-ink-900",
   danger:
     "bg-gradient-to-b from-red-600 to-red-700 text-white shadow-lg shadow-red-950/40 hover:from-red-500 hover:to-red-700",
@@ -30,9 +33,9 @@ const variantClasses: Record<Variant, string> = {
 };
 
 const sizeClasses: Record<Size, string> = {
-  sm: "h-8 px-3 text-xs gap-1.5 rounded-lg",
-  md: "h-10 px-4 text-sm gap-2 rounded-xl",
-  lg: "h-12 px-6 text-base gap-2 rounded-xl",
+  sm: "h-8 px-4 text-xs gap-1.5 rounded-full",
+  md: "h-10 px-5 text-sm gap-2 rounded-full",
+  lg: "h-12 px-7 text-base gap-2 rounded-full",
 };
 
 const base =

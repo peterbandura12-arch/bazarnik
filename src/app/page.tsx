@@ -93,12 +93,11 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/5">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          {/* Statické ambientné gule — animované blur je najčastejšia príčina sekania */}
-          <div className="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-brand-500/20 blur-[120px]" />
-          <div className="absolute -right-16 top-32 h-96 w-96 rounded-full bg-accent-500/15 blur-[110px]" />
-          <div
-            className="absolute left-1/3 -top-24 h-80 w-80 rounded-full bg-brand-400/15 blur-[110px]"
-          />
+          {/* Obria fialovo-magenta žiara stúpajúca zospodu — ako Framer hero (statická) */}
+          <div className="absolute -bottom-64 left-1/2 h-[36rem] w-[72rem] -translate-x-1/2 rounded-full bg-purple-600/25 blur-[160px]" />
+          <div className="absolute -bottom-40 left-1/2 h-[22rem] w-[40rem] -translate-x-1/2 rounded-full bg-fuchsia-600/20 blur-[120px]" />
+          {/* Jemná žiara hore */}
+          <div className="absolute -left-24 -top-24 h-96 w-96 rounded-full bg-brand-500/15 blur-[120px]" />
           {/* Jemna mriezka */}
           <div
             className="absolute inset-0 opacity-[0.15]"
@@ -112,17 +111,15 @@ export default async function HomePage() {
           />
         </div>
         <div className="container-page relative py-20 text-center sm:py-28">
-          <div className="animate-fade-up mx-auto mb-7 inline-flex">
-            <span className="inline-flex items-center gap-2 rounded-full border border-brand-400/25 bg-brand-500/10 px-4 py-1.5 text-xs font-medium text-brand-700 shadow-glow-brand backdrop-blur">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand-500 opacity-60" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-brand-500" />
-              </span>
-              Bazoš · Bazar.sk · Vinted · jedno hľadanie
-            </span>
-          </div>
+          {/* Minimálny fialový label — ako „AI Tools" na Framer hero */}
+          <p
+            className="animate-fade-up mb-6 text-sm font-medium tracking-wide text-fuchsia-400"
+            style={{ textShadow: "0 0 24px rgb(217 70 239 / 0.45)" }}
+          >
+            Bazoš · Bazar.sk · Vinted · jedno hľadanie
+          </p>
           <h1
-            className="animate-fade-up mx-auto max-w-4xl text-5xl font-semibold leading-[1.05] tracking-tight text-ink-900 sm:text-7xl"
+            className="animate-fade-up mx-auto max-w-4xl text-6xl font-bold leading-[1.02] tracking-[-0.03em] text-white sm:text-7xl lg:text-8xl"
             style={{ animationDelay: "0.05s" }}
           >
             Objav svet{" "}
@@ -131,14 +128,14 @@ export default async function HomePage() {
             </span>
           </h1>
           <p
-            className="animate-fade-up mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-500 sm:text-lg"
+            className="animate-fade-up mx-auto mt-6 max-w-xl text-base leading-relaxed text-ink-400 sm:text-lg"
             style={{ animationDelay: "0.15s" }}
           >
             Miesto, kde nájdeš presne to, čo hľadáš. Prehľadáme Bazoš, Bazar.sk, Vinted
             aj autobazáre naraz a porovnáme ceny za teba.
           </p>
           <div
-            className="animate-fade-up mx-auto mt-10 max-w-2xl rounded-2xl bg-ink-100/70 p-2 ring-1 ring-white/10 shadow-2xl shadow-black/50 backdrop-blur"
+            className="animate-fade-up mx-auto mt-10 max-w-2xl rounded-2xl bg-ink-100/70 p-2 ring-1 ring-purple-400/25 shadow-[0_24px_90px_-24px_rgb(147_51_234/0.55)] backdrop-blur"
             style={{ animationDelay: "0.25s" }}
           >
             <SearchBar />
@@ -198,11 +195,11 @@ export default async function HomePage() {
               <Link
                 href={"/inzeraty?category=" + cat.slug}
                 prefetch
-                className="brand-sheen group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl bg-ink-100/80 px-4 py-4 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:ring-brand-400/40 hover:shadow-card-hover sm:px-5"
+                className="brand-sheen group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl bg-ink-100/80 px-4 py-4 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:ring-purple-400/50 hover:shadow-[0_16px_50px_-16px_rgb(147_51_234/0.5)] sm:px-5"
               >
                 <span
                   aria-hidden
-                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/20 to-accent-500/10 text-brand-600 ring-1 ring-brand-400/25 transition-all duration-300 group-hover:scale-105 group-hover:text-brand-700 group-hover:shadow-glow-brand"
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/20 via-purple-500/15 to-fuchsia-500/10 text-brand-600 ring-1 ring-purple-400/30 transition-all duration-300 group-hover:scale-105 group-hover:text-brand-700 group-hover:shadow-glow-brand"
                 >
                   <CategoryIcon slug={cat.slug} className="h-5 w-5" />
                 </span>
@@ -290,14 +287,15 @@ export default async function HomePage() {
       {/* Pridať inzerát */}
       <section className="container-page pt-10">
         <Reveal>
-          <div className="sheen relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-500/15 via-brand-500/5 to-accent-500/10 px-6 py-8 ring-1 ring-brand-400/25 sm:flex-row sm:items-center sm:px-10">
-            <div>
+          <div className="sheen relative flex flex-col items-start justify-between gap-5 overflow-hidden rounded-2xl bg-gradient-to-r from-brand-600/20 via-purple-600/15 to-fuchsia-600/20 px-6 py-8 ring-1 ring-purple-400/30 shadow-[0_20px_70px_-24px_rgb(147_51_234/0.45)] sm:flex-row sm:items-center sm:px-10">
+            <div aria-hidden className="pointer-events-none absolute -right-16 -top-24 h-64 w-64 rounded-full bg-fuchsia-500/20 blur-[110px]" />
+            <div className="relative">
               <h2 className="text-xl font-semibold text-ink-900 sm:text-2xl">Máš niečo, čo už nepotrebuješ?</h2>
               <p className="mt-1 text-sm text-ink-500">
                 Pridaj inzerát zdarma a predaj rýchlejšie. Trvá to len pár sekúnd.
               </p>
             </div>
-            <ButtonLink href="/pridat-inzerat" variant="primary" className="sheen shrink-0">
+            <ButtonLink href="/pridat-inzerat" variant="light" className="sheen relative shrink-0">
               <Plus className="h-4 w-4" /> Pridať inzerát
             </ButtonLink>
           </div>
@@ -314,17 +312,17 @@ export default async function HomePage() {
               className="pointer-events-none absolute inset-0 rounded-2xl opacity-60"
               style={{
                 background:
-                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(124 108 255 / 0.35) 90deg, transparent 180deg, rgb(125 211 252 / 0.25) 270deg, transparent 360deg)",
+                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(124 108 255 / 0.4) 80deg, rgb(168 85 247 / 0.3) 140deg, transparent 200deg, rgb(217 70 239 / 0.25) 290deg, transparent 360deg)",
               }}
             />
             <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-ink-100 px-6 py-12 sm:px-12">
               <div aria-hidden className="pointer-events-none absolute inset-0">
-                <div className="absolute -left-16 top-6 h-56 w-56 rounded-full bg-brand-500/20 blur-[100px]" />
-                <div className="absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-accent-500/15 blur-[100px]" />
+                <div className="absolute -left-16 top-6 h-56 w-56 rounded-full bg-purple-600/20 blur-[100px]" />
+                <div className="absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-fuchsia-600/15 blur-[100px]" />
               </div>
               <div className="relative">
                 <AiOrb className="mx-auto" />
-                <h2 className="mt-6 text-3xl font-semibold tracking-tight text-ink-900 sm:text-4xl">
+                <h2 className="mt-6 text-3xl font-bold tracking-[-0.02em] text-ink-900 sm:text-4xl lg:text-5xl">
                   Nechaj AI, nech ti vyhľadá
                 </h2>
                 <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-ink-500 sm:text-base">
