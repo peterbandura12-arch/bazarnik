@@ -89,7 +89,7 @@ export default async function ListingsPage({ searchParams }: PageProps) {
             >
               <span
                 aria-hidden
-                className="h-1 w-1 rounded-full bg-ink-400 transition-all duration-200 group-hover:bg-brand-500 group-hover:shadow-[0_0_8px_rgb(214_184_120/0.8)]"
+                className="h-1 w-1 rounded-full bg-ink-400 transition-all duration-200 group-hover:bg-brand-500 group-hover:shadow-[0_0_8px_rgb(124_108_255/0.8)]"
               />
               {chip.name}
             </a>

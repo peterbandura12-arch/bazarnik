@@ -39,7 +39,7 @@ export function ListingCard({
   const isFree = listing.price === 0;
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-ink-100/70 shadow-card ring-1 ring-white/10 backdrop-blur transition-all duration-300 hover:ring-brand-400/40 hover:shadow-card-hover">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl bg-ink-100 shadow-card ring-1 ring-white/10 transition-all duration-300 hover:ring-brand-400/40 hover:shadow-card-hover">
       <Link href={href} className="relative block aspect-[4/3] overflow-hidden bg-ink-100">
         {listing.image_url ? (
           <Image

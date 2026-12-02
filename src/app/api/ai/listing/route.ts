@@ -5,9 +5,29 @@ import { CATEGORY_TREE } from "@/lib/categories";
 
 export const maxDuration  = 120;
 
-const bodySchema = z.object({
-  text: z.string().min(10, "Popíšte inzerát aspoň v jednej vete.").max(1000),
-});
+const bodySchema = z
+  .object({
+    text: z.string().max(1000).optional().default(""),
+    images: z
+      .array(
+        z.object({
+          mime_type: z.string().regex(/^image\/(jpeg|png|webp)$/),
+          data: z.string().min(100).max(4_000_000),
+        })
+      )
+      .max(3)
+      .optional()
+      .default([]),
+  })
+  .superRefine((val, ctx) => {
+    if (val.text.trim().length < 10 && val.images.length === 0) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message:
+          "Pridajte aspoň jednu fotku predmetu alebo napíšte popis aspoň v jednej vete (min. 10 znakov).",
+      });
+    }
+  });
 
 const CATEGORIES_INFO = CATEGORY_TREE.map(
   (p) => `${p.slug} (${p.children.map((c) => c.slug).join(", ")})`
@@ -38,6 +58,24 @@ const AI_SCHEMA = z.object({
 const VALID_SLUGS = new Set(
   CATEGORY_TREE.flatMap((p) => [p.slug, ...p.children.map((c) => c.slug)])
 );
+
+/** Tvorba promptu – s fotkami sa AI riadi najmä tým, čo vidí. */
+function buildPrompt(userText: string, hasImages: boolean): string {
+  if (!hasImages) {
+    return `Popis inzerátu od používateľa:\n"""${userText}"""\nVráť iba JSON:`;
+  }
+  const textPart = userText.trim()
+    ? `Doplnok od používateľa: "${userText.trim()}"`
+    : "Používateľ nenapísal žiadny text – vychádzaj len z fotiek.";
+  return [
+    "Používateľ priložil fotky predávaného predmetu.",
+    textPart,
+    "Analyzuj fotky (čo je na nich, značka/model ak je čitateľná, farba, približný stav a opotrebenie) a vytvor z nich návrh inzerátu.",
+    "Popis maj postavený na tom, čo je vidieť na fotkách – nič si nevymýšľaj (žiadne príbehy o používaní).",
+    "Cenu odhadni opatrne podľa typu predmetu a viditeľného stavu; ak používateľ v texte uviedol cenu, použi ju.",
+    "Vráť iba JSON:",
+  ].join("\n");
+}
 
 /** Normalizácia stavu – AI občas vráti "ako nový", "použitý"… */
 function normalizeCondition(raw: string): "nove" | "ako_nove" | "pouzite" | "na_diely" {
@@ -138,9 +176,10 @@ export async function POST(request: Request) {
 
   const gen = await generateText({
     system: SYSTEM_PROMPT,
-    prompt: `Popis inzerátu od používateľa:\n"""${parsed.data.text}"""\nVráť iba JSON:`,
+    prompt: buildPrompt(parsed.data.text, parsed.data.images.length > 0),
     json: true,
-    maxTokens: 800,
+    maxTokens: 900,
+    images: parsed.data.images,
   });
 
   if (!gen.ok || !gen.text) {

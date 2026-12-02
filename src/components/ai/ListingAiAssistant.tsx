@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { AlertCircle, Loader2, RefreshCw, Sparkles, Wand2 } from "lucide-react";
+import { useRef, useState } from "react";
+import { AlertCircle, ImagePlus, Loader2, RefreshCw, Sparkles, Wand2, X } from "lucide-react";
+import { getCategoryLabel } from "@/lib/categories";
 
 export interface AiListingDraft {
   title: string;
@@ -14,21 +15,82 @@ export interface AiListingDraft {
   location: string;
 }
 
+interface AiImagePart {
+  mime_type: string;
+  data: string;
+  preview: string;
+}
+
+const MAX_PHOTOS = 3;
+const MAX_SIDE = 1024;
+
+/** Fotka stiahne na max 1024 px JPEG base64 – malý payload pre AI aj pre sieť. */
+async function fileToImagePart(file: File): Promise<AiImagePart> {
+  const bitmap = await createImageBitmap(file);
+  const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height));
+  const w = Math.max(1, Math.round(bitmap.width * scale));
+  const h = Math.max(1, Math.round(bitmap.height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    bitmap.close();
+    throw new Error("canvas");
+  }
+  ctx.drawImage(bitmap, 0, 0, w, h);
+  bitmap.close();
+  const dataUrl = canvas.toDataURL("image/jpeg", 0.82);
+  return {
+    mime_type: "image/jpeg",
+    data: dataUrl.slice(dataUrl.indexOf(",") + 1),
+    preview: dataUrl,
+  };
+}
+
 export function ListingAiAssistant({
   onApply,
 }: {
   onApply: (draft: AiListingDraft) => void;
 }) {
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [text, setText] = useState("");
+  const [photos, setPhotos] = useState<AiImagePart[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [draft, setDraft] = useState<AiListingDraft | null>(null);
 
+  function addPhotos(files: FileList | null) {
+    if (!files || files.length === 0) return;
+    setError(null);
+    const room = MAX_PHOTOS - photos.length;
+    const picked = Array.from(files)
+      .filter((f) => f.type.startsWith("image/"))
+      .slice(0, room);
+    if (picked.length === 0) return;
+
+    for (const file of picked) {
+      void fileToImagePart(file)
+        .then((part) => {
+          setPhotos((p) => (p.length >= MAX_PHOTOS ? p : [...p, part]));
+        })
+        .catch(() => {
+          setError("Jednu fotku sa nepodarilo načítať – skúste iný formát (JPG/PNG).");
+        });
+    }
+  }
+
+  function removePhoto(index: number) {
+    setPhotos((p) => p.filter((_, i) => i !== index));
+  }
+
   async function generate(): Promise<void> {
     const clean = text.trim();
     if (loading) return;
-    if (clean.length < 10) {
-      setError("Napíšte prosím aspoň jednu vetu o veci, ktorú predávate (najmenej 10 znakov).");
+    if (clean.length < 10 && photos.length === 0) {
+      setError(
+        "Pridajte aspoň jednu fotku predmetu alebo napíšte, čo predávate (aspoň jedna veta)."
+      );
       return;
     }
 
@@ -41,7 +103,10 @@ export function ListingAiAssistant({
         const res = await fetch("/api/ai/listing", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text: clean }),
+          body: JSON.stringify({
+            text: clean,
+            images: photos.map(({ mime_type, data }) => ({ mime_type, data })),
+          }),
           signal: AbortSignal.timeout(90_000),
         });
         const data = (await res.json().catch(() => null)) as
@@ -69,9 +134,10 @@ export function ListingAiAssistant({
           await new Promise((r) => setTimeout(r, 1500));
           continue;
         }
-        const msg = err instanceof Error && err.name === "TimeoutError"
-          ? "Odpoveď trvala príliš dlho. Skúste to znova o chvíľu."
-          : "Spojenie so serverom zlyhalo. Skontrolujte internet a skúste to znova.";
+        const msg =
+          err instanceof Error && err.name === "TimeoutError"
+            ? "Odpoveď trvala príliš dlho. Skúste to znova o chvíľu."
+            : "Spojenie so serverom zlyhalo. Skontrolujte internet a skúste to znova.";
         setError(msg);
         setLoading(false);
         return;
@@ -81,6 +147,7 @@ export function ListingAiAssistant({
   }
 
   const hasDraft = Boolean(draft);
+  const canGenerate = text.trim().length >= 10 || photos.length > 0;
 
   return (
     <div className="rounded-xl border border-brand-200 bg-gradient-to-br from-brand-50 via-ink-100 to-violet-50 p-4">
@@ -94,33 +161,78 @@ export function ListingAiAssistant({
         </span>
       </div>
       <p className="mb-3 text-xs text-ink-500">
-        Napíšte jednoducho, čo predávate (napr. „predám iPhone 13 128 GB modrý, rok a pol
-        používaný, spravený v Bratislave za 350 eur") a AI vyplní návrh inzerátu za vás.
+        Ofoťte predmet (alebo pridajte fotky z telefónu) a prípadne dopíšte detaily – AI z toho
+        pripraví celý inzerát: názov, popis, kategóriu, cenu aj stav.
       </p>
+
+      {/* Fotky */}
+      <div className="mb-3 flex flex-wrap items-center gap-2">
+        {photos.map((photo, i) => (
+          <div key={photo.preview} className="group relative">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={photo.preview}
+              alt={`Fotka ${i + 1}`}
+              className="h-16 w-16 rounded-lg border border-white/10 object-cover"
+            />
+            <button
+              type="button"
+              onClick={() => removePhoto(i)}
+              aria-label={`Odstrániť fotku ${i + 1}`}
+              className="absolute -right-1.5 -top-1.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-500 text-white shadow transition hover:bg-red-400"
+            >
+              <X className="h-3 w-3" />
+            </button>
+          </div>
+        ))}
+        {photos.length < MAX_PHOTOS && (
+          <button
+            type="button"
+            onClick={() => fileInputRef.current?.click()}
+            className="flex h-16 w-16 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-white/20 text-ink-400 transition hover:border-brand-400/50 hover:text-brand-700"
+            aria-label="Pridať fotku predmetu"
+          >
+            <ImagePlus className="h-5 w-5" />
+            <span className="text-[10px] font-medium">fotka</span>
+          </button>
+        )}
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/*"
+          multiple
+          className="hidden"
+          onChange={(e) => {
+            addPhotos(e.target.files);
+            e.target.value = "";
+          }}
+        />
+      </div>
+
       <textarea
         value={text}
         onChange={(e) => setText(e.target.value)}
-        rows={3}
+        rows={2}
         maxLength={1000}
-        placeholder="Predám…"
+        placeholder="Nepovinné: predám… (značka, stav, cena, lokalita)"
         className="w-full rounded-lg border border-white/10 bg-ink-100 p-3 text-sm outline-none focus:border-brand-500"
       />
       <div className="mt-2 flex flex-wrap items-center gap-3">
         <button
           type="button"
           onClick={() => void generate()}
-          disabled={loading || hasDraft}
-          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-4 py-2 text-sm font-semibold text-ink-50 transition hover:opacity-90 active:scale-95 disabled:opacity-40"
+          disabled={loading || hasDraft || !canGenerate}
+          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 active:scale-95 disabled:opacity-40"
         >
           {loading ? (
             <>
               <Loader2 className="h-4 w-4 animate-spin" />
-              pracujem na návrhu… (cca 5–10 s)
+              {photos.length > 0 ? "analyzujem fotky… (cca 5–15 s)" : "pracujem na návrhu… (cca 5–10 s)"}
             </>
           ) : (
             <>
               <Sparkles className="h-4 w-4" />
-              vygenerovať AI návrh
+              {photos.length > 0 ? "vygenerovať návrh z fotiek" : "vygenerovať AI návrh"}
             </>
           )}
         </button>
@@ -157,7 +269,7 @@ export function ListingAiAssistant({
           <p className="mt-1 text-ink-500">
             Cena: <strong>{draft.price === 0 ? "darujem" : `${draft.price} €`}</strong> · stav:{" "}
             <strong>{draft.condition}</strong> · kategória:{" "}
-            <strong>{draft.categorySlug}</strong>
+            <strong>{getCategoryLabel(draft.categorySlug) ?? draft.categorySlug}</strong>
           </p>
           <button
             type="button"

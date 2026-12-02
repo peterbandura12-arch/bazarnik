@@ -6,7 +6,6 @@ import { DemoBanner } from "@/components/layout/DemoBanner";
 import { ChatWidget } from "@/components/ai/ChatWidget";
 import { ChatProvider } from "@/components/ai/ChatProvider";
 import { SyncRefresher } from "@/components/sync/SyncRefresher";
-import { SmoothScroll } from "@/components/motion/SmoothScroll";
 import { isAiEnabled } from "@/lib/ai";
 import { getCurrentProfile, isSupabaseConfigured } from "@/lib/supabase/server";
 import "./globals.css";
@@ -55,18 +54,16 @@ export default async function RootLayout({
         />
       </head>
       <body className="flex min-h-screen flex-col">
-        <SmoothScroll>
-          <ChatProvider>
-            <SyncRefresher />
-            <DemoBanner visible={!isSupabaseConfigured()} />
-            <HeaderScroll>
-              <Header />
-            </HeaderScroll>
-            <main className="flex-1">{children}</main>
-            <Footer />
-            <ChatWidget enabled={isAiEnabled()} isLoggedIn={isLoggedIn} />
-          </ChatProvider>
-        </SmoothScroll>
+        <ChatProvider>
+          <SyncRefresher />
+          <DemoBanner visible={!isSupabaseConfigured()} />
+          <HeaderScroll>
+            <Header />
+          </HeaderScroll>
+          <main className="flex-1">{children}</main>
+          <Footer />
+          <ChatWidget enabled={isAiEnabled()} isLoggedIn={isLoggedIn} />
+        </ChatProvider>
       </body>
     </html>
   );

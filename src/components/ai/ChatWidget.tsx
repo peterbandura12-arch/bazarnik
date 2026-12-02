@@ -302,7 +302,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
           <div className="flex flex-col items-center p-6 text-center">
             <span
               aria-hidden
-              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-400 text-ink-50 shadow-lg"
+              className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-400 text-white shadow-lg"
             >
               <LockKeyhole className="h-7 w-7" />
             </span>
@@ -320,7 +320,7 @@ export function ChatWidget({ enabled, isLoggedIn = false }: { enabled: boolean; 
               </Link>
               <Link
                 href="/registracia"
-                className="flex h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-brand-500 to-brand-400 text-sm font-semibold text-ink-50 shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-brand-600"
+                className="flex h-11 w-full items-center justify-center rounded-lg bg-gradient-to-r from-brand-500 to-brand-400 text-sm font-semibold text-white shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-brand-600"
               >
                 Zaregistrovať sa
               </Link>

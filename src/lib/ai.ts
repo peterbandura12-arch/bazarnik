@@ -149,11 +149,13 @@ export async function generateText({
   prompt,
   json = false,
   maxTokens = 1024,
+  images = [],
 }: {
   system: string;
   prompt: string;
   json?: boolean;
   maxTokens?: number;
+  images?: Array<{ mime_type: string; data: string }>;
 }): Promise<GenerateResult> {
   const apiKey = process.env.GEMINI_API_KEY;
   if (!apiKey) return { ok: false, text: null, detail: "missing-key" };
@@ -167,7 +169,7 @@ export async function generateText({
     for (let attempt = 0; attempt < 2; attempt++) {
       if (attempt > 0) await sleep(450);
 
-      const result = await callGemini(model, apiKey, { system, prompt, json, maxTokens });
+      const result = await callGemini(model, apiKey, { system, prompt, json, maxTokens, images });
       if (result.ok) return result;
 
       last = result;

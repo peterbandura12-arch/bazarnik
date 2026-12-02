@@ -132,21 +132,21 @@ export function FiltersPanel({ compact = false }: { compact?: boolean }) {
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
-          className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-ink-100/80 text-sm font-medium text-ink-800 backdrop-blur transition-colors hover:border-brand-400/40"
+          className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-white/10 bg-ink-100/80 text-sm font-medium text-ink-800 transition-colors hover:border-brand-400/40"
         >
           <SlidersHorizontal className="h-4 w-4" />
           Filtre
           {open && <X className="ml-auto h-4 w-4 text-ink-400" />}
         </button>
         {open && (
-          <div className="mt-3 rounded-2xl border border-white/10 bg-ink-100/80 p-4 backdrop-blur">{body}</div>
+          <div className="mt-3 rounded-2xl border border-white/10 bg-ink-100/80 p-4">{body}</div>
         )}
       </div>
     );
   }
 
   return (
-    <aside className="hidden rounded-2xl bg-ink-100/70 p-5 ring-1 ring-white/10 backdrop-blur lg:block">
+    <aside className="hidden rounded-2xl bg-ink-100/70 p-5 ring-1 ring-white/10 lg:block">
       <h2 className="mb-4 flex items-center gap-2 text-sm font-bold text-ink-900">
         <SlidersHorizontal className="h-4 w-4 text-brand-600" /> Filtre
       </h2>

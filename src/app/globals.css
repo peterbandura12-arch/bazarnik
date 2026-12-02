@@ -42,68 +42,68 @@
   --font-display: "Geist Variable", "Geist", "Inter Variable", "Inter", system-ui, sans-serif;
 
   /* ============================================================
-     BAZARNIK — BLACK TITANIUM × CHAMPAGNE GOLD
+     BAZARNIK — DARK LUXURY 2.0
      ink = dark-first stupnica: nízke cisla = tmave povrchy,
      vysoke cisla = svetly text. Nikdy nepouzivaj bg-white.
      ============================================================ */
 
-  /* ink = titanova cierno-grafitova stupnica */
-  --color-ink-50: #08090b;
-  --color-ink-100: #101114;
-  --color-ink-200: #15171b;
-  --color-ink-300: #23262e;
-  --color-ink-400: #5a5d66;
-  --color-ink-500: #898b91;
-  --color-ink-600: #a3a6ad;
-  --color-ink-700: #c0c3ca;
-  --color-ink-800: #dee0e4;
-  --color-ink-900: #f4f2ed;
+  /* ink = neutral dark scale */
+  --color-ink-50: #08090c;
+  --color-ink-100: #101218;
+  --color-ink-200: #1d212b;
+  --color-ink-300: #2a2f3c;
+  --color-ink-400: #565d6d;
+  --color-ink-500: #9298a5;
+  --color-ink-600: #aab0bc;
+  --color-ink-700: #c3c8d2;
+  --color-ink-800: #dcdfe6;
+  --color-ink-900: #f5f5f7;
 
-  /* brand = champagne gold (kovova stupnica: 50 najtmavsia → 900 najsvetlejsia) */
-  --color-brand-50: #12100b;
-  --color-brand-100: #1a1710;
-  --color-brand-200: #2e2814;
-  --color-brand-300: #524620;
-  --color-brand-400: #9e8958;
-  --color-brand-500: #d6b878;
-  --color-brand-600: #e2c88f;
-  --color-brand-700: #e8d9a9;
-  --color-brand-800: #f0e7c9;
-  --color-brand-900: #f8f3e3;
+  /* brand = electric violet */
+  --color-brand-50: #14121f;
+  --color-brand-100: #1b1830;
+  --color-brand-200: #2e2950;
+  --color-brand-300: #4a4180;
+  --color-brand-400: #6d5fd6;
+  --color-brand-500: #7c6cff;
+  --color-brand-600: #8d7fff;
+  --color-brand-700: #a99dff;
+  --color-brand-800: #c4bcff;
+  --color-brand-900: #ded9ff;
 
-  /* accent = platina (studený kovovy neutral) */
-  --color-accent-50: #101114;
-  --color-accent-100: #15171b;
-  --color-accent-200: #1f2226;
-  --color-accent-300: #303439;
-  --color-accent-400: #9fa4ac;
-  --color-accent-500: #c4c7cc;
-  --color-accent-600: #d6d9de;
-  --color-accent-700: #e5e7ea;
-  --color-accent-800: #f0f1f3;
-  --color-accent-900: #f8f9fa;
+  /* accent = icy blue */
+  --color-accent-50: #0e1520;
+  --color-accent-100: #14202e;
+  --color-accent-200: #1d3348;
+  --color-accent-300: #2a4d6e;
+  --color-accent-400: #58b6e8;
+  --color-accent-500: #7dd3fc;
+  --color-accent-600: #8fdcff;
+  --color-accent-700: #a9e5ff;
+  --color-accent-800: #c6eeff;
+  --color-accent-900: #e0f6ff;
 
   /* glow shadows — prémiové svetelné akcenty */
-  --shadow-glow-brand: 0 0 0 1px rgb(214 184 120 / 0.22), 0 10px 44px -14px rgb(214 184 120 / 0.4);
-  --shadow-glow-accent: 0 0 0 1px rgb(196 199 204 / 0.18), 0 10px 40px -14px rgb(196 199 204 / 0.25);
+  --shadow-glow-brand: 0 0 0 1px rgb(124 108 255 / 0.25), 0 8px 40px -12px rgb(124 108 255 / 0.45);
+  --shadow-glow-accent: 0 0 0 1px rgb(125 211 252 / 0.2), 0 8px 40px -12px rgb(125 211 252 / 0.35);
   --shadow-card: 0 1px 0 0 rgb(255 255 255 / 0.04) inset, 0 20px 50px -30px rgb(0 0 0 / 0.8);
-  --shadow-card-hover: 0 0 0 1px rgb(214 184 120 / 0.35), 0 24px 60px -24px rgb(214 184 120 / 0.3), 0 20px 50px -30px rgb(0 0 0 / 0.9);
+  --shadow-card-hover: 0 0 0 1px rgb(124 108 255 / 0.35), 0 24px 60px -24px rgb(124 108 255 / 0.35), 0 20px 50px -30px rgb(0 0 0 / 0.9);
 
-  /* Pastelove palety - tmave verzie pre chipy a badgy (champagne/platina) */
-  --color-violet-50: #14120b;
-  --color-violet-100: #1b180f;
-  --color-violet-200: #2c2614;
-  --color-violet-300: #463c1c;
-  --color-violet-400: #7a6a3a;
-  --color-violet-500: #b49b5c;
-  --color-violet-600: #c9a961;
-  --color-violet-700: #e0cd96;
-  --color-sky-50: #101114;
-  --color-sky-100: #15171b;
-  --color-sky-200: #202328;
-  --color-sky-300: #32363c;
-  --color-sky-400: #9fa4ac;
-  --color-sky-700: #c0c3ca;
+  /* Pastelove palety - tmave verzie pre chipy a badgy */
+  --color-violet-50: #171329;
+  --color-violet-100: #201a38;
+  --color-violet-200: #3b2f63;
+  --color-violet-300: #524699;
+  --color-violet-400: #665ad0;
+  --color-violet-500: #7c6cff;
+  --color-violet-600: #8d7fff;
+  --color-violet-700: #b7a3f5;
+  --color-sky-50: #0d1a26;
+  --color-sky-100: #122438;
+  --color-sky-200: #1d3a57;
+  --color-sky-300: #2a4d6e;
+  --color-sky-400: #58b6e8;
+  --color-sky-700: #7cc4f0;
   --color-emerald-50: #0a1f16;
   --color-emerald-100: #0f2d20;
   --color-emerald-200: #1a4a34;
@@ -196,8 +196,8 @@
   }
 
   ::selection {
-    background: rgb(214 184 120 / 0.3);
-    color: #f8f3e3;
+    background: rgb(124 108 255 / 0.35);
+    color: #f5f5f7;
   }
 
   /* Tmavy scrollbar */
@@ -222,7 +222,7 @@
   }
 }
 
-/* Jemne ambientne champagne osvetlenie celej stranky — extrémne pomalé a nenápadné */
+/* Jemne ambientne osvetlenie celej stranky */
 body::before {
   content: "";
   position: fixed;
@@ -230,9 +230,9 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(60rem 32rem at 85% -10%, rgb(214 184 120 / 0.06), transparent 60%),
-    radial-gradient(48rem 30rem at -10% 30%, rgb(196 199 204 / 0.04), transparent 60%),
-    radial-gradient(70rem 40rem at 50% 120%, rgb(214 184 120 / 0.05), transparent 60%);
+    radial-gradient(60rem 32rem at 85% -10%, rgb(124 108 255 / 0.08), transparent 60%),
+    radial-gradient(48rem 30rem at -10% 30%, rgb(125 211 252 / 0.05), transparent 60%),
+    radial-gradient(70rem 40rem at 50% 120%, rgb(124 108 255 / 0.06), transparent 60%);
 }
 
 @utility container-page {
@@ -244,18 +244,9 @@ body::before {
   @apply rounded-2xl bg-ink-100/70 ring-1 ring-white/10 backdrop-blur;
 }
 
-/* Gradient text — štetinové champagne zlato (kovová refexia) */
+/* Gradient text podpisovej farby */
 @utility text-gradient {
-  background-image: linear-gradient(
-    105deg,
-    #f0e7c9 0%,
-    #e8d9a9 22%,
-    #d6b878 48%,
-    #b49b5c 72%,
-    #e8d9a9 100%
-  );
-  background-size: 200% 200%;
-  @apply bg-clip-text text-transparent;
+  @apply bg-gradient-to-r from-brand-500 via-accent-500 to-brand-500 bg-clip-text text-transparent;
 }
 
 /* Jemny hairline odelnik */
@@ -389,28 +380,28 @@ body::before {
   animation: sheen 0.9s ease;
 }
 
-/* Champagne svetelny prechod — zlatovana verzia sheenu pre kovove karty */
-.gold-sheen::after {
-  background: linear-gradient(90deg, transparent, rgb(232 217 169 / 0.16), transparent);
+/* Svetelny prechod v brand farbe — verzia sheenu pre karty a CTA */
+.brand-sheen::after {
+  background: linear-gradient(90deg, transparent, rgb(169 157 255 / 0.16), transparent);
 }
 
-/* Kovovy gradientovy okraj (zlaty okraj s platinovym odleskom) —
-   pre elementy s plnym povrchom; padding-box drzi povrch, border-box gradient. */
-.gold-edge {
+/* Gradientovy okraj v brand farbe — pre elementy s plnym povrchom;
+   padding-box drzi povrch, border-box gradient. */
+.brand-edge {
   border: 1px solid transparent;
   background:
     linear-gradient(var(--color-ink-200), var(--color-ink-200)) padding-box,
     linear-gradient(
       135deg,
-      rgb(232 217 169 / 0.55),
-      rgb(158 137 88 / 0.28) 38%,
-      rgb(196 199 204 / 0.22) 62%,
-      rgb(232 217 169 / 0.45)
+      rgb(169 157 255 / 0.55),
+      rgb(74 65 128 / 0.35) 38%,
+      rgb(125 211 252 / 0.25) 62%,
+      rgb(169 157 255 / 0.45)
     )
     border-box;
 }
 
-/* Kurzorom riadeny champagne pozor — CSS vars --glow-x/--glow-y nastavuje
+/* Kurzorom riadeny brand pozor — CSS vars --glow-x/--glow-y nastavuje
    klientovsky komponent GlowCard pri pohybe mysi. */
 .cursor-glow {
   position: relative;
@@ -425,7 +416,7 @@ body::before {
   pointer-events: none;
   background: radial-gradient(
     16rem 16rem at var(--glow-x, 50%) var(--glow-y, 50%),
-    rgb(214 184 120 / 0.12),
+    rgb(124 108 255 / 0.12),
     transparent 65%
   );
 }
@@ -433,20 +424,20 @@ body::before {
   opacity: 1;
 }
 
-/* Zlaty spodny akcent, ktory sa rozšíri pri hoveri (karty, aktivne prvky) */
-.gold-line {
+/* Brand spodny akcent, ktory sa rozšíri pri hoveri (karty, aktivne prvky) */
+.brand-line {
   position: absolute;
   bottom: 0;
   left: 12%;
   right: 12%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgb(214 184 120 / 0.8), transparent);
+  background: linear-gradient(90deg, transparent, rgb(124 108 255 / 0.8), transparent);
   transform: scaleX(0);
   transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.3, 1);
   pointer-events: none;
 }
-.group:hover .gold-line,
-a:hover .gold-line {
+.group:hover .brand-line,
+a:hover .brand-line {
   transform: scaleX(1);
 }
 
@@ -496,7 +487,7 @@ a:hover .gold-line {
   }
 
   .sheen::after,
-  .gold-sheen::after {
+  .brand-sheen::after {
     display: none;
   }
 

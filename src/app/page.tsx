@@ -5,9 +5,7 @@ import { ListingCard } from "@/components/listings/ListingCard";
 import { ButtonLink } from "@/components/ui/Button";
 import { Reveal } from "@/components/ui/Reveal";
 import { OpenChatButton } from "@/components/ui/OpenChatButton";
-import { TiltCard } from "@/components/motion/TiltCard";
 import { AiOrb } from "@/components/motion/AiOrb";
-import { GlowCard } from "@/components/motion/GlowCard";
 import { CategoryIcon } from "@/components/CategoryIcon";
 import { CATEGORY_TREE, EXTERNAL_SOURCES } from "@/lib/categories";
 import { getCategoryCounts, getPopularListings, getLatestListings } from "@/lib/listings";
@@ -95,14 +93,11 @@ export default async function HomePage() {
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-white/5">
         <div aria-hidden className="pointer-events-none absolute inset-0">
-          <div className="animate-float-slow absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-brand-500/20 blur-[130px]" />
+          {/* Statické ambientné gule — animované blur je najčastejšia príčina sekania */}
+          <div className="absolute -left-24 top-0 h-[28rem] w-[28rem] rounded-full bg-brand-500/20 blur-[120px]" />
+          <div className="absolute -right-16 top-32 h-96 w-96 rounded-full bg-accent-500/15 blur-[110px]" />
           <div
-            className="animate-float-slow absolute -right-16 top-32 h-96 w-96 rounded-full bg-accent-500/15 blur-[130px]"
-            style={{ animationDelay: "-4.5s" }}
-          />
-          <div
-            className="animate-float-slow absolute left-1/3 -top-24 h-80 w-80 rounded-full bg-brand-400/15 blur-[140px]"
-            style={{ animationDelay: "-2.5s" }}
+            className="absolute left-1/3 -top-24 h-80 w-80 rounded-full bg-brand-400/15 blur-[110px]"
           />
           {/* Jemna mriezka */}
           <div
@@ -197,37 +192,37 @@ export default async function HomePage() {
             linkLabel="Všetky inzeráty"
           />
         </Reveal>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {CATEGORY_TREE.map((cat) => (
-            <Reveal key={cat.slug} delay={(CATEGORY_TREE.indexOf(cat) % 6) * 50}>
-              <GlowCard className="cursor-glow h-full rounded-2xl">
-                <Link
-                  href={"/inzeraty?category=" + cat.slug}
-                  prefetch
-                  className="gold-sheen group relative flex h-full flex-col items-center overflow-hidden rounded-2xl bg-ink-200/60 px-5 py-6 text-center ring-1 ring-white/[0.06] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:ring-brand-400/35 hover:shadow-card-hover"
+            <Reveal key={cat.slug} delay={(CATEGORY_TREE.indexOf(cat) % 4) * 50}>
+              <Link
+                href={"/inzeraty?category=" + cat.slug}
+                prefetch
+                className="brand-sheen group relative flex h-full items-center gap-4 overflow-hidden rounded-2xl bg-ink-100/80 px-4 py-4 ring-1 ring-white/10 transition-all duration-300 hover:-translate-y-0.5 hover:ring-brand-400/40 hover:shadow-card-hover sm:px-5"
+              >
+                <span
+                  aria-hidden
+                  className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-brand-500/20 to-accent-500/10 text-brand-600 ring-1 ring-brand-400/25 transition-all duration-300 group-hover:scale-105 group-hover:text-brand-700 group-hover:shadow-glow-brand"
                 >
-                  {/* Kovový ikonový kontajner s jemným horným highlightom */}
-                  <span
-                    aria-hidden
-                    className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-ink-100 to-ink-200 text-brand-500 ring-1 ring-white/[0.08] transition-all duration-300 group-hover:scale-[1.06] group-hover:text-brand-700 group-hover:ring-brand-400/40 group-hover:shadow-glow-brand"
-                  >
-                    {/* Kovový odlesok na ikonovom kontajneri */}
-                    <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-                    <CategoryIcon slug={cat.slug} className="h-6 w-6" />
-                  </span>
-                  <span className="mt-4 font-display text-sm font-medium tracking-[-0.01em] text-ink-900">
+                  <CategoryIcon slug={cat.slug} className="h-5 w-5" />
+                </span>
+                <span className="min-w-0 flex-1">
+                  <span className="block truncate font-display text-sm font-medium tracking-[-0.01em] text-ink-900">
                     {cat.name}
                   </span>
                   {categoryCounts[cat.slug] !== undefined && (
-                    <span className="mt-1 text-xs tabular-nums text-ink-400">
+                    <span className="mt-0.5 block text-xs tabular-nums text-ink-500">
                       {formatCount(categoryCounts[cat.slug] ?? 0)}{" "}
                       {categoryCounts[cat.slug] === 1 ? "inzerát" : "inzerátov"}
                     </span>
                   )}
-                  {/* Champagne linka, ktorá sa rozžie pri hoveri */}
-                  <span aria-hidden className="gold-line" />
-                </Link>
-              </GlowCard>
+                </span>
+                <ArrowRight
+                  aria-hidden
+                  className="h-4 w-4 shrink-0 text-ink-400 transition-all duration-300 group-hover:translate-x-1 group-hover:text-brand-700"
+                />
+                <span aria-hidden className="brand-line" />
+              </Link>
             </Reveal>
           ))}
         </div>
@@ -244,9 +239,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {popular.items.map((listing, index) => (
               <Reveal key={listing.id} delay={(index % 4) * 60}>
-                <TiltCard>
-                  <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
-                </TiltCard>
+                <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
               </Reveal>
             ))}
           </div>
@@ -264,9 +257,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {latest.items.map((listing, index) => (
               <Reveal key={listing.id} delay={(index % 4) * 60}>
-                <TiltCard>
-                  <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
-                </TiltCard>
+                <ListingCard listing={listing} isLoggedIn={isLoggedIn} />
               </Reveal>
             ))}
           </div>
@@ -317,23 +308,19 @@ export default async function HomePage() {
       <section className="container-page pt-10">
         <Reveal>
           <div className="relative overflow-hidden rounded-2xl bg-ink-100/60 p-px text-center ring-1 ring-white/10 backdrop-blur">
-            {/* Animovany gradientovy okraj */}
+            {/* Gradientovy okraj — staticky (rotujuca conic gradient je narocna na prekreslovanie) */}
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 rounded-2xl opacity-60"
               style={{
                 background:
-                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(214 184 120 / 0.4) 90deg, transparent 180deg, rgb(196 199 204 / 0.28) 270deg, transparent 360deg)",
-                animation: "spin-slow 14s linear infinite",
+                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(124 108 255 / 0.35) 90deg, transparent 180deg, rgb(125 211 252 / 0.25) 270deg, transparent 360deg)",
               }}
             />
             <div className="relative overflow-hidden rounded-[calc(1rem-1px)] bg-ink-100 px-6 py-12 sm:px-12">
               <div aria-hidden className="pointer-events-none absolute inset-0">
-                <div className="animate-float-slow absolute -left-16 top-6 h-56 w-56 rounded-full bg-brand-500/20 blur-[100px]" />
-                <div
-                  className="animate-float-slow absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-accent-500/15 blur-[100px]"
-                  style={{ animationDelay: "-4s" }}
-                />
+                <div className="absolute -left-16 top-6 h-56 w-56 rounded-full bg-brand-500/20 blur-[100px]" />
+                <div className="absolute -right-10 bottom-0 h-56 w-56 rounded-full bg-accent-500/15 blur-[100px]" />
               </div>
               <div className="relative">
                 <AiOrb className="mx-auto" />
