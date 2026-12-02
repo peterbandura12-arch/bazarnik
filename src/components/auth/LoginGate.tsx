@@ -36,7 +36,7 @@ export function LoginGate({
             <div className="absolute inset-0 flex flex-col items-center justify-center bg-brand-900/20 backdrop-blur-[2px]">
               <span
                 aria-hidden
-                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-400 text-white shadow-lg"
+                className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-brand-500 to-brand-400 text-ink-50 shadow-lg"
               >
                 <LockKeyhole className="h-7 w-7" />
               </span>
@@ -62,7 +62,7 @@ export function LoginGate({
             </ButtonLink>
             <ButtonLink
               href={withNext("/registracia")}
-              className="flex-1 bg-gradient-to-r from-brand-500 to-brand-400 text-white shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-brand-600 active:scale-95"
+              className="flex-1 bg-gradient-to-r from-brand-500 to-brand-400 text-ink-50 shadow-md shadow-brand-600/25 transition-all hover:from-brand-500 hover:to-brand-600 active:scale-95"
               size="lg"
             >
               Zaregistrovať sa

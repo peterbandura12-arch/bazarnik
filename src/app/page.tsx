@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, Sparkles, ShieldCheck, Zap, SearchCheck, Plus, Layers, Globe } from "lucide-react";
+import { ArrowRight, ShieldCheck, Zap, SearchCheck, Plus, Layers, Globe } from "lucide-react";
 import { SearchBar } from "@/components/layout/SearchBar";
 import { ListingCard } from "@/components/listings/ListingCard";
 import { ButtonLink } from "@/components/ui/Button";
@@ -7,7 +7,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { OpenChatButton } from "@/components/ui/OpenChatButton";
 import { TiltCard } from "@/components/motion/TiltCard";
 import { AiOrb } from "@/components/motion/AiOrb";
-import { CATEGORY_EMOJI, CATEGORY_TREE, EXTERNAL_SOURCES } from "@/lib/categories";
+import { GlowCard } from "@/components/motion/GlowCard";
+import { CategoryIcon } from "@/components/CategoryIcon";
+import { CATEGORY_TREE, EXTERNAL_SOURCES } from "@/lib/categories";
 import { getCategoryCounts, getPopularListings, getLatestListings } from "@/lib/listings";
 import { getCurrentProfile, isSupabaseConfigured } from "@/lib/supabase/server";
 
@@ -198,24 +200,34 @@ export default async function HomePage() {
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
           {CATEGORY_TREE.map((cat) => (
             <Reveal key={cat.slug} delay={(CATEGORY_TREE.indexOf(cat) % 6) * 50}>
-              <Link
-                href={"/inzeraty?category=" + cat.slug}
-                prefetch
-                className="group flex h-full flex-col items-center rounded-2xl bg-ink-100/60 p-5 text-center ring-1 ring-white/5 backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:bg-brand-500/5 hover:shadow-glow-brand hover:ring-brand-400/30"
-              >
-                <span
-                  aria-hidden
-                  className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-500/10 text-2xl ring-1 ring-white/5 transition-all duration-300 group-hover:scale-110 group-hover:bg-brand-500/20 group-hover:shadow-glow-brand"
+              <GlowCard className="cursor-glow h-full rounded-2xl">
+                <Link
+                  href={"/inzeraty?category=" + cat.slug}
+                  prefetch
+                  className="gold-sheen group relative flex h-full flex-col items-center overflow-hidden rounded-2xl bg-ink-200/60 px-5 py-6 text-center ring-1 ring-white/[0.06] backdrop-blur transition-all duration-300 hover:-translate-y-1 hover:ring-brand-400/35 hover:shadow-card-hover"
                 >
-                  {CATEGORY_EMOJI[cat.slug] ?? "📦"}
-                </span>
-                <span className="mt-3 text-sm font-medium text-ink-900">{cat.name}</span>
-                {categoryCounts[cat.slug] !== undefined && (
-                  <span className="mt-1 text-xs text-ink-400">
-                    {formatCount(categoryCounts[cat.slug] ?? 0)} inzerátov
+                  {/* Kovový ikonový kontajner s jemným horným highlightom */}
+                  <span
+                    aria-hidden
+                    className="relative flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b from-ink-100 to-ink-200 text-brand-500 ring-1 ring-white/[0.08] transition-all duration-300 group-hover:scale-[1.06] group-hover:text-brand-700 group-hover:ring-brand-400/40 group-hover:shadow-glow-brand"
+                  >
+                    {/* Kovový odlesok na ikonovom kontajneri */}
+                    <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
+                    <CategoryIcon slug={cat.slug} className="h-6 w-6" />
                   </span>
-                )}
-              </Link>
+                  <span className="mt-4 font-display text-sm font-medium tracking-[-0.01em] text-ink-900">
+                    {cat.name}
+                  </span>
+                  {categoryCounts[cat.slug] !== undefined && (
+                    <span className="mt-1 text-xs tabular-nums text-ink-400">
+                      {formatCount(categoryCounts[cat.slug] ?? 0)}{" "}
+                      {categoryCounts[cat.slug] === 1 ? "inzerát" : "inzerátov"}
+                    </span>
+                  )}
+                  {/* Champagne linka, ktorá sa rozžie pri hoveri */}
+                  <span aria-hidden className="gold-line" />
+                </Link>
+              </GlowCard>
             </Reveal>
           ))}
         </div>
@@ -311,7 +323,7 @@ export default async function HomePage() {
               className="pointer-events-none absolute inset-0 rounded-2xl opacity-60"
               style={{
                 background:
-                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(124 108 255 / 0.35) 90deg, transparent 180deg, rgb(125 211 252 / 0.25) 270deg, transparent 360deg)",
+                  "conic-gradient(from 180deg at 50% 50%, transparent 0deg, rgb(214 184 120 / 0.4) 90deg, transparent 180deg, rgb(196 199 204 / 0.28) 270deg, transparent 360deg)",
                 animation: "spin-slow 14s linear infinite",
               }}
             />

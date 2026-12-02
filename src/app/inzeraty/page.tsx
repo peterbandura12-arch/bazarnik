@@ -7,7 +7,7 @@ import { Pagination } from "@/components/listings/Pagination";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ButtonLink } from "@/components/ui/Button";
 import { searchListings, collectPricedSample, type SortOption } from "@/lib/listings";
-import { getCategoryPath, getCategoryNavChips, CATEGORY_EMOJI } from "@/lib/categories";
+import { getCategoryPath, getCategoryNavChips } from "@/lib/categories";
 import { computePriceStats, getPriceVerdict } from "@/lib/price-analysis";
 import { PriceAnalysis } from "@/components/listings/PriceAnalysis";
 import { safeSearchExternal } from "@/lib/meta-search";
@@ -85,11 +85,12 @@ export default async function ListingsPage({ searchParams }: PageProps) {
             <a
               key={chip.slug}
               href={`/inzeraty?category=${chip.slug}`}
-              className="group inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3.5 py-1.5 text-sm font-medium text-ink-600 backdrop-blur transition-all hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-brand-700"
+              className="group inline-flex items-center gap-2 rounded-full border border-white/10 bg-ink-200/50 px-3.5 py-1.5 text-sm font-medium tracking-[-0.01em] text-ink-600 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/[0.08] hover:text-brand-700"
             >
-              <span aria-hidden className="text-sm">
-                {CATEGORY_EMOJI[chip.slug] ?? "📁"}
-              </span>
+              <span
+                aria-hidden
+                className="h-1 w-1 rounded-full bg-ink-400 transition-all duration-200 group-hover:bg-brand-500 group-hover:shadow-[0_0_8px_rgb(214_184_120/0.8)]"
+              />
               {chip.name}
             </a>
           ))}

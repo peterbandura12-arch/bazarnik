@@ -7,7 +7,8 @@ import { MobileNav } from "@/components/layout/MobileNav";
 import { UserMenu } from "@/components/layout/UserMenu";
 import { ButtonLink } from "@/components/ui/Button";
 import { getCurrentProfile, isSupabaseConfigured } from "@/lib/supabase/server";
-import { CATEGORY_EMOJI, CATEGORY_TREE } from "@/lib/categories";
+import { CATEGORY_TREE } from "@/lib/categories";
+import { CategoryIcon } from "@/components/CategoryIcon";
 import type { Profile } from "@/types/database";
 
 export async function Header() {
@@ -85,9 +86,9 @@ export async function Header() {
                 key={cat.slug}
                 href={"/inzeraty?category=" + cat.slug}
                 prefetch
-                className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-ink-500 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/10 hover:text-brand-700"
+                className="flex shrink-0 items-center gap-1.5 rounded-full border border-white/10 bg-ink-200/50 px-3 py-1.5 text-xs font-medium tracking-[-0.01em] text-ink-500 backdrop-blur transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-400/40 hover:bg-brand-500/[0.08] hover:text-brand-700"
               >
-                <span aria-hidden>{CATEGORY_EMOJI[cat.slug] ?? "📦"}</span>
+                <CategoryIcon slug={cat.slug} className="h-3.5 w-3.5 text-brand-500/80" />
                 {cat.name}
               </Link>
             ))}

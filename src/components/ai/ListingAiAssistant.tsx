@@ -85,7 +85,7 @@ export function ListingAiAssistant({
   return (
     <div className="rounded-xl border border-brand-200 bg-gradient-to-br from-brand-50 via-ink-100 to-violet-50 p-4">
       <div className="mb-2 flex items-center gap-2">
-        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-400 text-white">
+        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-gradient-to-br from-brand-500 to-brand-400 text-ink-50">
           <Wand2 className="h-4 w-4" />
         </span>
         <h3 className="text-sm font-bold text-ink-900">AI pomocník pri inzeráte</h3>
@@ -110,7 +110,7 @@ export function ListingAiAssistant({
           type="button"
           onClick={() => void generate()}
           disabled={loading || hasDraft}
-          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 active:scale-95 disabled:opacity-40"
+          className="flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-500 to-brand-400 px-4 py-2 text-sm font-semibold text-ink-50 transition hover:opacity-90 active:scale-95 disabled:opacity-40"
         >
           {loading ? (
             <>

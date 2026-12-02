@@ -217,22 +217,6 @@ export function getCategoryPath(slug: string): CategoryNode[] {
   return [];
 }
 
-/** Emoji pre hlavné kategórie – používa sa v chipoch a dlaždicách na homepage. */
-export const CATEGORY_EMOJI: Record<string, string> = {
-  elektronika: "📺",
-  "pocitace-a-gaming": "🎮",
-  "auto-moto": "🚗",
-  "dom-a-zahrada": "🏠",
-  "sport-a-outdoor": "🚲",
-  "oblecenie-a-moda": "👟",
-  "deti-a-hracky": "🧸",
-  "hobby-a-volny-cas": "🎸",
-  "praca-a-sluzby": "🧰",
-  zvierata: "🐾",
-  reality: "🔑",
-  ostatne: "📦",
-};
-
 /** Zdroje, ktoré Bazárnik prehľadáva (odkazy do pätičky). */
 export const EXTERNAL_SOURCES: Array<{ name: string; url: string }> = [
   { name: "Bazoš.sk", url: "https://www.bazos.sk" },
