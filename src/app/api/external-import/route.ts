@@ -74,11 +74,17 @@ async function handle(request: Request) {
     // aby zberač v GitHub Actions nemusel čakať na synchronizáciu.
     const seed = findCodeDefinedSource(sourceSlug);
     if (seed) {
-      const { data: inserted } = await admin
+      const { data: inserted, error: insertError } = await admin
         .from("external_sources")
         .insert({ ...seed, is_active: true })
         .select("id, slug")
         .single();
+      if (insertError || !inserted) {
+        return NextResponse.json(
+          { error: "Vytvorenie zdroja zlyhalo.", detail: insertError?.message ?? "neznáma chyba" },
+          { status: 500 }
+        );
+      }
       source = inserted;
     }
   }
