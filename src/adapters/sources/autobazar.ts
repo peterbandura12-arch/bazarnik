@@ -83,7 +83,8 @@ function mapFeedCategory(raw: string | null): string | null {
 
 function externalIdFromLink(link: string | null): string | null {
   if (!link) return null;
-  const match = link.match(/-(\d+)\.html/i) ?? link.match(/\/inzerat\/(\d+)/i);
+  // URL formát: ...-id33062984.html (aj ...-33062984.html)
+  const match = link.match(/-id?(\d+)\.html/i) ?? link.match(/\/inzerat\/(\d+)/i);
   return match ? match[1] : null;
 }
 

@@ -4,6 +4,7 @@ import { createHash } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { slugify } from "@/lib/utils";
 import { refineCategoryByTitle } from "@/lib/category-refine";
+import { findCodeDefinedSource } from "@/lib/external-source-seeds";
 
 export const maxDuration = 300;
 
@@ -63,11 +64,24 @@ async function handle(request: Request) {
   const { source: sourceSlug, items, checkedExternalIds = [], removedExternalIds = [] } = parsedBody.data;
 
   const admin = createAdminClient();
-  const { data: source } = await admin
+  let { data: source } = await admin
     .from("external_sources")
     .select("id, slug")
     .eq("slug", sourceSlug)
     .maybeSingle();
+  if (!source) {
+    // Zdroje definované v kóde sa pri importe automaticky vytvoria,
+    // aby zberač v GitHub Actions nemusel čakať na synchronizáciu.
+    const seed = findCodeDefinedSource(sourceSlug);
+    if (seed) {
+      const { data: inserted } = await admin
+        .from("external_sources")
+        .insert({ ...seed, is_active: true })
+        .select("id, slug")
+        .single();
+      source = inserted;
+    }
+  }
   if (!source) {
     return NextResponse.json({ error: `Zdroj "${sourceSlug}" neexistuje.` }, { status: 404 });
   }

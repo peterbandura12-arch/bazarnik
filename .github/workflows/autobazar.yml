@@ -1,0 +1,17 @@
+name: Autobazar.eu import
+
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+jobs:
+  autobazar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch Autobazar.eu RSS and import
+        run: node scripts/autobazar-export.mjs
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          BAZARNIK_URL: https://bazarnik.vercel.app

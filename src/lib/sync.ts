@@ -8,6 +8,7 @@ import { aiClassifyCategoriesVision } from "@/lib/category-ai";
 import { isAiEnabled } from "@/lib/ai";
 import { recheckSourceListings } from "@/lib/recheck";
 import { slugify } from "@/lib/utils";
+import { CODE_DEFINED_SOURCES } from "@/lib/external-source-seeds";
 
 /**
  * Synchronizácia externých ponúk – spoločná logika pre cron endpoint
@@ -29,28 +30,6 @@ export interface SyncSourceSummary {
   aiProposed?: number;
   errors: string[];
 }
-
-/**
- * Zdroje definované v kóde – pri synchronizácii sa automaticky doplnia do
- * external_sources, ak záznam ešte neexistuje (manuálne vypnutý zdroj sa
- * prepísaním neaktivuje, is_active sa respektuje).
- */
-const CODE_DEFINED_SOURCES: Array<{
-  slug: string;
-  name: string;
-  adapter: string;
-  feed_url: string;
-  notes: string;
-}> = [
-  {
-    slug: "autobazar",
-    name: "Autobazar.eu",
-    adapter: "autobazar",
-    feed_url: "https://www.autobazar.eu/sk/rss.xml",
-    notes:
-      "Oficiálny verejný RSS feed – najnovšie inzeráty áut (cca 40 položiek). Kategórie mapované na auto-moto.",
-  },
-];
 
 export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[] }> {
   const admin = createAdminClient();
