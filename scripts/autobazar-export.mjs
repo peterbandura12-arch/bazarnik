@@ -105,7 +105,9 @@ async function main() {
       description,
       price: parsePriceFromDescription(description),
       currency: "EUR",
-      location: null,
+      // RSS neobsahuje mesto – Autobazar.eu je celoslovenský portál,
+      // na úrovni krajiny je poloha vždy pravdivá. Bez nej import neprijíma.
+      location: "Slovensko",
       categorySlug: mapFeedCategory(extractTag(block, "category")),
       imageUrl: extractTag(block, "thumb"),
     });

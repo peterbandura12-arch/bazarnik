@@ -137,7 +137,9 @@ export const autobazarAdapter: ExternalSourceAdapter = {
         condition: null,
         brand: null,
         model: null,
-        location: null,
+        // RSS neobsahuje mesto – Autobazar.eu je celoslovenský portál,
+        // na úrovni krajiny je poloha vždy pravdivá.
+        location: "Slovensko",
         categorySlug: mapFeedCategory(categoryRaw),
         imageUrl: extractTag(block, "thumb") ?? extractTag(block, "enclosure"),
         publishedAt: parsePubDate(extractTag(block, "pubDate")),
