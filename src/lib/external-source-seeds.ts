@@ -7,6 +7,7 @@ export const CODE_DEFINED_SOURCES: Array<{
   slug: string;
   name: string;
   adapter: string;
+  website_url: string;
   feed_url: string;
   notes: string;
 }> = [
@@ -14,6 +15,7 @@ export const CODE_DEFINED_SOURCES: Array<{
     slug: "autobazar",
     name: "Autobazar.eu",
     adapter: "autobazar",
+    website_url: "https://www.autobazar.eu",
     feed_url: "https://www.autobazar.eu/sk/rss.xml",
     notes:
       "Oficiálny verejný RSS feed – najnovšie inzeráty áut (cca 40 položiek). Import cez GitHub Actions (scripts/autobazar-export.mjs).",
