@@ -179,6 +179,36 @@ function rowMatchesWord(
  * Precizne vyhladavanie: kazde slovo musi byt najdene ako celé slovo.
  * PostgREST ilike vrati kandidatov (podretazec), precision robi filtr nad tokenmi.
  */
+type WordSearchRow = {
+  id: string;
+  title: string;
+  description: string | null;
+  brand: string | null;
+  model: string | null;
+};
+
+/**
+ * Jeden fulltext dotaz nad pohľadom. Vracia null pri chybe (napr.
+ * statement_timeout pri 4-polovom ILIKE nad veľkou množinou) – volajúci
+ * môže skúsiť rýchlejší fallback len podľa názvu.
+ */
+async function fetchWordRows(
+  supabase: Awaited<ReturnType<typeof createClient>>,
+  filter: string,
+  cap: number
+): Promise<WordSearchRow[] | null> {
+  const { data, error } = await supabase
+    .from("v_listings_search")
+    .select("id, title, description, brand, model")
+    .or(filter)
+    .limit(cap);
+  if (error) {
+    console.error("Fulltextový dotaz zlyhal:", error.message);
+    return null;
+  }
+  return (data ?? []) as WordSearchRow[];
+}
+
 async function intersectWordIds(
   supabase: Awaited<ReturnType<typeof createClient>>,
   words: string[],
@@ -197,19 +227,14 @@ async function intersectWordIds(
 
   const results = await Promise.all(
     active.map(async ({ word, filter }) => {
-      const { data } = await supabase
-        .from("v_listings_search")
-        .select("id, title, description, brand, model")
-        .or(filter)
-        .limit(cap);
-      const rows = (data ?? []) as {
-        id: string;
-        title: string;
-        description: string | null;
-        brand: string | null;
-        model: string | null;
-      }[];
-      return rows
+      let rows = await fetchWordRows(supabase, filter, cap);
+      if (rows === null) {
+        // Fallback: len názov – trigramový index ho pokryje rýchlo.
+        const t = sanitizeSearchTerm(word);
+        rows = await fetchWordRows(supabase, `title.ilike.*${t}*`, cap);
+      }
+      const safeRows = (rows ?? []) as WordSearchRow[];
+      return safeRows
         .filter(
           (row) =>
             !(skipAccessoryTitles && isAccessoryOnlyTitle(row.title)) &&
