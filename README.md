@@ -75,3 +75,5 @@ supabase/          # SQL: schema, seed kategórií, storage
 - E-mailová verifikácia závisí od nastavení Supabase projektu (Authentication → Email).
 - Notifikácie na uložené vyhľadávania: schéma aj UI hotové, napojenie na synchronizačný job je v pláne.
 - Google prihlásenie pripravené na doplnenie cez Supabase Auth provider.
+
+<!-- redeploy 2026-12-13T22:16:02.343Z -->
