@@ -13,7 +13,9 @@ export const CODE_DEFINED_SOURCES = SOURCE_CATALOG.map((source) => ({
   feed_url: publicRssSources.find((rss) => rss.slug === source.slug)?.feed ??
     (source.slug === "autobazar" ? "https://www.autobazar.eu/sk/rss.xml" : source.slug === "bazos" ? "https://www.bazos.sk/rss.php" : null),
   is_active: existingAdapters.has(source.slug) || publicRssSources.some((rss) => rss.slug === source.slug),
-  notes: publicRssSources.some((rss) => rss.slug === source.slug)
+  notes: source.slug === "bazox"
+    ? "Automatický RSS import z GitHub Actions dostal HTTP 403. Vyžaduje overený partnerský prístup."
+    : publicRssSources.some((rss) => rss.slug === source.slug)
     ? `Verejný RSS kanál. Import zabezpečuje naplánovaný GitHub Actions workflow. Oblasť: ${source.sector}.`
     : source.slug === "autobazar"
     ? "Doterajší RSS zdroj Autobazar.eu."
@@ -24,6 +26,15 @@ export const CODE_DEFINED_SOURCES = SOURCE_CATALOG.map((source) => ({
 
 /** Povýši iba nedotknuté záznamy zo staršej verzie katalógu. */
 export async function upgradePublicRssSeeds(admin: ReturnType<typeof createAdminClient>, slug?: string) {
+  // Predchádzajúci RSS pokus bol portálom odmietnutý. Zastavíme iba naše pôvodné nastavenie.
+  if (!slug || slug === "bazox") {
+    const seed = CODE_DEFINED_SOURCES.find((s) => s.slug === "bazox")!;
+    const { error } = await admin.from("external_sources").update({
+      adapter: seed.adapter, feed_url: null, is_active: false, notes: seed.notes,
+    }).eq("slug", "bazox").eq("adapter", "public-rss").eq("feed_url", "https://bazox.sk/feed")
+      .eq("notes", "Verejný RSS kanál. Import zabezpečuje naplánovaný GitHub Actions workflow. Oblasť: všeobecná inzercia.");
+    if (error) throw new Error(`Aktualizácia Bazox zlyhala: ${error.message}`);
+  }
   for (const seed of CODE_DEFINED_SOURCES.filter((s) => (s.adapter === "public-rss" || existingAdapters.has(s.slug)) && (!slug || s.slug === slug))) {
     const catalog = SOURCE_CATALOG.find((s) => s.slug === seed.slug)!;
     const previousNotes = seed.slug === "bazos" || seed.slug === "bazarsk"

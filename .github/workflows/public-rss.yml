@@ -22,7 +22,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        source: [bazox, autosearch, zoznamrealit, areality]
+        source: [autosearch, zoznamrealit, areality]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
