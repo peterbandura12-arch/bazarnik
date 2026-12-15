@@ -1,0 +1,6 @@
+[
+  { "slug": "bazox", "feed": "https://bazox.sk/feed", "domain": "bazox.sk", "category": "ostatne" },
+  { "slug": "autosearch", "feed": "https://www.autosearch.sk/ponuka?format=feed&type=rss", "domain": "autosearch.sk", "category": "auto-moto" },
+  { "slug": "zoznamrealit", "feed": "https://rss.zoznamrealit.sk/najnovsie", "domain": "zoznamrealit.sk", "category": "reality" },
+  { "slug": "areality", "feed": "https://www.areality.sk/rss-all", "domain": "areality.sk", "category": "reality" }
+]

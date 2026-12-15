@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ExternalSearchClient } from "@/components/search/ExternalSearchClient";
+import { isMetaSearchEnabled } from "@/lib/meta-search";
 
 export const dynamic = "force-dynamic";
 
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ExterneVyhladavaniePage() {
-  const enabled = Boolean(process.env.GOOGLE_CSE_API_KEY && process.env.GOOGLE_CSE_CX);
+  const enabled = isMetaSearchEnabled();
 
   return (
     <div className="container-page py-10">

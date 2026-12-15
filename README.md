@@ -1,5 +1,17 @@
 # Bazárnik
 
+## Katalóg inzertných portálov
+
+Zoznam portálov pre slovenský trh sa spravuje v `src/lib/source-catalog.ts`. Zahŕňa všeobecné portály aj špecializované a medzinárodné služby dostupné na Slovensku. Ide o priebežne rozšíriteľný zoznam. Dostupnosť jednotlivých webov a podmienky prístupu sa môžu meniť.
+
+Katalóg sa zobrazuje v administrácii **Externé zdroje**, v pätičke a pri externom vyhľadávaní. Chýbajúce zdroje sa pri synchronizácii doplnia do `external_sources`. Existujúce vlastné nastavenia zostanú zachované. Predvolené aktívne zdroje sú Bazoš, Bazar, Autobazar.eu a zdroje v `src/lib/public-rss-sources.json`.
+
+Verejné RSS/Atom kanály pre Bazox, AutoSearch, ZoznamRealit a AReality importuje workflow `public-rss.yml` každú polhodinu a po zmene jeho súborov na vetve `main`. Vyžaduje GitHub secret `CRON_SECRET` zhodný s Vercel prostredím a dostupný Supabase. Voliteľná premenná GitHub Actions `BAZARNIK_URL` nastavuje adresu aplikácie. Importuje sa najviac 100 najnovších položiek na zdroj. Chýbajúca fotka alebo lokalita sa v týchto kanáloch ponechá prázdna. Zmiznutie z obmedzeného feedu samo osebe neznamená predaj.
+
+Evidencia portálu sama osebe nesynchronizuje inzeráty. Pre ďalší zdroj nastavte v Supabase overenú adresu partnerského JSON/XML/RSS feedu v `feed_url`, adaptér `universal-feed` a po overení oprávnenia na import nastavte `is_active = true`. Univerzálny adaptér očakáva identifikátor, URL a názov ponuky. Konkrétny formát môže vyžadovať samostatný adaptér. Potom spustite synchronizáciu v administrácii. Zdroje bez dostupného oprávneného feedu ponechajte neaktívne.
+
+Kontroly katalógu spustíte cez `npm run test:catalog` a kontrolu typov cez `npm run typecheck`.
+
 Moderná slovenská inzertná platforma kombinujúca vlastné inzeráty používateľov a externé ponuky z povolených zdrojov (oficiálne API / partnerské feedy).
 
 ## Technologický stack

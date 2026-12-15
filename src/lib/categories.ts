@@ -1,3 +1,5 @@
+import { SOURCE_CATALOG } from "./source-catalog";
+
 export interface CategoryNode {
   slug: string;
   name: string;
@@ -239,21 +241,11 @@ export function getCategoryPath(slug: string): CategoryNode[] {
   return [];
 }
 
-/** Zdroje, ktoré Bazárnik prehľadáva (odkazy do pätičky). */
-export const EXTERNAL_SOURCES: Array<{ name: string; url: string }> = [
-  { name: "Bazoš.sk", url: "https://www.bazos.sk" },
-  { name: "Bazar.sk", url: "https://www.bazar.sk" },
-  { name: "Modrý koník", url: "https://www.modrykonik.sk" },
-  { name: "Vinted.sk", url: "https://www.vinted.sk" },
-  { name: "Facebook Marketplace", url: "https://www.facebook.com/marketplace/sk/" },
-  { name: "Autobazar.eu", url: "https://www.autobazar.eu" },
-  { name: "Autobazar.sk", url: "https://www.autobazar.sk" },
-  { name: "Autovia.sk", url: "https://www.autovia.sk" },
-  { name: "Nehnutelnosti.sk", url: "https://www.nehnutelnosti.sk" },
-  { name: "Inzercia.sk", url: "https://www.inzercia.sk" },
-  { name: "Bazox.sk", url: "https://bazox.sk" },
-  { name: "Predamkupim.sk", url: "https://www.predamkupim.sk" },
-];
+/** Odkazy do katalógu portálov v pätičke. */
+export const EXTERNAL_SOURCES = SOURCE_CATALOG.map((source) => ({
+  name: source.name,
+  url: source.website,
+}));
 
 /**
  * Podkategórie zobrazované po kliknutí na kategóriu (ako na Alze).

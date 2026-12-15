@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { Loader2, Search } from "lucide-react";
+import { SOURCE_CATALOG } from "@/lib/source-catalog";
 
 interface SearchResult {
   title: string;
@@ -11,14 +12,11 @@ interface SearchResult {
   thumbnail: string | null;
 }
 
-const PORTALS = [
-  { name: "Bazoš SK", domain: "bazos.sk" },
-  { name: "Bazoš CZ", domain: "bazos.cz" },
-  { name: "Aukro", domain: "aukro.cz" },
-  { name: "Vinted SK", domain: "vinted.sk" },
-  { name: "Autobazar.eu", domain: "autobazar.eu" },
-  { name: "Bazar.sk", domain: "bazar.sk" },
-];
+const PORTALS = SOURCE_CATALOG.map((source) => {
+  const url = new URL(source.website);
+  return { slug: source.slug, name: source.name, domain: url.hostname.replace(/^www\./, ""),
+    scope: `${url.hostname.replace(/^www\./, "")}${url.pathname === "/" ? "" : url.pathname}` };
+});
 
 function portalSearchUrl(domain: string, query: string): string {
   return `https://www.google.com/search?q=${encodeURIComponent(`${query} site:${domain}`)}`;
@@ -58,12 +56,6 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
     }
   }
 
-  function openAll() {
-    for (const portal of PORTALS) {
-      window.open(portalSearchUrl(portal.domain, submitted), "_blank", "noopener");
-    }
-  }
-
   return (
     <div className="mt-8">
       <form role="search" onSubmit={handleSubmit} className="flex w-full items-center">
@@ -93,22 +85,15 @@ export function ExternalSearchClient({ enabled }: { enabled: boolean }) {
             <h2 className="text-lg font-semibold text-ink-900">
               „{submitted}“ na portáloch
             </h2>
-            <button
-              type="button"
-              onClick={openAll}
-              className="hidden rounded-lg border border-white/10 px-3 py-1.5 text-xs font-medium text-ink-700 hover:border-brand-400 hover:text-brand-700 sm:block"
-            >
-              Otvoriť všetky
-            </button>
           </div>
           <p className="mt-1 text-sm text-ink-500">
-            Kliknutím otvoríte vyhľadávanie priamo na danom portáli.
+            Vyberte portál a otvorte jeho indexované ponuky vo vyhľadávači.
           </p>
           <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {PORTALS.map((portal) => (
               <a
-                key={portal.domain}
-                href={portalSearchUrl(portal.domain, submitted)}
+                key={portal.slug}
+                href={portalSearchUrl(portal.scope, submitted)}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="rounded-2xl border border-white/5 bg-ink-100/70 p-4 text-center ring-1 ring-white/10 transition-colors hover:border-brand-300 hover:bg-brand-50"

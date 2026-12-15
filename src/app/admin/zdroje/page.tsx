@@ -3,6 +3,7 @@ import { Badge } from "@/components/ui/Badge";
 import { formatRelativeDate } from "@/lib/utils";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { SyncNowButton } from "@/components/admin/SyncNowButton";
+import { CODE_DEFINED_SOURCES } from "@/lib/external-source-seeds";
 
 export default async function AdminSourcesPage() {
   const supabase = await createClient();
@@ -11,14 +12,19 @@ export default async function AdminSourcesPage() {
     .select("*")
     .order("created_at", { ascending: false });
 
-  const items = sources ?? [];
+  const storedSlugs = new Set((sources ?? []).map((source) => source.slug));
+  const items = [
+    ...(sources ?? []).map((source) => ({ ...source, inCatalogOnly: false })),
+    ...CODE_DEFINED_SOURCES.filter((source) => !storedSlugs.has(source.slug)).map((source) => ({
+      ...source, id: source.slug, is_active: false, last_synced_at: null, inCatalogOnly: true,
+    })),
+  ];
 
   return (
     <div>
       <div className="mb-4 rounded-xl ring-1 ring-blue-400/30 bg-blue-100 p-4 text-sm text-blue-800">
-        Externé zdroje sa pripájajú výhradne cez oficiálne API alebo partnerské feedy cez
-        adaptéry v priečinku <code>src/adapters/</code>. Zdroje bez legálneho prístupu sa
-        nepripájajú. Zobrazený stav je vždy skutočný stav synchronizácie.
+        Katalóg zahŕňa portály pre slovenský trh. Zdroje sa ukladajú do databázy pri synchronizácii.
+        Na import nastavte overený partnerský feed alebo existujúci adaptér a aktivujte zdroj.
       </div>
 
       <div className="mb-4">
@@ -49,11 +55,12 @@ export default async function AdminSourcesPage() {
                     <a href={s.website_url} target="_blank" rel="noopener noreferrer" className="text-xs text-brand-600 hover:underline">
                       {s.website_url}
                     </a>
+                    {s.notes && <p className="mt-1 text-xs text-ink-500">{s.notes}</p>}
                   </td>
                   <td className="px-4 py-3 text-ink-600">{s.adapter}</td>
                   <td className="px-4 py-3">
                     <Badge tone={s.is_active ? "success" : "neutral"}>
-                      {s.is_active ? "Aktívny" : "Nepripojený"}
+                      {s.inCatalogOnly ? "V katalógu" : s.is_active ? "Aktívny" : "Nepripojený"}
                     </Badge>
                   </td>
                   <td className="px-4 py-3 text-ink-600">

@@ -86,8 +86,8 @@ export function Footer() {
           </ul>
         </nav>
 
-        <nav aria-label="Prehľadávame tieto zdroje">
-          <h3 className="text-sm font-semibold text-ink-900">Prehľadávame tieto zdroje</h3>
+        <nav aria-label="Katalóg inzertných portálov">
+          <h3 className="text-sm font-semibold text-ink-900">Katalóg inzertných portálov</h3>
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2 text-sm text-ink-500">
             {EXTERNAL_SOURCES.map((source) => (
               <li key={source.name}>

@@ -84,7 +84,7 @@ export default async function HomePage() {
   const totalListings = Object.values(categoryCounts).reduce((a, b) => a + b, 0);
   const stats = [
     { icon: Layers, value: totalListings > 0 ? formatCount(totalListings) : "12+", label: "inzerátov na jednom mieste" },
-    { icon: Globe, value: String(EXTERNAL_SOURCES.length), label: "prehľadávaných zdrojov" },
+    { icon: Globe, value: String(EXTERNAL_SOURCES.length), label: "portálov v katalógu" },
     { icon: SearchCheck, value: String(CATEGORY_TREE.length), label: "kategórií na výber" },
   ];
 

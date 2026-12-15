@@ -4,7 +4,7 @@ import { createHash } from "crypto";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { slugify } from "@/lib/utils";
 import { refineCategoryByTitle } from "@/lib/category-refine";
-import { findCodeDefinedSource } from "@/lib/external-source-seeds";
+import { findCodeDefinedSource, upgradePublicRssSeeds } from "@/lib/external-source-seeds";
 
 export const maxDuration = 300;
 
@@ -26,6 +26,7 @@ const itemSchema = z.object({
   location: z.string().max(160).nullable().optional(),
   categorySlug: z.string().nullable().optional(),
   imageUrl: z.string().nullable().optional(),
+  publishedAt: z.string().datetime().nullable().optional(),
 });
 
 const bodySchema = z.object({
@@ -64,9 +65,15 @@ async function handle(request: Request) {
   const { source: sourceSlug, items, checkedExternalIds = [], removedExternalIds = [] } = parsedBody.data;
 
   const admin = createAdminClient();
+  const publicSeed = findCodeDefinedSource(sourceSlug);
+  if (publicSeed?.is_active) {
+    const { error } = await admin.from("external_sources").upsert(publicSeed, { onConflict: "slug", ignoreDuplicates: true });
+    if (error) return NextResponse.json({ error: "Vytvorenie RSS zdroja zlyhalo." }, { status: 500 });
+    await upgradePublicRssSeeds(admin, sourceSlug);
+  }
   let { data: source } = await admin
     .from("external_sources")
-    .select("id, slug")
+    .select("id, slug, is_active, adapter")
     .eq("slug", sourceSlug)
     .maybeSingle();
   if (!source) {
@@ -76,8 +83,8 @@ async function handle(request: Request) {
     if (seed) {
       const { data: inserted, error: insertError } = await admin
         .from("external_sources")
-        .insert({ ...seed, is_active: true })
-        .select("id, slug")
+        .insert(seed)
+        .select("id, slug, is_active, adapter")
         .single();
       if (insertError || !inserted) {
         return NextResponse.json(
@@ -90,6 +97,9 @@ async function handle(request: Request) {
   }
   if (!source) {
     return NextResponse.json({ error: `Zdroj "${sourceSlug}" neexistuje.` }, { status: 404 });
+  }
+  if (!source.is_active) {
+    return NextResponse.json({ error: "Zdroj nie je aktivovaný." }, { status: 409 });
   }
 
   const { data: categories } = await admin.from("categories").select("id, slug");
@@ -122,8 +132,8 @@ async function handle(request: Request) {
   let errors = 0;
 
   for (const item of items) {
-    // Inzeráty bez fotky a bez polohy sa neprijímajú vôbec – preskočíme ich.
-    if (!item.imageUrl || !item.location) {
+    // Verejné RSS nemusia poskytovať fotografiu alebo polohu.
+    if (source.adapter !== "public-rss" && (!item.imageUrl || !item.location)) {
       const existingDead = existingMap.get(item.externalId);
       if (existingDead) {
         await admin
@@ -185,7 +195,7 @@ async function handle(request: Request) {
         location: item.location ?? null,
         category_id: categoryId,
         image_url: item.imageUrl ?? null,
-        published_at: null,
+        published_at: item.publishedAt ?? null,
         content_hash: contentHash,
       });
       if (error) errors++;
@@ -215,6 +225,9 @@ async function handle(request: Request) {
     }
   }
 
+  if (errors === 0) {
+    await admin.from("external_sources").update({ last_synced_at: nowIso }).eq("id", source.id);
+  }
   return NextResponse.json({ ok: true, imported, updated, errors, received: items.length });
 }
 

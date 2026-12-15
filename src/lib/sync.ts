@@ -8,7 +8,7 @@ import { aiClassifyCategoriesVision } from "@/lib/category-ai";
 import { isAiEnabled } from "@/lib/ai";
 import { recheckSourceListings } from "@/lib/recheck";
 import { slugify } from "@/lib/utils";
-import { CODE_DEFINED_SOURCES } from "@/lib/external-source-seeds";
+import { CODE_DEFINED_SOURCES, upgradePublicRssSeeds } from "@/lib/external-source-seeds";
 
 /**
  * Synchronizácia externých ponúk – spoločná logika pre cron endpoint
@@ -34,15 +34,11 @@ export interface SyncSourceSummary {
 export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[] }> {
   const admin = createAdminClient();
 
-  // Doplnenie zdrojov definovaných v kóde (idempotentné – existujúce riadky sa nemenia).
-  const { data: existingSourceRows } = await admin
-    .from("external_sources")
-    .select("slug");
-  const existingSourceSlugs = new Set((existingSourceRows ?? []).map((r) => r.slug as string));
-  for (const seeded of CODE_DEFINED_SOURCES) {
-    if (existingSourceSlugs.has(seeded.slug)) continue;
-    await admin.from("external_sources").insert({ ...seeded, is_active: true });
-  }
+  // Súbežné synchronizácie môžu bežať naraz. Existujúce nastavenia zachováme.
+  const { error: seedError } = await admin.from("external_sources")
+    .upsert(CODE_DEFINED_SOURCES, { onConflict: "slug", ignoreDuplicates: true });
+  if (seedError) throw new Error(`Doplnenie katalógu zdrojov zlyhalo: ${seedError.message}`);
+  await upgradePublicRssSeeds(admin);
 
   const { data: sources } = await admin
     .from("external_sources")
@@ -57,13 +53,19 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
   const summary: SyncSourceSummary[] = [];
 
   for (const source of sources ?? []) {
-    const adapter = getAdapter(source.slug);
+    // Tieto feedy importuje samostatný plánovaný workflow cez /api/external-import.
+    if (source.adapter === "public-rss") continue;
+    const adapter = getAdapter(source.slug) ??
+      (source.adapter === "universal-feed" ? getAdapter("universal-feed") : undefined);
     if (!adapter) {
       summary.push({ source: source.slug, imported: 0, updated: 0, rechecked: 0, removed: 0, errors: ["Adaptér neexistuje"] });
       continue;
     }
 
     try {
+      if (adapter.slug === "universal-feed" && !source.feed_url?.trim()) {
+        throw new Error("Chýba URL overeného partnerského feedu.");
+      }
       const items = await adapter.fetchListings({
         slug: source.slug,
         feedUrl: source.feed_url,
@@ -423,13 +425,6 @@ export async function runSync(): Promise<{ ok: true; summary: SyncSourceSummary[
       });
     }
   }
-
-  // Inzeráty bez fotky alebo bez polohy sa nezobrazujú – hromadne ich vyradíme.
-  await admin
-    .from("external_listings")
-    .update({ is_available: false })
-    .eq("is_available", true)
-    .or("image_url.is.null,image_url.eq.,location.is.null,location.eq.");
 
   return { ok: true, summary };
 }

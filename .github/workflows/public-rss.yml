@@ -1,0 +1,37 @@
+name: Import verejných RSS
+
+on:
+  schedule:
+    - cron: "17,47 * * * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "src/lib/public-rss-sources.json"
+      - "scripts/public-rss*.mjs"
+      - ".github/workflows/public-rss.yml"
+
+concurrency:
+  group: public-rss-import
+  cancel-in-progress: false
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [bazox, autosearch, zoznamrealit, areality]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Importovať RSS
+        run: node scripts/public-rss-import.mjs "${{ matrix.source }}"
+        env:
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+          BAZARNIK_URL: ${{ vars.BAZARNIK_URL || 'https://bazarnik.vercel.app' }}
